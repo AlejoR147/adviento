@@ -121,10 +121,19 @@
   var modalCoupon = $("modal-coupon");
   var modalCode = $("modal-code");
   var modalAction = $("modal-action");
+  var lightbox = $("lightbox");
+  var lightboxImage = $("lightbox-image");
+  var lightboxCounter = $("lightbox-counter");
+  var lightboxPrev = $("lightbox-prev");
+  var lightboxNext = $("lightbox-next");
 
   var currentFilter = "all";
   var currentDay = null;
   var toastTimer = null;
+  var lightboxItems = [];
+  var lightboxIndex = 0;
+  var lightboxTouchX = null;
+  var lightboxTouchY = null;
 
   /* ---------- Lógica de fechas ---------- */
 
@@ -348,12 +357,26 @@
     if (item.gallery && item.gallery.length) {
       var g = document.createElement("div");
       g.className = "extras__gallery" + (item.gallery.length === 1 ? " is-single" : "");
-      item.gallery.forEach(function (src) {
+      item.gallery.forEach(function (src, index) {
+        var thumb = document.createElement("button");
+        thumb.type = "button";
+        thumb.className = "extras__thumb";
+        thumb.setAttribute("aria-label", "Ampliar foto " + (index + 1) + " de " + item.gallery.length);
+
         var img = document.createElement("img");
         img.src = src;
         img.alt = "";
         img.loading = "lazy";
-        g.appendChild(img);
+
+        var zoom = document.createElement("span");
+        zoom.className = "material-symbols-outlined extras__zoom";
+        zoom.setAttribute("aria-hidden", "true");
+        zoom.textContent = "zoom_in";
+
+        thumb.appendChild(img);
+        thumb.appendChild(zoom);
+        thumb.addEventListener("click", function () { openLightbox(item.gallery, index); });
+        g.appendChild(thumb);
       });
       modalExtras.appendChild(g);
     }
@@ -399,6 +422,38 @@
     modalExtras.hidden = !modalExtras.children.length;
   }
 
+  /* ---------- Visor de fotos ampliadas ---------- */
+
+  function updateLightbox() {
+    var current = lightboxItems[lightboxIndex];
+    if (!current) return;
+
+    var multiple = lightboxItems.length > 1;
+    lightboxImage.src = current.src;
+    lightboxImage.alt = current.alt || ("Foto ampliada " + (lightboxIndex + 1) + " de " + lightboxItems.length);
+    lightboxCounter.textContent = (lightboxIndex + 1) + " / " + lightboxItems.length;
+    lightboxCounter.hidden = !multiple;
+    lightboxPrev.hidden = !multiple;
+    lightboxNext.hidden = !multiple;
+  }
+
+  function openLightbox(items, index) {
+    lightboxItems = items.map(function (item) {
+      return typeof item === "string" ? { src: item, alt: "" } : item;
+    });
+    if (!lightboxItems.length) return;
+
+    lightboxIndex = Math.max(0, Math.min(index || 0, lightboxItems.length - 1));
+    updateLightbox();
+    if (!lightbox.open) lightbox.showModal();
+  }
+
+  function moveLightbox(step) {
+    if (lightboxItems.length < 2) return;
+    lightboxIndex = (lightboxIndex + step + lightboxItems.length) % lightboxItems.length;
+    updateLightbox();
+  }
+
   function openModal(n) {
     var item = DAYS.filter(function (i) { return i.day === n; })[0];
     if (!item) return;
@@ -441,7 +496,72 @@
   $("modal-close-btn").addEventListener("click", function () { modal.close(); });
   modal.addEventListener("click", function (e) { if (e.target === modal) modal.close(); });
   // Al cerrar se vacía el contenido extra (así el audio y el video se detienen)
-  modal.addEventListener("close", function () { modalExtras.innerHTML = ""; });
+  modal.addEventListener("close", function () {
+    if (lightbox.open) lightbox.close();
+    modalExtras.innerHTML = "";
+  });
+
+  /* ---------- Controles del visor de fotos ---------- */
+
+  $("lightbox-close").addEventListener("click", function () { lightbox.close(); });
+  lightboxPrev.addEventListener("click", function () { moveLightbox(-1); });
+  lightboxNext.addEventListener("click", function () { moveLightbox(1); });
+
+  // Un toque/clic fuera de la foto (en el fondo) cierra el visor
+  lightbox.addEventListener("click", function (e) {
+    if (e.target === lightbox || e.target.classList.contains("lightbox__stage")) {
+      lightbox.close();
+    }
+  });
+
+  lightbox.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      moveLightbox(-1);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      moveLightbox(1);
+    }
+  });
+
+  // Escape cierra solo el visor (Chrome cerraría también la ventana del día
+  // si hay dos <dialog> modales abiertos a la vez).
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && lightbox.open) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      lightbox.close();
+    }
+  }, true);
+
+  // Pasar fotos deslizando el dedo en el celular
+  lightboxImage.addEventListener("touchstart", function (e) {
+    if (e.touches.length !== 1) {
+      lightboxTouchX = null;
+      return;
+    }
+    lightboxTouchX = e.touches[0].clientX;
+    lightboxTouchY = e.touches[0].clientY;
+  }, { passive: true });
+
+  lightboxImage.addEventListener("touchend", function (e) {
+    if (lightboxTouchX === null) return;
+    var touch = e.changedTouches[0];
+    var dx = touch.clientX - lightboxTouchX;
+    var dy = touch.clientY - lightboxTouchY;
+    lightboxTouchX = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+      moveLightbox(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+
+  lightbox.addEventListener("close", function () {
+    lightboxImage.removeAttribute("src");
+    lightboxItems = [];
+    lightboxIndex = 0;
+    lightboxTouchX = null;
+    lightboxTouchY = null;
+  });
 
   modalAction.addEventListener("click", function () {
     var item = currentDay;

@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lato:wght@400;700&family=Spline+Sans+Mono:wght@600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="Styles.css">
 </head>
 <body>
 
@@ -103,6 +103,25 @@
     </footer>
   </dialog>
 
-  <script src="script.js"></script>
+  <dialog id="lightbox" class="lightbox" aria-label="Foto ampliada">
+    <div class="lightbox__stage">
+      <img id="lightbox-image" class="lightbox__image" alt="">
+
+      <button id="lightbox-prev" type="button" class="lightbox__nav lightbox__nav--prev" aria-label="Foto anterior">
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+      </button>
+      <button id="lightbox-next" type="button" class="lightbox__nav lightbox__nav--next" aria-label="Foto siguiente">
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+      </button>
+
+      <button id="lightbox-close" type="button" class="icon-btn lightbox__close" aria-label="Cerrar foto ampliada">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+
+      <p id="lightbox-counter" class="lightbox__counter mono" hidden></p>
+    </div>
+  </dialog>
+
+  <script src="Script.js"></script>
 </body>
 </html>
