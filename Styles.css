@@ -43,7 +43,10 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 
 body {
   margin: 0;
@@ -52,7 +55,6 @@ body {
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -60,7 +62,16 @@ body {
 
 h1, h2, h3, p { margin: 0; }
 button { font: inherit; color: inherit; cursor: pointer; }
-[hidden] { display: none !important; }
+
+[hidden] { display: none; }
+
+/* Estos elementos tienen un `display` propio, así que necesitan más
+   especificidad para que el atributo `hidden` siga funcionando. */
+.toast[hidden],
+.coupon[hidden],
+.extras[hidden],
+.extras__thumb[hidden],
+.lightbox__nav[hidden] { display: none; }
 
 .mono { font-family: var(--font-mono); font-weight: 600; font-variant-numeric: tabular-nums; }
 
@@ -69,7 +80,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   width: 1em;
   height: 1em;
   font-size: 22px;
-  line-height: 1 !important;
+  line-height: 1;
   overflow: hidden;
   white-space: nowrap;
   vertical-align: middle;
@@ -263,6 +274,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-weight: 700;
   display: -webkit-box;
   -webkit-line-clamp: 3;
+  line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -272,6 +284,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   line-height: 1.15;
   font-weight: 600;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
 .card__text {
@@ -280,6 +293,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   opacity: 0.85;
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -346,7 +360,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border-color: var(--pine);
   color: #fff;
 }
-.card--big .card__text { color: var(--pine-tint); opacity: 1; -webkit-line-clamp: 3; }
+.card--big .card__text {
+  color: var(--pine-tint);
+  opacity: 1;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
 .card--big .tag { background: var(--gold-tint); color: var(--gold-dark); }
 .card__giftbox {
   display: inline-flex;
@@ -392,6 +411,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   line-height: 1.15;
   font-weight: 600;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 .card--final .card__text { opacity: 1; }
 .card__hero {
@@ -494,12 +514,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 dialog {
   width: calc(100% - 24px);
   max-width: 512px;
+  max-height: calc(100dvh - 24px);
   margin: auto;
   padding: 24px;
   border: 1px solid var(--outline-variant);
   border-radius: var(--radius-xl);
   background: var(--surface-lowest);
   color: var(--on-surface);
+  overflow-y: auto;
 }
 dialog[open] { animation: modal-in 280ms cubic-bezier(0.2, 0, 0, 1); }
 dialog::backdrop { background: rgba(26, 28, 26, 0.52); }
@@ -509,7 +531,54 @@ dialog::backdrop { background: rgba(26, 28, 26, 0.52); }
 .modal__subtitle { font-size: 12px; color: var(--on-surface-variant); }
 .modal__content { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
 .modal__image { width: 100%; height: 192px; object-fit: cover; border-radius: var(--radius-lg); border: 1px solid var(--outline-variant); }
-.modal__body { color: var(--on-surface-variant); }
+.modal__body { color: var(--on-surface-variant); white-space: pre-line; }
+
+/* ---------- Texto con formato dentro del body ----------
+   Etiquetas disponibles (ver `formatBody` en Script.js):
+   <grande>, <b>, <rojo>, <verde>, <oro>, <azul>, <i>, <u>… */
+.txt-big { font-size: 1.2em; }
+.txt-rojo { color: var(--cranberry); }
+.txt-verde { color: var(--pine-container); }
+.txt-oro { color: var(--gold-text); }
+.txt-azul { color: #2f5d8a; }
+
+/* Acróstico del día 5: primera letra de cada verso destacada */
+.modal__body.acrostic {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  color: var(--on-surface);
+  white-space: normal;
+}
+.acrostic__line { display: block; }
+.acrostic__letter {
+  display: inline-block;
+  font-size: 1.45em;
+  font-weight: 700;
+  line-height: 0.9;
+  color: var(--cranberry);
+  vertical-align: -0.06em;
+  margin-right: 0.02em;
+}
+/* Si envuelves una letra o un verso con una etiqueta de color, ese color
+   manda también sobre la letra destacada del acróstico. */
+.txt-rojo .acrostic__letter { color: var(--cranberry); }
+.txt-verde .acrostic__letter { color: var(--pine-container); }
+.txt-oro .acrostic__letter { color: var(--gold-text); }
+.txt-azul .acrostic__letter { color: #2f5d8a; }
+.acrostic__gap { display: block; height: 0.7em; }
+.acrostic__closing {
+  display: block;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--outline-variant);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--on-surface-variant);
+}
 .modal__foot { display: flex; justify-content: flex-end; gap: 8px; }
 
 .icon-btn {
@@ -554,7 +623,6 @@ dialog::backdrop { background: rgba(26, 28, 26, 0.52); }
 
 /* ---------- Animaciones ---------- */
 
-@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.7); } }
 @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 @keyframes toast-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes modal-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
@@ -597,21 +665,10 @@ dialog::backdrop { background: rgba(26, 28, 26, 0.52); }
 
 /* ---------- Contenido extra de la ventana (fotos, audio, video, enlaces) ---------- */
 
-dialog { max-height: calc(100dvh - 24px); overflow-y: auto; }
-.modal__body { white-space: pre-line; }
-
 .extras { display: flex; flex-direction: column; gap: 12px; }
 
 .extras__gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .extras__gallery.is-single { grid-template-columns: 1fr; }
-.extras__gallery img {
-  width: 100%;
-  height: 160px;
-  object-fit: cover;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--outline-variant);
-}
-.extras__gallery.is-single img { height: 220px; }
 
 /* Miniatura clicable */
 .extras__thumb {
@@ -639,6 +696,7 @@ dialog { max-height: calc(100dvh - 24px); overflow-y: auto; }
 .extras__thumb:hover img { transform: scale(1.04); filter: brightness(0.9); }
 .extras__thumb:active img { transform: scale(1.0); filter: brightness(0.85); }
 .extras__thumb:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.extras__gallery.is-single .extras__thumb img { height: 220px; }
 
 .extras__zoom {
   position: absolute;

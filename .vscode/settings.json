@@ -1,0 +1,15 @@
+{
+  // El proyecto usa `box-sizing: border-box` de forma global, así que el
+  // aviso de "width/height junto a padding/border" es un falso positivo.
+  "css.lint.boxModel": "ignore",
+
+  // El selector universal es intencional: reset de box-sizing y la regla
+  // global de prefers-reduced-motion.
+  "css.lint.universalSelector": "ignore",
+
+  // El único !important intencional es el de prefers-reduced-motion.
+  "css.lint.important": "ignore",
+
+  // Prefijos necesarios para iOS/Safari (text-size-adjust).
+  "css.lint.compatibleVendorPrefixes": "ignore"
+}
