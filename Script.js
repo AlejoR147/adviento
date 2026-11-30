@@ -24,42 +24,58 @@
   /* ---------- Contenido (edítalo a tu gusto) ----------
      kind:   carta | cupon | reto | recuerdo | nota | final
      wide:   true -> la tarjeta ocupa 2 columnas
+     acrostic: true -> la primera estrofa se muestra como acróstico
+                       (primera letra de cada verso grande y en color)
      image:  URL opcional (se ve en la tarjeta y en la ventana)
      coupon: código opcional del vale
      links:   lista opcional de enlaces: [{ text: "Nuestra canción", url: "https://..." }]
-     gallery: lista opcional de fotos: ["foto1.jpg", "foto2.jpg"]
+     gallery: lista opcional de fotos: ["foto1.webp", "foto2.webp"]
      audio:   archivo o URL de audio opcional: "mensaje.mp3"
      video:   archivo o URL de video opcional: "video.mp4"
      (en body puedes usar saltos de línea con \n)
+
+     Formato dentro de cualquier body:
+       <b>texto</b> / <strong>texto</strong>   -> negrita
+       <i>texto</i> / <em>texto</em>           -> cursiva
+       <u>texto</u>                            -> subrayado
+       <grande>texto</grande>                  -> más grande
+       <rojo>texto</rojo>                      -> rojo
+       <verde>texto</verde>                    -> verde
+       <oro>texto</oro>                        -> dorado
+       <azul>texto</azul>                      -> azul
+     Se pueden combinar: <grande><b><rojo>texto</rojo></b></grande>
   ------------------------------------------------------ */
 
   var IMG_CHOCOLATE = "https://www.sdpnoticias.com/resizer/v2/RH4PXC5WENH4RIGTIVYKM2X5KU.jpg?smart=true&auth=6f41c1613ef61e793469365fe22f9e65bac15b71d215ca82c94761925ee65cb3&width=1200&height=628";
-  var IMG_CORONA = "https://lh3.googleusercontent.com/aida/ALJJyrBjWxi43jWQt0EYPsfvoX6tdeiAH3XRymfpO2-PwSFpiNM_i8UWehIy4sQDBmdBm7stvopyvEJBJlgGzB0FAohwhouRzyXQSLRQ5zmnVgsJyrd_dhChiwYNS8nfe7pm6JWZiijYYGQu4_pwOkfKL1qV7KB6N-W__8JK2otLa8d5rtMjSzkw46sdwUrAlWrZOn3-bqVhyhl5mSGPLDlZUWZJncIxtHQpfa4FSkcdkt60Crhtqh2cHrZkzHs0gA";
-  var IMG_FINAL = "https://lh3.googleusercontent.com/aida/ALJJyrDX2f5XucGbYHpPxG1wkvaw5mlJDI_tpganU1m4YAVRshlHB13X1996ewqtzoUSSdisElc_sNoY8qTJHm-YyCutCGJrW2u6_3ZMwEMhmhtydarVBizfCf6lhzF4hLUoF6uCIV9JeIg5yQTliJIQNX9pcytpOxRjpIf-9tSZQqkMlfbJPuQZE3TgEr6zroaUN9OWfZpwN7F_1iv7lLAihrWaDY21HW4Op2VNVp0F3BvsVIlhO67La5geZMyDi556j39OMw";
+  var IMG_FINAL = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTs_0OUzJ6Bz6ytCJBCls9RLgKsnsLeJG7pTlHajiDr-w&s=10";
+    var IMG_CORONA = "https://lh3.googleusercontent.com/aida/ALJJyrBjWxi43jWQt0EYPsfvoX6tdeiAH3XRymfpO2-PwSFpiNM_i8UWehIy4sQDBmdBm7stvopyvEJBJlgGzB0FAohwhouRzyXQSLRQ5zmnVgsJyrd_dhChiwYNS8nfe7pm6JWZiijYYGQu4_pwOkfKL1qV7KB6N-W__8JK2otLa8d5rtMjSzkw46sdwUrAlWrZOn3-bqVhyhl5mSGPLDlZUWZJncIxtHQpfa4FSkcdkt60Crhtqh2cHrZkzHs0gA";
 
   var DAYS = [
     { day: 1, kind: "carta", wide: true, title: "Inicio de diciembre", 
       image: IMG_CHOCOLATE, imageAlt: "Taza de chocolate caliente junto a una carta navideña",
-      body: "¡Feliz diciembre! Hoy empieza nuestro calendario de Adviento. Cada día encontrarás una sorpresa diferente: un recuerdo, un reto, un cupón o una nota especial. ¡Disfrútalo! \nEsta idea se me ocurrio ya que lo vi en un video y me pareció muy bonito y me recordo a ti, así que decidí hacerlo para ti para que disfrutes esta navidad. \n\nEspero que te guste y que lo disfrutes tanto como yo disfruté prepararlo.\n Te dejo unas fotos de nuestra primera navidad juntos y te hagan muy feliz haci como a mi me hace feliz estar contigo. \n🎄🎄¡Feliz Navidad!🎅🎅 \nCon cariño, tu persona favorita💗. \n\n PD: solo se abre una tarjeta por dia porque se que eres muy desesperada.",
-      gallery: ["./img/img1.jpeg", "./img/img2.jpeg"],
+      body: "¡Feliz diciembre! Hoy empieza nuestro calendario de Adviento. Cada día encontrarás una sorpresa diferente: un recuerdo, un reto, un cupón o una nota especial. ¡Disfrútalo! \nEsta idea se me ocurrio ya que lo vi en un video y me pareció muy bonito y me recordo a ti, así que decidí hacerlo para ti para que disfrutes esta navidad. \n\nEspero que te guste y que lo disfrutes tanto como yo disfruté prepararlo.\n Te dejo unas fotos de nuestra primera navidad juntos y te hagan muy feliz haci como a mi me hace feliz estar contigo. \n🎄🎄<b>¡Feliz Navidad!<b> 🎅🎅 \nCon cariño, tu persona favorita💗. \n\n PD: solo se abre una tarjeta por dia porque se que eres muy desesperada.",
+      gallery: ["./img/img1.webp", "./img/img2.webp"],
       action: "Guardar recuerdo" },
-    { day: 2, kind: "cupon", title: "Churros y café",
-      body: "Vale por una mañana de chocolate espeso y churros recién hechos en nuestra cafetería favorita, sin mirar el reloj.", coupon: "CHURROS-02DIC" },
-    { day: 3, kind: "reto", title: "Playlist navideña",
-      body: "Reto de hoy: añade 3 canciones que te recuerden a diciembre a nuestra lista compartida y escúchala mientras cocinamos.", action: "Marcar como completado" },
-    { day: 4, kind: "recuerdo", wide: true, title: "Corona de pino", image: IMG_CORONA, imageAlt: "Corona artesanal de pino con naranjas secas y lazo rojo",
-      body: "Todavía recuerdo lo bien que olía la casa entera a pino fresco y rodajas de naranja seca la tarde que armamos esta corona.", action: "Guardar recuerdo" },
-    { day: 5, kind: "nota", title: "Nota para ti",
-      body: "Tu paciencia en los días largos, tu forma de hacer reír a cualquiera en la mesa y la calma que traes cuando todo va deprisa.", action: "Guardar recuerdo" },
+    { day: 2, kind: "cupon", title: "Papitas",
+      body: "Vale por una de las cosas que mas te gusta en esta vida, las papitas de limon.\n\nPero hoy no va a ser un dia tan sencillo, mira este acertijo y guarda su respuesta para mas adelante:\nTodos lo tenemos, pero nadie lo puede guardar. Contigo siempre se me pasa volando, y aun así es el mejor regalo que se puede dar.\n<b>¿Qué es? Pista: 6 letras.<b>", coupon: "PAPITAS-02DIC" },
+    { day: 3, kind: "reto", title: "Manos a la masa",
+      body: "Reto de hoy: Como aun tienes mantequilla y cosas para hacer galletas, el reto de hoy sera cocinar y el que mejor decore las galletas se ganara un premio por parte del perdedor.\n\nVamos a ver quien a mejorado mas con sus habilidades en la cocina, !MANOS A LA MASA!", 
+      gallery: ["./img/img3.webp"], 
+      action: "Marcar como completado" },
+    { day: 4, kind: "recuerdo", wide: true, title: "Corona de pino", image: IMG_CORONA, imageAlt: "Corona de pino con luces y adornos navideños",
+      body: "Ya van 3 navidades que veremos juntos y cada una te amo mas.\n\nAqui tienes el otro acertijo:\nBrillo en la punta del árbol y una noche guié a tres reyes hasta un portal. En el cielo soy una entre millones, y aun así hay quien me pide deseos. \n<b>¿Qué soy? Pista: 8 letras<b>", action: "Guardar recuerdo",
+      gallery: ["./img/img43.webp", "./img/img7.webp", "./img/img23.webp", "./img/img21.webp"] },
+    { day: 5, kind: "nota", title: "Acrostico navideño", acrostic: true,
+      body: "Son más bonitas las luces cuando estás cerca,\nAún falta todo por vivir juntos.\nReparas lo que se rompe con un abrazo,\nAmándote cada día un poco más.\n\nEsto es lo que siento cada vez que escucho tu nombre", action: "Guardar recuerdo" },
     { day: 6, kind: "cupon", title: "Cine y manta",
       body: "Tú eliges la película navideña (sí, incluso la más cursi) y yo me encargo de las palomitas con mantequilla.", coupon: "CINE-MANTA-06" },
     { day: 7, kind: "cupon", big: true, title: "Escapada de chocolate y luces",
       body: "Este fin de semana salimos a caminar por el centro para ver las luces de Navidad, con parada obligatoria por castañas asadas y un deseo secreto.", coupon: "LUCES-07DIC" },
     { day: 8, kind: "cupon", title: "Chocolate caliente a domicilio",
       body: "Vale por un chocolate caliente preparado por mí, con malvaviscos y toda la paciencia del mundo.", coupon: "CHOCO-08DIC" },
-    { day: 9, kind: "reto", title: "Galletas de jengibre",
+    { day: 9, kind: "recuerdo", title: "Galletas de jengibre",
       body: "Reto de hoy: hornear una tanda de galletas y decorarlas con la cara más rara que se nos ocurra.", action: "Marcar como completado" },
-    { day: 10, kind: "recuerdo", title: "Nuestra primera Navidad",
+    { day: 10, kind: "reto", title: "Dia de fotos",
       body: "Escribe aquí el recuerdo que más te hace sonreír de las primeras fiestas juntos.", action: "Guardar recuerdo" },
     { day: 11, kind: "nota", title: "Lo que más me gusta",
       body: "Cinco cosas pequeñas de ti que me hacen feliz sin que te des cuenta.", action: "Guardar recuerdo" },
@@ -174,12 +190,130 @@
     });
   }
 
+  /* ---------- Formato del texto del body ----------
+     `formatBody` convierte las etiquetas permitidas en HTML seguro.
+     Primero escapa TODO el texto y después reactiva solo estas etiquetas,
+     así que cualquier otro HTML se muestra como texto normal.
+
+     Ejemplos para editar el body:
+       "Hoy toca <b>galletas</b>."
+       "Te quiero <grande>muchísimo</grande>."
+       "<rojo>Importante:</rojo> no olvides el abrigo."
+       "<grande><b><oro>S</oro></b></grande>orpresa"
+  ------------------------------------------------------ */
+  var RICH_TAGS = {
+    b: "strong",
+    strong: "strong",
+    negrita: "strong",
+    i: "em",
+    em: "em",
+    cursiva: "em",
+    u: "u",
+    subrayado: "u",
+    big: "txt-big",
+    grande: "txt-big",
+    rojo: "txt-rojo",
+    verde: "txt-verde",
+    oro: "txt-oro",
+    dorado: "txt-oro",
+    azul: "txt-azul"
+  };
+
+  function formatBody(text) {
+    var safe = escapeHtml(text == null ? "" : text);
+    var openTags = [];
+
+    var html = safe.replace(/&lt;(\/?)([a-záéíóúüñ]+)&gt;/gi, function (match, slash, tag) {
+      var target = RICH_TAGS[tag.toLowerCase()];
+      if (!target) return match;
+
+      var isUtilityClass = target.indexOf("txt-") === 0;
+      var open = isUtilityClass ? '<span class="' + target + '">' : "<" + target + ">";
+      var close = isUtilityClass ? "</span>" : "</" + target + ">";
+
+      if (!slash) {
+        openTags.push(target);
+        return open;
+      }
+
+      // Solo cerramos si la etiqueta está abierta (así una etiqueta suelta
+      // o con atributos se muestra como texto y no rompe el resto).
+      if (openTags[openTags.length - 1] !== target) return match;
+      openTags.pop();
+      return close;
+    });
+
+    // Si falta cerrar alguna etiqueta, la cerramos al final.
+    while (openTags.length) {
+      var pending = openTags.pop();
+      html += pending.indexOf("txt-") === 0 ? "</span>" : "</" + pending + ">";
+    }
+
+    return html;
+  }
+
+  /* ---------- Acróstico ----------
+     Con `acrostic: true` en un día, la primera letra de cada verso de la
+     primera estrofa (hasta la primera línea en blanco) se muestra más
+     grande, en negrita y en color. El resto de líneas queda como cierre. */
+  function renderAcrostic(text) {
+    var lines = String(text == null ? "" : text).split("\n");
+    var firstStanza = true;
+    var hasVerse = false;
+    var html = "";
+
+    lines.forEach(function (line) {
+      if (!line.trim()) {
+        if (firstStanza && hasVerse) {
+          firstStanza = false;
+          html += '<span class="acrostic__gap" aria-hidden="true"></span>';
+        }
+        return;
+      }
+
+      if (!firstStanza) {
+        html += '<span class="acrostic__closing">' + formatBody(line) + "</span>";
+        return;
+      }
+
+      hasVerse = true;
+      var formatted = formatBody(line);
+      var parts = formatted.match(/^((?:<[^>]+>)*)(\s*)(&[a-zA-Z]+;|&#\d+;|[\s\S])([\s\S]*)$/);
+
+      html += parts
+        ? '<span class="acrostic__line">' + parts[1] + parts[2] +
+          '<span class="acrostic__letter">' + parts[3] + "</span>" + parts[4] +
+          "</span>"
+        : '<span class="acrostic__line">' + formatted + "</span>";
+    });
+
+    return html;
+  }
+
   function hintHtml(item, now) {
     return "<strong>" + countdownText(item.day, now) + "</strong>" + dateText(item.day);
   }
 
   function icon(name, extra) {
     return '<span class="material-symbols-outlined ' + (extra || "") + '" aria-hidden="true">' + name + "</span>";
+  }
+
+  // Si una foto remota deja de estar disponible, la tarjeta no se queda
+  // con el icono de imagen rota: muestra el icono de recuerdo.
+  function attachCardMediaFallback(btn) {
+    var media = btn.querySelector("img.card__media");
+    if (!media) return;
+
+    function replaceWithIcon() {
+      if (!media.parentNode) return;
+      var placeholder = document.createElement("span");
+      placeholder.className = "card__media card__icon";
+      placeholder.innerHTML = icon("photo_camera");
+      media.replaceWith(placeholder);
+    }
+
+    media.addEventListener("error", replaceWithIcon);
+    if (media.complete && media.naturalWidth === 0) replaceWithIcon();
   }
 
   // Todas las tarjetas del mismo día comparten estructura y tamaño sin importar su estado.
@@ -204,7 +338,7 @@
           '<h3 class="card__title">' + escapeHtml(locked ? "Regalo especial de Nochebuena" : item.title) + "</h3>" +
           '<p class="card__text">' + (locked
             ? "Se desbloquea el 24 de diciembre a las 00:00. " + countdownText(item.day, now) + "."
-            : escapeHtml(item.body)) + "</p>" +
+            : formatBody(item.body)) + "</p>" +
         "</div>" +
         '<img class="card__hero" src="' + item.image + '" alt="' + escapeHtml(item.imageAlt || "") + '" loading="lazy">';
 
@@ -219,7 +353,7 @@
         "</div>" +
         '<div class="card__stack">' +
           '<h3 class="card__title card__title--display">' + escapeHtml(locked ? "Sorpresa especial" : item.title) + "</h3>" +
-          '<p class="card__text">' + (locked ? "Se desbloquea el " + dateText(item.day) + "." : escapeHtml(item.body)) + "</p>" +
+          '<p class="card__text">' + (locked ? "Se desbloquea el " + dateText(item.day) + "." : formatBody(item.body)) + "</p>" +
         "</div>" +
         '<span class="cta">' + (locked
           ? icon("lock") + countdownText(item.day, now)
@@ -240,7 +374,7 @@
           "</div>" +
           media +
         "</div>" +
-        '<p class="card__text">' + (locked ? "Se abre el " + dateText(item.day) + "." : escapeHtml(item.body)) + "</p>";
+        '<p class="card__text">' + (locked ? "Se abre el " + dateText(item.day) + "." : formatBody(item.body)) + "</p>";
 
     } else {
       html =
@@ -268,6 +402,11 @@
       btn.setAttribute("aria-label", "Abrir día " + item.day + ": " + item.title);
     }
     btn.innerHTML = html;
+    attachCardMediaFallback(btn);
+
+    var hero = btn.querySelector(".card__hero");
+    if (hero) hero.addEventListener("error", function () { hero.hidden = true; });
+
     btn.addEventListener("click", function () { handleCardClick(item.day); });
     return btn;
   }
@@ -375,6 +514,7 @@
 
         thumb.appendChild(img);
         thumb.appendChild(zoom);
+        img.addEventListener("error", function () { thumb.hidden = true; });
         thumb.addEventListener("click", function () { openLightbox(item.gallery, index); });
         g.appendChild(thumb);
       });
@@ -462,7 +602,13 @@
     modalBadge.textContent = KIND_META[item.kind].label;
     modalTitle.textContent = "Día " + pad(item.day) + " · " + item.title;
     modalSubtitle.textContent = dateText(item.day);
-    modalBody.textContent = item.body;
+    if (item.acrostic) {
+      modalBody.classList.add("acrostic");
+      modalBody.innerHTML = renderAcrostic(item.body);
+    } else {
+      modalBody.classList.remove("acrostic");
+      modalBody.innerHTML = formatBody(item.body);
+    }
     renderExtras(item);
 
     if (item.image) {
@@ -494,6 +640,7 @@
 
   $("modal-close-x").addEventListener("click", function () { modal.close(); });
   $("modal-close-btn").addEventListener("click", function () { modal.close(); });
+  modalImage.addEventListener("error", function () { modalImage.hidden = true; });
   modal.addEventListener("click", function (e) { if (e.target === modal) modal.close(); });
   // Al cerrar se vacía el contenido extra (así el audio y el video se detienen)
   modal.addEventListener("close", function () {
@@ -577,6 +724,10 @@
   });
 
   /* ---------- Arranque ---------- */
+
+  // También puedes probar el formato desde la consola del navegador:
+  //   Adviento.formatBody("<b>Hola</b> <grande>mundo</grande>")
+  window.Adviento = { formatBody: formatBody, renderAcrostic: renderAcrostic };
 
   render();
 
