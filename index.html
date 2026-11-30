@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adviento Bento — 24 días de diciembre</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lato:wght@400;700&family=Spline+Sans+Mono:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <div class="brand">
+          <span class="brand__icon">
+            <span class="material-symbols-outlined fill" aria-hidden="true"
+              >park</span
+            >
+          </span>
+          <div>
+            <p class="eyebrow">Edición Diciembre</p>
+            <h1 class="brand__title">Adviento Bento</h1>
+          </div>
+        </div>
+
+        <div class="topbar__controls">
+          <div class="pill" aria-live="polite">
+            <span class="material-symbols-outlined" aria-hidden="true"
+              >celebration</span
+            >
+            <span id="progress-label" class="mono">00 / 24</span>
+            <span class="pill__text">disponibles</span>
+          </div>
+
+          <nav class="filters" aria-label="Filtrar días del calendario">
+            <button
+              type="button"
+              class="filter-btn is-active"
+              data-filter="all"
+            >
+              Todos
+            </button>
+            <button type="button" class="filter-btn" data-filter="available">
+              Disponibles
+            </button>
+            <button type="button" class="filter-btn" data-filter="locked">
+              Por abrir
+            </button>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="intro">
+        <div class="intro__text">
+          <h2 class="intro__title">
+            24 días de recuerdos, cupones y sorpresas
+          </h2>
+          <p class="intro__lead">
+            Cada ventana se abre sola el día que le toca. Vuelve cada mañana
+            para descubrir la siguiente.
+          </p>
+        </div>
+        <div class="status-card">
+          <span class="material-symbols-outlined fill" aria-hidden="true"
+            >featured_seasonal_and_gifts</span
+          >
+          <div>
+            <p id="status-title" class="status-card__title">Cargando…</p>
+            <p id="status-sub" class="status-card__sub"></p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="grid"
+        class="bento"
+        aria-label="Calendario de 24 días"
+      ></section>
+    </main>
+
+    <footer class="footer">
+      <p>Hecho con cariño para contar los días hasta Navidad.</p>
+      <p class="mono">DICIEMBRE · 01 — 24</p>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+      <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+      <span id="toast-message"></span>
+    </div>
+
+    <dialog
+      id="modal"
+      aria-labelledby="modal-title"
+      aria-describedby="modal-body"
+    >
+      <header class="modal__head">
+        <div>
+          <span id="modal-badge" class="tag">Sorpresa</span>
+          <h2 id="modal-title" class="modal__title"></h2>
+          <p id="modal-subtitle" class="modal__subtitle"></p>
+        </div>
+        <button
+          id="modal-close-x"
+          type="button"
+          class="icon-btn"
+          aria-label="Cerrar ventana"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true"
+            >close</span
+          >
+        </button>
+      </header>
+
+      <div class="modal__content">
+        <img id="modal-image" class="modal__image" alt="" hidden />
+        <p id="modal-body" class="modal__body"></p>
+        <div id="modal-coupon" class="coupon" hidden>
+          <div>
+            <p class="coupon__label">Código del vale</p>
+            <p id="modal-code" class="coupon__code mono"></p>
+          </div>
+          <span class="material-symbols-outlined" aria-hidden="true"
+            >redeem</span
+          >
+        </div>
+      </div>
+
+      <footer class="modal__foot">
+        <button id="modal-close-btn" type="button" class="btn btn--ghost">
+          Cerrar
+        </button>
+        <button id="modal-action" type="button" class="btn btn--primary">
+          Guardar
+        </button>
+      </footer>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>

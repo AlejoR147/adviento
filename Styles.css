@@ -1,0 +1,595 @@
+/* ==========================================================
+   Adviento Bento — estilos
+   ========================================================== */
+
+:root {
+  --pine: #012d1d;
+  --pine-container: #1b4332;
+  --pine-tint: #cffbe2;
+  --cranberry: #ad312f;
+  --cranberry-tint: #ffedeb;
+  --cranberry-dark: #6d000a;
+  --gold: #c9973b;
+  --gold-tint: #ffefd7;
+  --gold-dark: #412d00;
+  --gold-text: #5d4200;
+
+  --surface: #f9faf6;
+  --surface-lowest: #ffffff;
+  --surface-low: #f3f4f1;
+  --surface-mid: #eeeeeb;
+  --surface-high: #e8e8e5;
+  --on-surface: #1a1c1a;
+  --on-surface-variant: #414844;
+  --outline: #717973;
+  --outline-variant: #c1c8c2;
+  --inverse-surface: #2f312f;
+  --inverse-on-surface: #f0f1ee;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --gap: 16px;
+  --margin: 24px;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Lato", system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, p { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+
+.mono { font-family: var(--font-mono); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  font-size: 22px;
+  line-height: 1 !important;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.material-symbols-outlined.fill { font-variation-settings: "FILL" 1; }
+
+/* ---------- Top bar ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--surface);
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.topbar__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 12px var(--margin);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.brand { display: flex; align-items: center; gap: 8px; }
+
+.brand__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-xl);
+  background: var(--pine);
+  color: #fff;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cranberry);
+}
+
+.brand__title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+.topbar__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 16px;
+  border-radius: 999px;
+  background: var(--surface-low);
+  border: 1px solid var(--outline-variant);
+  font-size: 14px;
+}
+.pill .material-symbols-outlined { color: var(--pine); }
+.pill__text { font-size: 12px; color: var(--on-surface-variant); }
+
+.filters {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface-low);
+  border: 1px solid var(--outline-variant);
+}
+
+.filter-btn {
+  padding: 4px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--on-surface-variant);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+.filter-btn:hover { color: var(--on-surface); }
+.filter-btn.is-active { background: var(--pine); color: #fff; }
+
+/* ---------- Page / intro ---------- */
+
+.page {
+  flex: 1;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px var(--margin);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.intro { display: flex; flex-direction: column; gap: 24px; }
+
+.intro__text { max-width: 640px; display: flex; flex-direction: column; gap: 8px; }
+
+.intro__title {
+  font-family: var(--font-display);
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.25px;
+  text-wrap: balance;
+}
+
+.intro__lead { color: var(--on-surface-variant); text-wrap: pretty; }
+
+.status-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  align-self: flex-start;
+  padding: 16px 24px;
+  background: var(--surface-lowest);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-xl);
+}
+.status-card > .material-symbols-outlined {
+  font-size: 28px;
+  color: var(--cranberry);
+}
+.status-card__title { font-size: 14px; font-weight: 700; }
+.status-card__sub { font-size: 12px; color: var(--on-surface-variant); }
+
+/* ---------- Bento grid ----------
+   El tamaño de cada día es FIJO (no depende de si está bloqueado,
+   abierto o es "hoy"), así el bento nunca se mueve. */
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-flow: dense;
+  grid-auto-rows: 164px;
+  gap: 8px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  text-align: left;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-lowest);
+  color: var(--on-surface);
+  transition: transform 150ms ease-out, border-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+/* Tamaños */
+.card--wide  { grid-column: span 2; }
+.card--big   { grid-column: span 2; grid-row: span 2; }
+.card--final { grid-column: span 2; grid-row: span 2; }
+
+/* Piezas internas */
+.card__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card__stack { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.card__row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.card__tagline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.card__num {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.card__num--xl { font-size: 48px; letter-spacing: -0.5px; }
+
+.card__kind { font-size: 12px; font-weight: 700; letter-spacing: 0.03em; }
+
+.card__title {
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 700;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card__title--display {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.15;
+  font-weight: 600;
+  -webkit-line-clamp: 2;
+}
+
+.card__text {
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0.85;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card__hint { font-size: 12px; line-height: 1.35; opacity: 0.85; }
+.card__hint strong { display: block; font-size: 13px; opacity: 1; }
+
+.card__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 72px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--outline-variant);
+  background: rgba(1, 45, 29, 0.06);
+}
+.card__media .material-symbols-outlined { font-size: 28px; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--pine-tint);
+  color: var(--pine);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* ---- Colores por tipo (iguales bloqueado o abierto) ---- */
+
+.card--carta .card__kind,
+.card--nota .card__kind,
+.card--recuerdo .card__kind,
+.card--carta .card__icon,
+.card--nota .card__icon,
+.card--recuerdo .card__icon { color: var(--pine); }
+
+.card--cupon { background: var(--cranberry-tint); color: var(--cranberry-dark); }
+.card--cupon .card__kind,
+.card--cupon .card__icon { color: var(--cranberry); }
+
+.card--reto { background: var(--gold-tint); color: var(--gold-dark); }
+.card--reto .card__kind,
+.card--reto .card__icon { color: var(--gold-text); }
+
+.card--carta .tag,
+.card--recuerdo .tag { background: var(--pine-tint); }
+.card--cupon .tag { background: #fff; color: var(--cranberry); }
+.card--reto .tag { background: #fff; color: var(--gold-text); }
+
+/* ---- Tarjeta grande (día 7) ---- */
+
+.card--big {
+  padding: 24px;
+  gap: 16px;
+  background: var(--pine-container);
+  border-color: var(--pine);
+  color: #fff;
+}
+.card--big .card__text { color: var(--pine-tint); opacity: 1; -webkit-line-clamp: 3; }
+.card--big .tag { background: var(--gold-tint); color: var(--gold-dark); }
+.card__giftbox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-lg);
+  background: var(--pine);
+  color: var(--gold-tint);
+  flex-shrink: 0;
+}
+.card__giftbox .material-symbols-outlined { font-size: 26px; }
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: var(--gold-tint);
+  color: var(--gold-dark);
+  font-size: 14px;
+  font-weight: 700;
+}
+.cta .material-symbols-outlined { font-size: 20px; }
+
+/* ---- Gran final (día 24) ---- */
+
+.card--final {
+  padding: 16px;
+  gap: 12px;
+  background: var(--cranberry);
+  border: 2px solid var(--gold);
+  color: #fff;
+}
+.card--final .card__num { font-size: 40px; }
+.card--final .tag { background: var(--gold-tint); color: var(--gold-dark); }
+.card--final .card__title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.15;
+  font-weight: 600;
+  -webkit-line-clamp: 2;
+}
+.card--final .card__text { opacity: 1; }
+.card__hero {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gold);
+}
+.card__lockbox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--gold-tint);
+  color: var(--gold-dark);
+}
+.card__lockbox .material-symbols-outlined { font-size: 18px; }
+
+/* ---- Estados (solo cambian detalles, nunca tamaño ni colores base) ---- */
+
+.card.is-open,
+.card.is-today { cursor: pointer; }
+.card.is-open:hover,
+.card.is-today:hover { transform: translateY(-2px); border-color: var(--gold); }
+.card:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.card.is-locked {
+  cursor: not-allowed;
+  border-style: dashed;
+  border-color: var(--outline);
+  filter: saturate(0.65);
+}
+.card.is-locked:active { animation: shake 280ms ease-in-out; }
+.card--final.is-locked { border-color: var(--gold); }
+
+/* "Hoy": un aro dorado y una etiqueta, sin tocar el tamaño */
+.card.is-today {
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--gold);
+}
+.card.is-today::before {
+  content: "Hoy";
+  position: absolute;
+  top: -11px;
+  left: 16px;
+  z-index: 1;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--gold-dark);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.card.is-hidden { display: none; }
+
+/* ---------- Footer ---------- */
+
+.footer {
+  border-top: 1px solid var(--outline-variant);
+  background: var(--surface-low);
+  padding: 16px var(--margin);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--on-surface-variant);
+}
+
+/* ---------- Toast ---------- */
+
+.toast {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 24px;
+  border-radius: 999px;
+  border: 1px solid var(--outline);
+  background: var(--inverse-surface);
+  color: var(--inverse-on-surface);
+  font-size: 13px;
+  font-weight: 700;
+  animation: toast-in 280ms cubic-bezier(0.2, 0, 0, 1);
+}
+.toast .material-symbols-outlined { color: var(--gold-tint); font-size: 20px; }
+
+/* ---------- Modal ---------- */
+
+dialog {
+  width: calc(100% - 24px);
+  max-width: 512px;
+  margin: auto;
+  padding: 24px;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-xl);
+  background: var(--surface-lowest);
+  color: var(--on-surface);
+}
+dialog[open] { animation: modal-in 280ms cubic-bezier(0.2, 0, 0, 1); }
+dialog::backdrop { background: rgba(26, 28, 26, 0.52); }
+
+.modal__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.modal__title { margin-top: 4px; font-family: var(--font-display); font-size: 28px; line-height: 1.15; font-weight: 600; }
+.modal__subtitle { font-size: 12px; color: var(--on-surface-variant); }
+.modal__content { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
+.modal__image { width: 100%; height: 192px; object-fit: cover; border-radius: var(--radius-lg); border: 1px solid var(--outline-variant); }
+.modal__body { color: var(--on-surface-variant); }
+.modal__foot { display: flex; justify-content: flex-end; gap: 8px; }
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-low);
+  flex-shrink: 0;
+}
+.icon-btn:hover { background: var(--surface-high); }
+
+.coupon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gold);
+  background: var(--gold-tint);
+  color: var(--gold-dark);
+}
+.coupon__label { font-size: 12px; font-weight: 700; }
+.coupon__code { font-size: 14px; letter-spacing: 0.5px; }
+.coupon .material-symbols-outlined { font-size: 26px; color: var(--gold-text); }
+
+.btn {
+  padding: 8px 24px;
+  border-radius: 999px;
+  border: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+.btn--ghost { background: var(--surface-low); color: var(--on-surface); }
+.btn--ghost:hover { background: var(--surface-high); }
+.btn--primary { background: var(--pine); color: #fff; }
+.btn--primary:hover { background: var(--pine-container); }
+
+/* ---------- Animaciones ---------- */
+
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.7); } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes modal-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (min-width: 640px) {
+  .footer { flex-direction: row; justify-content: space-between; }
+  .toast { left: auto; right: 24px; bottom: 24px; }
+}
+
+@media (min-width: 768px) {
+  .bento { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 188px; gap: var(--gap); }
+  .card { padding: 24px; }
+  .card--big { padding: 32px; }
+  .card--final {
+    grid-column: span 4;
+    grid-row: span 1;
+    flex-direction: row;
+    align-items: center;
+    padding: 24px;
+  }
+  .card--final .card__stack { flex: 1; }
+  .card__hero { width: 192px; height: 112px; flex-shrink: 0; }
+  .topbar__inner { flex-direction: row; align-items: center; justify-content: space-between; }
+  .intro { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+  .intro__title { font-size: 44px; }
+  .card__num--xl { font-size: 56px; }
+}
+
+@media (min-width: 1024px) {
+  .bento { grid-template-columns: repeat(6, 1fr); }
+  .intro__title { font-size: 56px; line-height: 1.1; }
+}
