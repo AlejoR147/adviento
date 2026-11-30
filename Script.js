@@ -26,15 +26,23 @@
      wide:   true -> la tarjeta ocupa 2 columnas
      image:  URL opcional (se ve en la tarjeta y en la ventana)
      coupon: código opcional del vale
+     links:   lista opcional de enlaces: [{ text: "Nuestra canción", url: "https://..." }]
+     gallery: lista opcional de fotos: ["foto1.jpg", "foto2.jpg"]
+     audio:   archivo o URL de audio opcional: "mensaje.mp3"
+     video:   archivo o URL de video opcional: "video.mp4"
+     (en body puedes usar saltos de línea con \n)
   ------------------------------------------------------ */
 
-  var IMG_CHOCOLATE = "https://lh3.googleusercontent.com/aida/ALJJyrDlv2YuJuX8MN4OGh0qc5VNqMLbcMsE-2ZGGNaD0U75nduCagjbcOfvVZE5qQ5l2Nscj74KxS7o_tgQaN1Yg1Em7KuflruDb2OSJCwNhDTW-naQwgO6Kyi_XFIM8aAQnUfynxHbPiwWnEmBFt04AbROtgdBQFOsPLSNoyl_vWdvqlMKC8dt5VyuqCK6oKZXoU3rUKomqtOmLzQZdqABcCyDkSsDD2fSShyo4tgoF9CRlCqrJCqB0bMIhAoR8oWd";
+  var IMG_CHOCOLATE = "https://www.sdpnoticias.com/resizer/v2/RH4PXC5WENH4RIGTIVYKM2X5KU.jpg?smart=true&auth=6f41c1613ef61e793469365fe22f9e65bac15b71d215ca82c94761925ee65cb3&width=1200&height=628";
   var IMG_CORONA = "https://lh3.googleusercontent.com/aida/ALJJyrBjWxi43jWQt0EYPsfvoX6tdeiAH3XRymfpO2-PwSFpiNM_i8UWehIy4sQDBmdBm7stvopyvEJBJlgGzB0FAohwhouRzyXQSLRQ5zmnVgsJyrd_dhChiwYNS8nfe7pm6JWZiijYYGQu4_pwOkfKL1qV7KB6N-W__8JK2otLa8d5rtMjSzkw46sdwUrAlWrZOn3-bqVhyhl5mSGPLDlZUWZJncIxtHQpfa4FSkcdkt60Crhtqh2cHrZkzHs0gA";
   var IMG_FINAL = "https://lh3.googleusercontent.com/aida/ALJJyrDX2f5XucGbYHpPxG1wkvaw5mlJDI_tpganU1m4YAVRshlHB13X1996ewqtzoUSSdisElc_sNoY8qTJHm-YyCutCGJrW2u6_3ZMwEMhmhtydarVBizfCf6lhzF4hLUoF6uCIV9JeIg5yQTliJIQNX9pcytpOxRjpIf-9tSZQqkMlfbJPuQZE3TgEr6zroaUN9OWfZpwN7F_1iv7lLAihrWaDY21HW4Op2VNVp0F3BvsVIlhO67La5geZMyDi556j39OMw";
 
   var DAYS = [
-    { day: 1, kind: "carta", wide: true, title: "Inicio de diciembre", image: IMG_CHOCOLATE, imageAlt: "Taza de chocolate caliente junto a una carta navideña",
-      body: "Empieza la cuenta atrás más bonita del año. Hoy no hay prisas: prepárate algo caliente, respira hondo y disfruta del primer mensaje de este calendario hecho para ti.", action: "Guardar recuerdo" },
+    { day: 1, kind: "carta", wide: true, title: "Inicio de diciembre", 
+      image: IMG_CHOCOLATE, imageAlt: "Taza de chocolate caliente junto a una carta navideña",
+      body: "¡Feliz diciembre! Hoy empieza nuestro calendario de Adviento. Cada día encontrarás una sorpresa diferente: un recuerdo, un reto, un cupón o una nota especial. ¡Disfrútalo! \nEsta idea se me ocurrio ya que lo vi en un video y me pareció muy bonito y me recordo a ti, así que decidí hacerlo para ti para que disfrutes esta navidad. \n\nEspero que te guste y que lo disfrutes tanto como yo disfruté prepararlo.\n Te dejo unas fotos de nuestra primera navidad juntos y te hagan muy feliz haci como a mi me hace feliz estar contigo. \n🎄🎄¡Feliz Navidad!🎅🎅 \nCon cariño, tu persona favorita💗. \n\n PD: solo se abre una tarjeta por dia porque se que eres muy desesperada.",
+      gallery: ["./img/img1.jpeg", "./img/img2.jpeg"],
+      action: "Guardar recuerdo" },
     { day: 2, kind: "cupon", title: "Churros y café",
       body: "Vale por una mañana de chocolate espeso y churros recién hechos en nuestra cafetería favorita, sin mirar el reloj.", coupon: "CHURROS-02DIC" },
     { day: 3, kind: "reto", title: "Playlist navideña",
@@ -109,6 +117,7 @@
   var modalSubtitle = $("modal-subtitle");
   var modalImage = $("modal-image");
   var modalBody = $("modal-body");
+  var modalExtras = $("modal-extras");
   var modalCoupon = $("modal-coupon");
   var modalCode = $("modal-code");
   var modalAction = $("modal-action");
@@ -332,6 +341,64 @@
     openModal(n);
   }
 
+  // Enlaces, fotos, audio y video opcionales dentro de la ventana
+  function renderExtras(item) {
+    modalExtras.innerHTML = "";
+
+    if (item.gallery && item.gallery.length) {
+      var g = document.createElement("div");
+      g.className = "extras__gallery" + (item.gallery.length === 1 ? " is-single" : "");
+      item.gallery.forEach(function (src) {
+        var img = document.createElement("img");
+        img.src = src;
+        img.alt = "";
+        img.loading = "lazy";
+        g.appendChild(img);
+      });
+      modalExtras.appendChild(g);
+    }
+
+    if (item.video) {
+      var v = document.createElement("video");
+      v.className = "extras__video";
+      v.src = item.video;
+      v.controls = true;
+      v.playsInline = true;
+      v.preload = "metadata";
+      modalExtras.appendChild(v);
+    }
+
+    if (item.audio) {
+      var a = document.createElement("audio");
+      a.className = "extras__audio";
+      a.src = item.audio;
+      a.controls = true;
+      a.preload = "none";
+      modalExtras.appendChild(a);
+    }
+
+    if (item.links && item.links.length) {
+      item.links.forEach(function (l) {
+        var link = document.createElement("a");
+        link.className = "extras__link";
+        link.href = l.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        var label = document.createElement("span");
+        label.textContent = l.text || l.url;
+        var ic = document.createElement("span");
+        ic.className = "material-symbols-outlined";
+        ic.setAttribute("aria-hidden", "true");
+        ic.textContent = "open_in_new";
+        link.appendChild(label);
+        link.appendChild(ic);
+        modalExtras.appendChild(link);
+      });
+    }
+
+    modalExtras.hidden = !modalExtras.children.length;
+  }
+
   function openModal(n) {
     var item = DAYS.filter(function (i) { return i.day === n; })[0];
     if (!item) return;
@@ -341,6 +408,7 @@
     modalTitle.textContent = "Día " + pad(item.day) + " · " + item.title;
     modalSubtitle.textContent = dateText(item.day);
     modalBody.textContent = item.body;
+    renderExtras(item);
 
     if (item.image) {
       modalImage.src = item.image;
@@ -372,6 +440,8 @@
   $("modal-close-x").addEventListener("click", function () { modal.close(); });
   $("modal-close-btn").addEventListener("click", function () { modal.close(); });
   modal.addEventListener("click", function (e) { if (e.target === modal) modal.close(); });
+  // Al cerrar se vacía el contenido extra (así el audio y el video se detienen)
+  modal.addEventListener("close", function () { modalExtras.innerHTML = ""; });
 
   modalAction.addEventListener("click", function () {
     var item = currentDay;
