@@ -3,11 +3,11 @@
   // aviso de "width/height junto a padding/border" es un falso positivo.
   "css.lint.boxModel": "ignore",
 
-  // El selector universal es intencional: reset de box-sizing y la regla
-  // global de prefers-reduced-motion.
+  // El selector universal es intencional: reset de box-sizing y las reglas
+  // del apagado manual de animaciones.
   "css.lint.universalSelector": "ignore",
 
-  // El único !important intencional es el de prefers-reduced-motion.
+  // El único !important intencional es el del apagado manual de animaciones.
   "css.lint.important": "ignore",
 
   // Prefijos necesarios para iOS/Safari (text-size-adjust).

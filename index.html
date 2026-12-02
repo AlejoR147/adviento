@@ -1,127 +1,315 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Adviento Bento — 24 días de diciembre</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adviento Bento — 24 días de diciembre</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lato:wght@400;700&family=Spline+Sans+Mono:wght@600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123a2b'/%3E%3Cpath d='M32 8 42 26H22Z M32 18 46 38H18Z M32 30 50 50H14Z' fill='%23c9973b'/%3E%3Crect x='28' y='50' width='8' height='6' rx='2' fill='%23c9973b'/%3E%3C/svg%3E"
+    />
 
-  <link rel="stylesheet" href="Styles.css">
-</head>
-<body>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lato:wght@400;700&family=Spline+Sans+Mono:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      rel="stylesheet"
+    />
 
-  <header class="topbar">
-    <div class="topbar__inner">
-      <div class="brand">
-        <span class="brand__icon">
-          <span class="material-symbols-outlined fill" aria-hidden="true">park</span>
-        </span>
-        <div>
-          <p class="eyebrow">Edición Diciembre</p>
-          <h1 class="brand__title">Adviento Bento</h1>
+    <link rel="stylesheet" href="Styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <div class="brand">
+          <span class="brand__icon">
+            <span class="material-symbols-outlined fill" aria-hidden="true"
+              >park</span
+            >
+          </span>
+          <div>
+            <p class="eyebrow">Edición Diciembre</p>
+            <h1 class="brand__title">Adviento Bento</h1>
+          </div>
+        </div>
+
+        <div class="topbar__controls">
+          <div class="pill" aria-live="polite">
+            <span class="material-symbols-outlined" aria-hidden="true"
+              >celebration</span
+            >
+            <span id="progress-label" class="mono">00 / 24</span>
+            <span class="pill__text">disponibles</span>
+          </div>
+
+          <button
+            id="motion-toggle"
+            type="button"
+            class="motion-toggle"
+            aria-pressed="true"
+            aria-label="Desactivar animaciones"
+            title="Desactivar animaciones"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true"
+              >auto_awesome</span
+            >
+            <span class="motion-toggle__text">Animaciones</span>
+          </button>
+
+          <nav class="filters" aria-label="Filtrar días del calendario">
+            <button
+              type="button"
+              class="filter-btn is-active"
+              data-filter="all"
+            >
+              Todos
+            </button>
+            <button type="button" class="filter-btn" data-filter="available">
+              Disponibles
+            </button>
+            <button type="button" class="filter-btn" data-filter="locked">
+              Por abrir
+            </button>
+          </nav>
         </div>
       </div>
-
-      <div class="topbar__controls">
-        <div class="pill" aria-live="polite">
-          <span class="material-symbols-outlined" aria-hidden="true">celebration</span>
-          <span id="progress-label" class="mono">00 / 24</span>
-          <span class="pill__text">disponibles</span>
-        </div>
-
-        <nav class="filters" aria-label="Filtrar días del calendario">
-          <button type="button" class="filter-btn is-active" data-filter="all">Todos</button>
-          <button type="button" class="filter-btn" data-filter="available">Disponibles</button>
-          <button type="button" class="filter-btn" data-filter="locked">Por abrir</button>
-        </nav>
-      </div>
-    </div>
-  </header>
-
-  <main class="page">
-    <section class="intro">
-      <div class="intro__text">
-        <h2 class="intro__title">24 días de recuerdos, cupones y sorpresas</h2>
-        <p class="intro__lead">
-          Cada ventana se abre sola el día que le toca. Vuelve cada mañana para descubrir la siguiente.
-        </p>
-      </div>
-      <div class="status-card">
-        <span class="material-symbols-outlined fill" aria-hidden="true">featured_seasonal_and_gifts</span>
-        <div>
-          <p id="status-title" class="status-card__title">Cargando…</p>
-          <p id="status-sub" class="status-card__sub"></p>
-        </div>
-      </div>
-    </section>
-
-    <section id="grid" class="bento" aria-label="Calendario de 24 días"></section>
-  </main>
-
-  <footer class="footer">
-    <p>Hecho con cariño para contar los días hasta Navidad.</p>
-    <p class="mono">DICIEMBRE · 01 — 24</p>
-  </footer>
-
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
-    <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
-    <span id="toast-message"></span>
-  </div>
-
-  <dialog id="modal" aria-labelledby="modal-title" aria-describedby="modal-body">
-    <header class="modal__head">
-      <div>
-        <span id="modal-badge" class="tag">Sorpresa</span>
-        <h2 id="modal-title" class="modal__title"></h2>
-        <p id="modal-subtitle" class="modal__subtitle"></p>
-      </div>
-      <button id="modal-close-x" type="button" class="icon-btn" aria-label="Cerrar ventana">
-        <span class="material-symbols-outlined" aria-hidden="true">close</span>
-      </button>
     </header>
 
-    <div class="modal__content">
-      <img id="modal-image" class="modal__image" alt="" hidden>
-      <p id="modal-body" class="modal__body"></p>
-      <div id="modal-extras" class="extras"></div>
-      <div id="modal-coupon" class="coupon" hidden>
-        <div>
-          <p class="coupon__label">Código del vale</p>
-          <p id="modal-code" class="coupon__code mono"></p>
+    <main class="page">
+      <section class="intro">
+        <div class="intro__text">
+          <h2 class="intro__title">
+            24 días de recuerdos, cupones y sorpresas
+          </h2>
+          <p class="intro__lead">
+            Cada ventana se abre sola el día que le toca. Vuelve cada mañana
+            para descubrir la siguiente.
+          </p>
         </div>
-        <span class="material-symbols-outlined" aria-hidden="true">redeem</span>
-      </div>
-    </div>
+        <div class="status-card">
+          <span class="material-symbols-outlined fill" aria-hidden="true"
+            >featured_seasonal_and_gifts</span
+          >
+          <div>
+            <p id="status-title" class="status-card__title">Cargando…</p>
+            <p id="status-sub" class="status-card__sub"></p>
+          </div>
+        </div>
+      </section>
 
-    <footer class="modal__foot">
-      <button id="modal-close-btn" type="button" class="btn btn--ghost">Cerrar</button>
-      <button id="modal-action" type="button" class="btn btn--primary">Guardar</button>
+      <section
+        id="grid"
+        class="bento"
+        aria-label="Calendario de 24 días"
+      ></section>
+    </main>
+
+    <footer class="footer">
+      <p>Hecho con cariño para contar los días hasta Navidad.</p>
+      <p class="mono">DICIEMBRE · 01 — 24</p>
     </footer>
-  </dialog>
 
-  <dialog id="lightbox" class="lightbox" aria-label="Foto ampliada">
-    <div class="lightbox__stage">
-      <img id="lightbox-image" class="lightbox__image" alt="">
-
-      <button id="lightbox-prev" type="button" class="lightbox__nav lightbox__nav--prev" aria-label="Foto anterior">
-        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
-      </button>
-      <button id="lightbox-next" type="button" class="lightbox__nav lightbox__nav--next" aria-label="Foto siguiente">
-        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
-      </button>
-
-      <button id="lightbox-close" type="button" class="icon-btn lightbox__close" aria-label="Cerrar foto ampliada">
-        <span class="material-symbols-outlined" aria-hidden="true">close</span>
-      </button>
-
-      <p id="lightbox-counter" class="lightbox__counter mono" hidden></p>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+      <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+      <span id="toast-message"></span>
     </div>
-  </dialog>
 
-  <script src="Script.js"></script>
-</body>
+    <dialog
+      id="modal"
+      aria-labelledby="modal-title"
+      aria-describedby="modal-body"
+    >
+      <header class="modal__head">
+        <div>
+          <span id="modal-badge" class="tag">Sorpresa</span>
+          <h2 id="modal-title" class="modal__title"></h2>
+          <p id="modal-subtitle" class="modal__subtitle"></p>
+        </div>
+        <button
+          id="modal-close-x"
+          type="button"
+          class="icon-btn"
+          aria-label="Cerrar ventana"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true"
+            >close</span
+          >
+        </button>
+      </header>
+
+      <div class="modal__content">
+        <div id="modal-tree" class="modal-tree" aria-hidden="true" hidden>
+          <svg
+            class="modal-tree__svg"
+            viewBox="0 0 140 160"
+            focusable="false"
+            aria-hidden="true"
+          >
+            <defs>
+              <radialGradient id="treeGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffe2a1" stop-opacity=".5" />
+                <stop offset="100%" stop-color="#ffe2a1" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="treeStarGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fff6dd" stop-opacity=".95" />
+                <stop offset="100%" stop-color="#ffd98a" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="treeTrunk" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#4a2f1c" />
+                <stop offset="50%" stop-color="#7a5535" />
+                <stop offset="100%" stop-color="#4a2f1c" />
+              </linearGradient>
+            </defs>
+
+            <ellipse
+              class="modal-tree__glow"
+              cx="70"
+              cy="84"
+              rx="60"
+              ry="70"
+              fill="url(#treeGlow)"
+            />
+
+            <path d="M70 22 L98 78 H42 Z" fill="#2d6a4f" />
+            <path d="M70 44 L110 112 H30 Z" fill="#245c43" />
+            <path d="M70 68 L121 138 H19 Z" fill="#1b4332" />
+            <rect
+              x="63"
+              y="136"
+              width="14"
+              height="18"
+              rx="4"
+              fill="url(#treeTrunk)"
+            />
+
+            <path
+              d="M54 70 Q70 78 86 70"
+              fill="none"
+              stroke="#c9973b"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-dasharray="1 6"
+              opacity=".8"
+            />
+            <path
+              d="M43 102 Q70 112 97 102"
+              fill="none"
+              stroke="#c9973b"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-dasharray="1 6"
+              opacity=".78"
+            />
+            <path
+              d="M31 128 Q70 140 109 128"
+              fill="none"
+              stroke="#c9973b"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-dasharray="1 6"
+              opacity=".75"
+            />
+
+            <g class="modal-tree__lights">
+              <circle class="tree-light tree-light--gold" cx="59" cy="72" r="2.5" />
+              <circle class="tree-light tree-light--red" cx="71" cy="75" r="2.3" />
+              <circle class="tree-light tree-light--white" cx="83" cy="71" r="2.4" />
+              <circle class="tree-light tree-light--white" cx="50" cy="104" r="2.4" />
+              <circle class="tree-light tree-light--gold" cx="64" cy="108" r="2.5" />
+              <circle class="tree-light tree-light--red" cx="78" cy="108" r="2.3" />
+              <circle class="tree-light tree-light--gold" cx="92" cy="104" r="2.4" />
+              <circle class="tree-light tree-light--red" cx="38" cy="130" r="2.3" />
+              <circle class="tree-light tree-light--gold" cx="52" cy="134" r="2.5" />
+              <circle class="tree-light tree-light--white" cx="66" cy="137" r="2.4" />
+              <circle class="tree-light tree-light--gold" cx="80" cy="137" r="2.5" />
+              <circle class="tree-light tree-light--red" cx="94" cy="133" r="2.3" />
+              <circle class="tree-light tree-light--white" cx="106" cy="129" r="2.4" />
+            </g>
+
+            <circle
+              class="modal-tree__star-glow"
+              cx="70"
+              cy="14"
+              r="18"
+              fill="url(#treeStarGlow)"
+            />
+            <path
+              class="modal-tree__star"
+              d="M70 2 L73.1 9.8 L81.4 10.3 L75 15.6 L77.1 23.7 L70 19.2 L62.9 23.7 L65 15.6 L58.6 10.3 L66.9 9.8 Z"
+              fill="#ffd98a"
+            />
+          </svg>
+        </div>
+
+        <img id="modal-image" class="modal__image" alt="" hidden />
+        <p id="modal-body" class="modal__body"></p>
+        <div id="modal-extras" class="extras"></div>
+        <div id="modal-coupon" class="coupon" hidden>
+          <div>
+            <p class="coupon__label">Código del vale</p>
+            <p id="modal-code" class="coupon__code mono"></p>
+          </div>
+          <span class="material-symbols-outlined" aria-hidden="true"
+            >redeem</span
+          >
+        </div>
+      </div>
+
+      <footer class="modal__foot">
+        <button id="modal-close-btn" type="button" class="btn btn--ghost">
+          Cerrar
+        </button>
+        <button id="modal-action" type="button" class="btn btn--primary">
+          Guardar
+        </button>
+      </footer>
+    </dialog>
+
+    <dialog id="lightbox" class="lightbox" aria-label="Foto ampliada">
+      <div class="lightbox__stage">
+        <img id="lightbox-image" class="lightbox__image" alt="" />
+
+        <button
+          id="lightbox-prev"
+          type="button"
+          class="lightbox__nav lightbox__nav--prev"
+          aria-label="Foto anterior"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true"
+            >arrow_back</span
+          >
+        </button>
+        <button
+          id="lightbox-next"
+          type="button"
+          class="lightbox__nav lightbox__nav--next"
+          aria-label="Foto siguiente"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true"
+            >arrow_forward</span
+          >
+        </button>
+
+        <button
+          id="lightbox-close"
+          type="button"
+          class="icon-btn lightbox__close"
+          aria-label="Cerrar foto ampliada"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true"
+            >close</span
+          >
+        </button>
+
+        <p id="lightbox-counter" class="lightbox__counter mono" hidden></p>
+      </div>
+    </dialog>
+
+    <script src="Script.js"></script>
+  </body>
 </html>
