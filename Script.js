@@ -62,9 +62,9 @@
       gallery: ["./img/img1.webp", "./img/img2.webp"],
       action: "Guardar recuerdo" },
     { day: 2, kind: "cupon", title: "Papitas",
-      body: "Vale por una de las cosas que mas te gusta en esta vida, las papitas de limon.\n\nPero hoy no va a ser un dia tan sencillo, mira este acertijo y guarda su respuesta para mas adelante:\nTodos lo tenemos, pero nadie lo puede guardar. Contigo siempre se me pasa volando, y aun así es el mejor regalo que se puede dar.\n\n<b>¿Qué es? Pista: 6 letras.</b>\n\nPD:Los cupones me los debes enviar al interno para ocuparlos solo tienen un uso💗", coupon: "PAPITAS-02DIC" },
+      body: "Vale por una de las cosas que mas te gusta en esta vida, <b>las papitas de limon🍟🍋‍🟩<b>.\n\nPero hoy no va a ser un dia tan sencillo, mira este acertijo y guarda su respuesta para mas adelante:\n<i><b>'Todos lo tenemos, pero nadie lo puede guardar. Contigo siempre se me pasa volando, y aun así es el mejor regalo que se puede dar.'<i>\n\n<azul><b>¿Qué es? <i>Pista: 6 letras.<i><b><azul>\n\n<b><rojo>PD:<rojo><b> Los cupones me los debes enviar al interno para ocuparlos solo tienen un uso💗", coupon: "PAPITAS-02DIC" },
     { day: 3, kind: "reto", title: "Manos a la masa",
-      body: "Reto de hoy: Como aun tienes mantequilla y cosas para hacer galletas, el reto de hoy sera cocinar y el que mejor decore las galletas se ganara un premio por parte del perdedor.\n\nVamos a ver quien a mejorado mas con sus habilidades en la cocina,\n<b>!MANOS A LA MASA!</b>",
+      body: "<grande><b><rojo>COMPETENCIA\n\n<b>Reto de hoy<b>: Como aún tienes mantequilla y cosas para hacer galletas, el reto que te propongo hoy jueves sera cocinar y el que mejor decore las galletas se ganara un premio por parte del perdedor, <i>el premio lo eligieremso como tu quieras<i>.\n\nVamos a ver quien a mejorado mas con sus habilidades en la cocina,\n<b>!MANOS A LA MASA!</b>",
       gallery: ["./img/img3.webp"], 
       action: "Marcar como completado" },
     { day: 4, kind: "recuerdo", wide: true, title: "Corona de pino", image: IMG_CORONA, imageAlt: "Corona de pino con luces y adornos navideños",
@@ -78,41 +78,41 @@
       body: "Hoy es el dia de las velitas y la velita que mas se demore en apagarse es el que gama el premio; unos mimos, abrazos o besos por parte del perdedor.\n\nTe dejo unas fotos de las beses que hemos prendido velitas juntos y te dejo el otro acertijo:\n\nTengo dos brazos y no tengo cuerpo. No me compran ni me venden, solo me dan. Si me das largo y fuerte, arreglo hasta el peor día.\n\n<b>¿Qué soy?Pista: 6 letras.</b>",
       action: "Marcar como completado",
       gallery: ["./img/img14.webp", "./img/img11.webp", "./img/img4.webp", "./img/img16.webp"] },
-    { day: 8, kind: "cupon", title: "Chocolate caliente a domicilio",
+    { day: 8, kind: "recuerdo", title: "Recuerdos",
       body: "Vale por un chocolate caliente preparado por mí, con malvaviscos y toda la paciencia del mundo.",
-      links: [{text: "Pagina",url: "https://beautiful-melomakarona-59a987.netlify.app"},{text: "Pagina",url: "https://app.netlify.com/projects/elaborate-alpaca-676927/overview"}] },
-    { day: 9, kind: "recuerdo", title: "Galletas de jengibre",
+      links: [{text: "Pagina",url: "https://beautiful-melomakarona-59a987.netlify.app"},{text: "Pagina",url: "https://elaborate-alpaca-676927.netlify.app"}] },
+    { day: 9, kind: "reto", title: "Playlist navideña",
       body: "Reto de hoy: hornear una tanda de galletas y decorarlas con la cara más rara que se nos ocurra.", action: "Marcar como completado" },
     { day: 10, kind: "reto", title: "Dia de fotos",
-      body: "Escribe aquí el recuerdo que más te hace sonreír de las primeras fiestas juntos.", action: "Guardar recuerdo" },
+      body: "recreemos fotos viejas o que siempre haz querido", action: "Guardar recuerdo" },
     { day: 11, kind: "nota", title: "Lo que más me gusta",
       body: "Cinco cosas pequeñas de ti que me hacen feliz sin que te des cuenta.", action: "Guardar recuerdo" },
-    { day: 12, kind: "carta", wide: true, title: "Mitad del camino",
-      body: "Ya vamos por la mitad. Gracias por abrir cada ventana con tanta ilusión; lo mejor todavía está por llegar.", action: "Guardar recuerdo" },
+    { day: 12, kind: "carta", wide: true, title: "Promesa del proximo año",
+      body: "Ya vamos por la mitad. Gracias por abrir cada ventana con tanta ilusión; lo mejor todavía está por llegar. Acertigo:Soy suave y calentita. No soy un abrigo, pero en las noches de película me compartes, y cuando hace frío nos envuelvo a los dos.\n ¿Qué soy?Pista: 5 letras.", action: "Guardar recuerdo" },
     { day: 13, kind: "cupon", title: "Masaje de 20 minutos",
       body: "Vale por un masaje de espalda con música navideña de fondo. Sin prisa y sin móviles.", coupon: "MASAJE-13DIC" },
-    { day: 14, kind: "recuerdo", wide: true, title: "Foto secreta",
+    { day: 14, kind: "recuerdo", wide: true, title: "Foto secreta", image: "https://i.pinimg.com/736x/79/92/b2/7992b20201b41866995132312103f68c.jpg", imageAlt: "Foto de invierno con luces y nieve",
       body: "Una foto de invierno que guardé para este día. Mírala despacio y cuéntame qué recuerdas.", action: "Guardar recuerdo" },
-    { day: 15, kind: "reto", title: "Villancico a dúo",
-      body: "Reto de hoy: cantar un villancico completo juntos. Se valora la desafinación con entusiasmo.", action: "Marcar como completado" },
-    { day: 16, kind: "cupon", title: "Cena a tu elección",
+    { day: 15, kind: "reto", title: "•	Hacer una lista de 10 metas para 2027 entre los dos",
+      body: "Reto de hoy: cantar un villancico completo juntos. Se valora la desafinación con entusiasmo. Acertijo:Soy uno de los tres regalos que le llevaron al niño en el portal. Soy amarillo, brillo y valgo mucho, pero lo mejor que tienes no se compra conmigo.\n ¿Qué soy? Pista: 3 letras.", action: "Marcar como completado" },
+    { day: 16, kind: "cupon", title: "tú decides",
       body: "Tú eliges el restaurante o el menú casero, y yo pongo la mesa, las velas y el postre.", coupon: "CENA-16DIC" },
     { day: 17, kind: "nota", title: "Carta corta",
       body: "Hay días en que solo hace falta decirlo: gracias por estar. Gracias por todo este año.", action: "Guardar recuerdo" },
     { day: 18, kind: "reto", title: "Escribe un deseo",
-      body: "Reto de hoy: escribe un deseo para el año nuevo en un papelito y guárdalo hasta el 31.", action: "Marcar como completado" },
-    { day: 19, kind: "cupon", title: "Mañana de pijama",
+      body: "Reto de hoy: escribe un deseo para el año nuevo en un papelito y guárdalo hasta el 31.Acertijo:Siempre estoy por llegar, pero nunca me alcanzas: cuando llego, ya me llaman 'hoy'. Contigo quiero que sean los más bonitos. \n¿Qué soy?Pista: 6 letras.", action: "Marcar como completado" },
+    { day: 19, kind: "nota", title: "audio",
       body: "Vale por una mañana entera en pijama: desayuno largo, series y cero planes.", coupon: "PIJAMA-19DIC" },
     { day: 20, kind: "reto", wide: true, title: "Tarjeta hecha a mano",
-      body: "Mini-actividad navideña: hagamos juntos una tarjeta con recortes, brillantina y mucho pegamento.", action: "Marcar como completado" },
+      body: "Mini-actividad navideña: hagamos juntos una tarjeta con recortes, brillantina y mucho pegamento. acertijo: Cada 7 de diciembre me encienden, lloro lágrimas de cera y alumbro deseos. Cuanto más trabajo, menos soy. \n¿Qué soy?Pista: 4 letras.", action: "Marcar como completado" },
     { day: 21, kind: "nota", title: "La noche más larga",
       body: "Hoy es el solsticio: la noche más larga del año. Perfecta para mantas, luces y una buena conversación.", action: "Guardar recuerdo" },
     { day: 22, kind: "cupon", title: "Paseo de luces",
       body: "Vale por un paseo nocturno para ver las luces del barrio, con chocolate para llevar.", coupon: "LUCES-22DIC" },
     { day: 23, kind: "carta", wide: true, title: "Víspera de Navidad",
-      body: "Última pista antes de Nochebuena: mañana el regalo más grande te está esperando.", action: "Guardar recuerdo" },
+      body: "Última pista antes de Nochebuena: mañana el regalo más grande te está esperando. Acertijo: Soy el último de los doce, pero el primero en el que se encienden las luces, huele a buñuelos y empiezan las novenas.\n ¿Qué mes soy?Pista: 9 letras.", action: "Guardar recuerdo", tree: true },
     { day: 24, kind: "final", title: "Regalo especial de Nochebuena", image: IMG_FINAL, imageAlt: "Cinnamoroll navideño sobre una nube con estrellas doradas y regalo",
-      body: "Ha llegado el momento: aquí está la gran sorpresa final de este calendario. ¡Feliz Navidad!", coupon: "NOCHEBUENA-24", action: "Copiar código", tree: true }
+      body: "Ha llegado el momento: aquí está la gran sorpresa final de este calendario. ¡Feliz Navidad!", coupon: "NOCHEBUENA-24", action: "Copiar código"}
   ];
 
   var KIND_META = {
@@ -162,6 +162,7 @@
   var lightboxTouchX = null;
   var lightboxTouchY = null;
   var sparklesControl = null;
+  var snowControl = null;
 
   /* ---------- Animaciones encendidas/apagadas ----------
      Por defecto están encendidas aunque Windows tenga los efectos de
@@ -211,6 +212,13 @@
       saveMotionPreference();
       applyMotionPreference();
       if (sparklesControl) sparklesControl.setEnabled(motionEnabled);
+      if (snowControl) snowControl.setEnabled(motionEnabled);
+      if (!motionEnabled) {
+        resetFilterTransition();
+        stopLockedShakes();
+      } else {
+        scheduleLockedShake();
+      }
       showToast(motionEnabled ? "Animaciones activadas." : "Animaciones desactivadas.");
     });
   }
@@ -409,6 +417,32 @@
     if (media.complete && media.naturalWidth === 0) replaceWithIcon();
   }
 
+  /* ---------- Picos de hielo ----------
+     Las tarjetas bloqueadas cuelgan carámbanos del borde superior.
+     Cuantos más días falten para abrirlas, más picos y más largos;
+     cuando la fecha se acerca, la escarcha se reduce. */
+  function iceSpikesMarkup(day, daysLeft) {
+    if (daysLeft <= 0) return "";
+
+    // Escala absoluta: 22 días de espera = máximo de hielo; 1 día = mínimo.
+    var closeness = Math.min(1, daysLeft / 22);
+    var count = Math.max(2, Math.round(2 + closeness * 9));
+    var tallest = 7 + closeness * 10;
+    var html = '<span class="card__icicles" aria-hidden="true">';
+
+    for (var i = 0; i < count; i++) {
+      var spread = (i + 0.5) / count;
+      // Desorden estable (sin Math.random) para que no parezca una rejilla.
+      var wobble = (((day * 37 + i * 61) % 13) - 6) / 100;
+      var left = Math.min(97, Math.max(3, Math.round((spread + wobble) * 100)));
+      var width = 5 + ((day * 7 + i * 5) % 5);
+      var height = Math.round(tallest * (0.6 + (((day * 13 + i * 29) % 10) / 10) * 0.5));
+      html += '<span class="card__ice" style="left:' + left + '%;width:' + width + 'px;height:' + height + 'px"></span>';
+    }
+
+    return html + "</span>";
+  }
+
   // Todas las tarjetas del mismo día comparten estructura y tamaño sin importar su estado.
   function buildCard(item, status, now) {
     var meta = KIND_META[item.kind];
@@ -481,6 +515,10 @@
             ? '<p class="card__hint">' + hintHtml(item, now) + "</p>"
             : '<h3 class="card__title">' + escapeHtml(item.title) + "</h3>") +
         "</div>";
+    }
+
+    if (locked) {
+      html += iceSpikesMarkup(item.day, daysUntil(item.day, now));
     }
 
     var btn = document.createElement("button");
@@ -598,15 +636,195 @@
     }
   }
 
-  /* ---------- Filtros ---------- */
+  /* ---------- Filtros ----------
+     Al cambiar de filtro las tarjetas no deben saltar: las que se quedan
+     se deslizan hasta su nueva posición (FLIP), las que desaparecen se
+     desvanecen en su sitio y el alto de la cuadrícula se anima para que
+     el pie no dé un salto. Las bloqueadas que entran se descongelan. */
 
-  function applyFilter() {
-    var cards = grid.querySelectorAll(".card");
-    Array.prototype.forEach.call(cards, function (card) {
-      var locked = card.getAttribute("data-status") === "locked";
-      var show = currentFilter === "all" || (currentFilter === "available" && !locked) || (currentFilter === "locked" && locked);
-      card.classList.toggle("is-hidden", !show);
+  var FILTER_EASE = "cubic-bezier(0.2, 0.7, 0.2, 1)";
+  var filterAnimations = [];
+  var filterGhosts = [];
+  var filterCleanupTimer = null;
+
+  function cardMatchesFilter(card) {
+    var locked = card.getAttribute("data-status") === "locked";
+    return currentFilter === "all" ||
+      (currentFilter === "available" && !locked) ||
+      (currentFilter === "locked" && locked);
+  }
+
+  function setFilterState() {
+    Array.prototype.forEach.call(grid.querySelectorAll(".card"), function (card) {
+      card.classList.toggle("is-hidden", !cardMatchesFilter(card));
     });
+  }
+
+  function clearFilterClasses() {
+    Array.prototype.forEach.call(grid.querySelectorAll(".card"), function (card) {
+      card.classList.remove("is-filter-entering", "is-defrosting");
+      card.style.removeProperty("--filter-delay");
+    });
+  }
+
+  function removeFilterGhost(ghost) {
+    if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost);
+  }
+
+  function resetFilterTransition() {
+    if (filterCleanupTimer) {
+      clearTimeout(filterCleanupTimer);
+      filterCleanupTimer = null;
+    }
+    filterAnimations.forEach(function (animation) {
+      try { animation.cancel(); } catch (e) {}
+    });
+    filterAnimations = [];
+    filterGhosts.forEach(removeFilterGhost);
+    filterGhosts = [];
+    clearFilterClasses();
+    grid.style.height = "";
+    grid.style.overflow = "";
+  }
+
+  function makeFilterGhost(card, rect) {
+    var ghost = card.cloneNode(true);
+    ghost.classList.remove("is-filter-entering", "is-defrosting", "is-revealing", "is-tapped", "is-today");
+    ghost.classList.add("is-revealed", "card--filter-ghost");
+    ghost.removeAttribute("data-day");
+    ghost.setAttribute("aria-hidden", "true");
+    ghost.tabIndex = -1;
+    ghost.style.left = rect.left + "px";
+    ghost.style.top = rect.top + "px";
+    ghost.style.width = rect.width + "px";
+    ghost.style.height = rect.height + "px";
+    document.body.appendChild(ghost);
+    filterGhosts.push(ghost);
+
+    var animation = ghost.animate(
+      [
+        { opacity: 1, transform: "scale(1)" },
+        { opacity: 0, transform: "scale(0.96)" }
+      ],
+      { duration: 320, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" }
+    );
+    filterAnimations.push(animation);
+  }
+
+  function animateFilterChange() {
+    if (typeof grid.animate !== "function") return false;
+
+    var cards = Array.prototype.slice.call(grid.querySelectorAll(".card"));
+    var before = [];
+    var changed = false;
+
+    cards.forEach(function (card) {
+      var wasVisible = !card.classList.contains("is-hidden");
+      var willShow = cardMatchesFilter(card);
+      if (wasVisible !== willShow) changed = true;
+      if (wasVisible) before.push({ card: card, rect: card.getBoundingClientRect() });
+    });
+
+    if (!changed) return true;
+
+    var oldHeight = grid.getBoundingClientRect().height;
+    var vanishing = [];
+
+    before.forEach(function (item) {
+      if (cardMatchesFilter(item.card)) return;
+      var rect = item.rect;
+      if (rect.bottom < 0 || rect.top > window.innerHeight || !rect.width) return;
+      vanishing.push(item);
+    });
+
+    resetFilterTransition();
+
+    vanishing.forEach(function (item) {
+      makeFilterGhost(item.card, item.rect);
+    });
+
+    setFilterState();
+
+    var newHeight = grid.getBoundingClientRect().height;
+    grid.style.height = oldHeight + "px";
+    grid.style.overflow = "clip";
+    grid.getBoundingClientRect();
+
+    var entering = 0;
+    cards.forEach(function (card) {
+      if (card.classList.contains("is-hidden")) return;
+
+      // Un filtro es una acción del usuario: si alguna tarjeta aún no se
+      // había revelado por scroll, se muestra ya para que no quede en blanco.
+      if (!card.classList.contains("is-revealed")) {
+        card.classList.add("is-revealed");
+        if (cardObserver) cardObserver.unobserve(card);
+      }
+
+      var previous = null;
+      for (var i = 0; i < before.length; i++) {
+        if (before[i].card === card) { previous = before[i]; break; }
+      }
+
+      if (previous) {
+        var now = card.getBoundingClientRect();
+        var dx = previous.rect.left - now.left;
+        var dy = previous.rect.top - now.top;
+        if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
+          var move = card.animate(
+            [
+              { transform: "translate(" + dx + "px, " + dy + "px)" },
+              { transform: "translate(0, 0)" }
+            ],
+            { duration: 500, easing: FILTER_EASE }
+          );
+          filterAnimations.push(move);
+        }
+
+        // Al elegir "Por abrir" también se escarchan las bloqueadas que ya
+        // estaban visibles, no solo las que aparecen con el filtro.
+        if (currentFilter === "locked" && card.getAttribute("data-status") === "locked") {
+          var existingDelay = Math.min(entering, 6) * 45;
+          entering++;
+          card.style.setProperty("--filter-delay", existingDelay + "ms");
+          card.classList.add("is-defrosting");
+        }
+        return;
+      }
+
+      var delay = Math.min(entering, 6) * 45;
+      entering++;
+      card.style.setProperty("--filter-delay", delay + "ms");
+      card.classList.remove("is-revealing");
+      card.classList.add("is-revealed", "is-filter-entering");
+      if (card.getAttribute("data-status") === "locked") {
+        card.classList.add("is-defrosting");
+      }
+      if (cardObserver) cardObserver.unobserve(card);
+    });
+
+    if (Math.abs(newHeight - oldHeight) > 0.5) {
+      var height = grid.animate(
+        [
+          { height: oldHeight + "px" },
+          { height: newHeight + "px" }
+        ],
+        { duration: 480, easing: FILTER_EASE, fill: "both" }
+      );
+      filterAnimations.push(height);
+    }
+
+    filterCleanupTimer = setTimeout(function () {
+      resetFilterTransition();
+    }, 1250);
+
+    return true;
+  }
+
+  function applyFilter(animate) {
+    if (animate && !animationsOff() && animateFilterChange()) return;
+    resetFilterTransition();
+    setFilterState();
   }
 
   Array.prototype.forEach.call(document.querySelectorAll(".filter-btn"), function (btn) {
@@ -615,8 +833,79 @@
       Array.prototype.forEach.call(document.querySelectorAll(".filter-btn"), function (b) {
         b.classList.toggle("is-active", b === btn);
       });
-      applyFilter();
+      applyFilter(true);
     });
+  });
+
+  /* ---------- Temblor aleatorio de las bloqueadas ----------
+     Cada 5-10 segundos tiemblan entre 1 y 3 tarjetas bloqueadas
+     elegidas al azar. Solo se activa si hay más de 10 bloqueadas
+     visibles; con pocas, el efecto desaparece. */
+  var lockedShakeTimer = null;
+  var lockedShakeBursts = [];
+
+  function stopLockedShakes() {
+    if (lockedShakeTimer) {
+      clearTimeout(lockedShakeTimer);
+      lockedShakeTimer = null;
+    }
+    lockedShakeBursts.forEach(function (timer) { clearTimeout(timer); });
+    lockedShakeBursts = [];
+    Array.prototype.forEach.call(grid.querySelectorAll(".card.is-shaking"), function (card) {
+      card.classList.remove("is-shaking");
+    });
+  }
+
+  function scheduleLockedShake() {
+    if (lockedShakeTimer) clearTimeout(lockedShakeTimer);
+    if (animationsOff() || document.hidden) return;
+    lockedShakeTimer = setTimeout(runLockedShake, 5000 + Math.random() * 5000);
+  }
+
+  function runLockedShake() {
+    lockedShakeTimer = null;
+    lockedShakeBursts = [];
+
+    var locked = [];
+    Array.prototype.forEach.call(grid.querySelectorAll(".card.is-locked:not(.is-hidden)"), function (card) {
+      if (!card.classList.contains("is-defrosting") && !card.classList.contains("is-filter-entering")) {
+        locked.push(card);
+      }
+    });
+
+    if (animationsOff() || document.hidden || modal.open || filterCleanupTimer || locked.length <= 10) {
+      scheduleLockedShake();
+      return;
+    }
+
+    // Barajado para no repetir siempre las mismas tarjetas.
+    for (var i = locked.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = locked[i];
+      locked[i] = locked[j];
+      locked[j] = tmp;
+    }
+
+    var total = 1 + Math.floor(Math.random() * Math.min(3, locked.length));
+    for (var k = 0; k < total; k++) {
+      (function (card, delay) {
+        var timer = setTimeout(function () {
+      if (!card.isConnected || card.classList.contains("is-hidden")) return;
+          shakeCard(card);
+        }, delay);
+        lockedShakeBursts.push(timer);
+      })(locked[k], k * 110 + Math.round(Math.random() * 80));
+    }
+
+    scheduleLockedShake();
+  }
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      stopLockedShakes();
+    } else {
+      scheduleLockedShake();
+    }
   });
 
   /* ---------- Toast ---------- */
@@ -684,6 +973,8 @@
 
   function shakeCard(card) {
     if (!card || animationsOff()) return;
+    var shaking = grid.querySelectorAll(".card.is-locked.is-shaking");
+    if (!card.classList.contains("is-shaking") && shaking.length >= 3) return;
     card.classList.remove("is-shaking");
     void card.offsetWidth;
     card.classList.add("is-shaking");
@@ -913,6 +1204,113 @@
     return legacyCopy(text);
   }
 
+  /* ---------- Cinna de recompensa ----------
+     Cada acción completada (copiar un cupón, guardar un recuerdo…) muestra
+     a Cinna en la esquina superior derecha. El GIF dura 2,8 s y está en
+     bucle infinito, así que lo retiramos al acabar su primera vuelta.
+     En PC, además, cinco clics seguidos en una zona vacía (fuera de
+     tarjetas y controles) también la invocan. */
+
+  var CINNA_SRC = "./img/cinna.gif";
+  var CINNA_DURATION = 2800; // una vuelta completa del GIF
+  var CINNA_LEAVE = 240;     // fundido de salida
+  var cinnaTimer = null;
+  var cinnaPreload = null;
+
+  function preloadCinna() {
+    if (cinnaPreload) return;
+    cinnaPreload = new Image();
+    cinnaPreload.src = CINNA_SRC;
+  }
+
+  // Los <dialog> abiertos viven en la capa superior: si hay uno delante,
+  // Cinna se inserta dentro para que no quede tapada por el fondo oscuro.
+  function cinnaHost() {
+    if (lightbox.open) return lightbox;
+    if (modal.open) return modal;
+    return document.body;
+  }
+
+  function clearCinna() {
+    clearTimeout(cinnaTimer);
+    cinnaTimer = null;
+    var current = document.querySelector(".cinna");
+    if (current && current.parentNode) current.parentNode.removeChild(current);
+  }
+
+  function showCinna() {
+    clearCinna();
+
+    var img = document.createElement("img");
+    img.className = "cinna";
+    img.src = CINNA_SRC;
+    img.alt = "";
+    img.decoding = "async";
+    img.draggable = false;
+    img.setAttribute("aria-hidden", "true");
+
+    // Crear una imagen nueva cada vez hace que el GIF empiece siempre
+    // desde el primer fotograma (el archivo ya está en la caché).
+    cinnaHost().appendChild(img);
+
+    cinnaTimer = setTimeout(function () {
+      img.classList.add("is-leaving");
+      cinnaTimer = setTimeout(function () {
+        if (img.parentNode) img.parentNode.removeChild(img);
+      }, CINNA_LEAVE);
+    }, CINNA_DURATION);
+  }
+
+  // Se precarga en segundo plano para que la primera aparición sea rápida.
+  if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(preloadCinna, { timeout: 2500 });
+  } else {
+    setTimeout(preloadCinna, 1200);
+  }
+
+  /* Cinco clics seguidos sobre una zona vacía (solo con ratón) */
+  var EMPTY_CLICKS_NEEDED = 5;
+  var EMPTY_CLICKS_TIMEOUT = 2000;
+  var emptyClickCount = 0;
+  var emptyClickTimer = null;
+
+  function isPcPointer() {
+    return window.matchMedia
+      ? window.matchMedia("(hover: hover) and (pointer: fine)").matches
+      : !("ontouchstart" in window);
+  }
+
+  function isEmptyPageClick(target) {
+    if (!(target instanceof Element)) return false;
+    return !target.closest(
+      ".card, button, a, input, textarea, select, label, summary, dialog, [role='button'], .toast"
+    );
+  }
+
+  document.addEventListener("click", function (e) {
+    // e.detail === 0 corresponde a activaciones por teclado.
+    if (!isPcPointer() || e.detail === 0) return;
+
+    if (!isEmptyPageClick(e.target)) {
+      emptyClickCount = 0;
+      clearTimeout(emptyClickTimer);
+      return;
+    }
+
+    emptyClickCount++;
+    clearTimeout(emptyClickTimer);
+
+    if (emptyClickCount >= EMPTY_CLICKS_NEEDED) {
+      emptyClickCount = 0;
+      showCinna();
+      return;
+    }
+
+    emptyClickTimer = setTimeout(function () {
+      emptyClickCount = 0;
+    }, EMPTY_CLICKS_TIMEOUT);
+  });
+
   $("modal-close-x").addEventListener("click", function () { modal.close(); });
   $("modal-close-btn").addEventListener("click", function () { modal.close(); });
   modalImage.addEventListener("error", function () { modalImage.hidden = true; });
@@ -994,6 +1392,7 @@
       copyText(item.coupon).then(
         function () {
           showToast("Código " + item.coupon + " copiado.");
+          showCinna();
           modalAction.textContent = "¡Copiado!";
           setTimeout(function () {
             if (modal.open && currentDay === item && item.coupon) {
@@ -1010,6 +1409,7 @@
 
     modal.close();
     showToast("¡Listo! Sorpresa guardada.");
+    showCinna();
   });
 
   /* ---------- Destellos dorados ----------
@@ -1142,6 +1542,237 @@
     return sparklesControl;
   }
 
+  /* ---------- Nieve sutil por rachas ----------
+     Un canvas aparte dibuja copos suaves durante unos segundos y luego
+     descansa. Usa sprites ya renderizados, DPR limitado y se pausa al
+     ocultar la pestaña para no gastar batería. */
+  function startSnow() {
+    if (snowControl) return snowControl;
+
+    var canvas = document.createElement("canvas");
+    canvas.className = "snow";
+    canvas.setAttribute("aria-hidden", "true");
+    canvas.hidden = true;
+    document.body.appendChild(canvas);
+
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    var width = 0;
+    var height = 0;
+    var flakes = [];
+    var rafId = null;
+    var timerId = null;
+    var resizeTimer = null;
+    var running = false;
+    var enabled = true;
+    var startedAt = 0;
+    var duration = 0;
+    var lastDraw = 0;
+
+    function rand(min, max) { return min + Math.random() * (max - min); }
+
+    function drawArms(c, radius) {
+      for (var i = 0; i < 6; i++) {
+        var angle = (Math.PI / 3) * i;
+        c.beginPath();
+        c.moveTo(0, 0);
+        c.lineTo(Math.cos(angle) * radius, Math.sin(angle) * radius);
+        c.stroke();
+      }
+    }
+
+    function makeSoftSprite() {
+      var sprite = document.createElement("canvas");
+      sprite.width = sprite.height = 32;
+      var c = sprite.getContext("2d");
+      var glow = c.createRadialGradient(16, 16, 0, 16, 16, 16);
+      glow.addColorStop(0, "rgba(255, 255, 255, 0.96)");
+      glow.addColorStop(0.32, "rgba(246, 251, 254, 0.92)");
+      glow.addColorStop(0.62, "rgba(168, 195, 211, 0.5)");
+      glow.addColorStop(1, "rgba(176, 201, 215, 0)");
+      c.fillStyle = glow;
+      c.fillRect(0, 0, 32, 32);
+      return sprite;
+    }
+
+    function makeCrystalSprite() {
+      var sprite = document.createElement("canvas");
+      sprite.width = sprite.height = 32;
+      var c = sprite.getContext("2d");
+      c.translate(16, 16);
+      c.lineCap = "round";
+
+      // Un borde frío muy tenue hace visible el copo sobre fondos claros.
+      c.strokeStyle = "rgba(150, 178, 193, 0.5)";
+      c.lineWidth = 3;
+      drawArms(c, 10);
+
+      c.strokeStyle = "rgba(255, 255, 255, 0.96)";
+      c.lineWidth = 1.3;
+      drawArms(c, 9.4);
+
+      c.fillStyle = "rgba(255, 255, 255, 0.95)";
+      c.beginPath();
+      c.arc(0, 0, 1.7, 0, Math.PI * 2);
+      c.fill();
+      return sprite;
+    }
+
+    var softSprite = makeSoftSprite();
+    var crystalSprite = makeCrystalSprite();
+
+    function makeFlake(initial) {
+      return {
+        x: Math.random() * width,
+        y: initial ? Math.random() * height : rand(-26, -10),
+        size: rand(1.3, 3.4),
+        speed: rand(18, 44),
+        sway: rand(8, 30),
+        phase: Math.random() * Math.PI * 2,
+        spin: rand(0.18, 0.55),
+        alpha: rand(0.34, 0.72),
+        crystal: Math.random() < 0.16
+      };
+    }
+
+    function fillFlakes() {
+      var count = Math.max(18, Math.min(64, Math.round(width / 22)));
+      flakes = [];
+      for (var i = 0; i < count; i++) flakes.push(makeFlake(true));
+    }
+
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.max(1, Math.floor(width * dpr));
+      canvas.height = Math.max(1, Math.floor(height * dpr));
+      canvas.style.width = width + "px";
+      canvas.style.height = height + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (running) fillFlakes();
+    }
+
+    function frame(time) {
+      if (!running || !enabled) {
+        rafId = null;
+        return;
+      }
+      rafId = requestAnimationFrame(frame);
+
+      if (!startedAt) startedAt = time;
+      if (time - lastDraw < 33) return;
+      var dt = lastDraw ? Math.min((time - lastDraw) / 1000, 0.06) : 0.016;
+      lastDraw = time;
+
+      var elapsed = time - startedAt;
+      if (elapsed >= duration) {
+        stopBurst(true);
+        return;
+      }
+
+      // La racha entra y sale con un fundido suave.
+      var fadeIn = Math.min(1, elapsed / 2200);
+      var fadeOut = Math.min(1, Math.max(0, duration - elapsed) / 2400);
+      var envelope = Math.min(fadeIn, fadeOut);
+      envelope = envelope * envelope * (3 - 2 * envelope);
+
+      ctx.clearRect(0, 0, width, height);
+      for (var i = 0; i < flakes.length; i++) {
+        var p = flakes[i];
+        p.y += p.speed * dt;
+        p.phase += p.spin * dt;
+
+        if (p.y > height + 14) {
+          if (elapsed < duration - 2400) {
+            flakes[i] = makeFlake(false);
+          }
+          continue;
+        }
+
+        var x = p.x + Math.sin(p.phase) * p.sway;
+        var drawSize = p.size * (p.crystal ? 2.6 : 2.1);
+        ctx.globalAlpha = p.alpha * envelope;
+        ctx.drawImage(
+          p.crystal ? crystalSprite : softSprite,
+          x - drawSize / 2,
+          p.y - drawSize / 2,
+          drawSize,
+          drawSize
+        );
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function stopBurst(scheduleNext) {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      if (timerId !== null) {
+        clearTimeout(timerId);
+        timerId = null;
+      }
+      running = false;
+      startedAt = 0;
+      lastDraw = 0;
+      ctx.clearRect(0, 0, width, height);
+      canvas.hidden = true;
+
+      if (scheduleNext !== false && enabled && !document.hidden) {
+        scheduleBurst(rand(18000, 30000));
+      }
+    }
+
+    function startBurst() {
+      timerId = null;
+      if (!enabled || document.hidden || running) return;
+
+      resize();
+      fillFlakes();
+      startedAt = 0;
+      duration = rand(12000, 16000);
+      lastDraw = 0;
+      running = true;
+      canvas.hidden = false;
+      rafId = requestAnimationFrame(frame);
+    }
+
+    function scheduleBurst(delay) {
+      if (!enabled || document.hidden) return;
+      if (timerId !== null) clearTimeout(timerId);
+      timerId = setTimeout(startBurst, delay);
+    }
+
+    function setEnabled(on) {
+      enabled = on;
+      if (!enabled) {
+        stopBurst(false);
+      } else {
+        scheduleBurst(2200);
+      }
+    }
+
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(resize, 180);
+    }, { passive: true });
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        stopBurst(false);
+      } else if (enabled) {
+        scheduleBurst(1800);
+      }
+    });
+
+    resize();
+    snowControl = { setEnabled: setEnabled };
+    setEnabled(motionEnabled);
+    return snowControl;
+  }
+
   /* ---------- Sombra del encabezado al hacer scroll ---------- */
   var topbar = document.querySelector(".topbar");
   var scrollTick = false;
@@ -1163,11 +1794,13 @@
 
   // También puedes probar el formato desde la consola del navegador:
   //   Adviento.formatBody("<b>Hola</b> <grande>mundo</grande>")
-  window.Adviento = { formatBody: formatBody, renderAcrostic: renderAcrostic };
+  window.Adviento = { formatBody: formatBody, renderAcrostic: renderAcrostic, showCinna: showCinna };
 
   startSparkles();
+  startSnow();
   render();
   updateTopbar();
+  scheduleLockedShake();
 
   // Se refresca cada minuto para que los días se abran solos al cambiar la fecha
   var lastDate = getNow().toDateString();
