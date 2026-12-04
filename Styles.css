@@ -809,6 +809,134 @@ dialog::backdrop { background: rgba(26, 28, 26, 0.52); }
 .modal__image { width: 100%; height: 192px; object-fit: cover; border-radius: var(--radius-lg); border: 1px solid var(--outline-variant); }
 .modal__body { color: var(--on-surface-variant); white-space: pre-line; }
 
+/* Partida animada de tres en raya del día 6. */
+.modal-tictactoe {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, #fffdf7, #f3f4f1);
+}
+.modal-tictactoe[hidden] { display: none; }
+.modal-tictactoe__label {
+  color: var(--on-surface-variant);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.modal-tictactoe__board { display: block; width: min(100%, 240px); height: auto; overflow: visible; }
+.tictactoe__grid { fill: none; stroke: #c1c8c2; stroke-width: 3; stroke-linecap: round; }
+.tictactoe__mark { fill: none; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; animation: tictactoe-mark 560ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.tictactoe__mark--heart { fill: var(--cranberry); stroke: var(--cranberry); }
+.tictactoe__mark--star { fill: var(--gold); stroke: var(--gold); }
+.tictactoe__move-1 { animation-delay: 350ms; }
+.tictactoe__move-2 { animation-delay: 1050ms; }
+.tictactoe__move-3 { animation-delay: 1750ms; }
+.tictactoe__move-4 { animation-delay: 2450ms; }
+.tictactoe__move-5 { animation-delay: 3150ms; }
+.tictactoe__win-line { fill: none; stroke: var(--cranberry); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; animation: tictactoe-win 680ms ease-out 3900ms forwards; }
+.modal-tictactoe__result { color: var(--gold-dark); font-family: var(--font-display); font-size: 22px; font-weight: 700; opacity: 0; animation: tictactoe-result 450ms ease-out 4400ms forwards; }
+@keyframes tictactoe-mark {
+  0% { opacity: 0; stroke-dashoffset: 100; }
+  20% { opacity: 1; }
+  100% { opacity: 1; stroke-dashoffset: 0; }
+}
+@keyframes tictactoe-win {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes tictactoe-result {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+html.motion-off .tictactoe__mark { opacity: 1; stroke-dashoffset: 0; }
+html.motion-off .tictactoe__win-line { stroke-dashoffset: 0; }
+html.motion-off .modal-tictactoe__result { opacity: 1; }
+
+/* Acertijo que bloquea el contenido de la carta del día 12. */
+.modal-riddle {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, #fffaf0, var(--gold-tint));
+}
+.modal-riddle[hidden] { display: none; }
+.modal-riddle__head { display: flex; align-items: center; gap: 12px; }
+.modal-riddle__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--gold-dark);
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.modal-riddle__eyebrow {
+  color: var(--gold-text);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.modal-riddle__title {
+  margin-top: 1px;
+  color: var(--gold-dark);
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.1;
+  font-weight: 600;
+}
+.modal-riddle__text {
+  color: var(--gold-dark);
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+.modal-riddle__form { display: flex; flex-direction: column; gap: 6px; }
+.modal-riddle__label { color: var(--gold-text); font-size: 12px; font-weight: 700; }
+.modal-riddle__row { display: flex; flex-wrap: wrap; gap: 8px; }
+.modal-riddle__input {
+  flex: 1 1 140px;
+  min-width: 0;
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 1px solid var(--outline-variant);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--on-surface);
+  font-family: inherit;
+  font-size: 14px;
+}
+.modal-riddle__input::placeholder { color: var(--outline); }
+.modal-riddle__input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-color: var(--gold);
+}
+.modal-riddle__check { flex: 0 0 auto; min-height: 42px; }
+.modal-riddle__feedback {
+  min-height: 18px;
+  color: var(--on-surface-variant);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.modal-riddle__feedback.is-error { color: var(--cranberry-dark); font-weight: 700; }
+.modal-riddle__feedback.is-correct { color: var(--pine); font-weight: 700; }
+.modal-riddle.is-shaking { animation: shake 320ms ease-in-out; }
+.modal__body.is-revealing { animation: riddle-reveal 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes riddle-reveal {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
 /* Árbol luminoso del día 24. Se muestra solo cuando `item.tree` está activo. */
 .modal-tree {
   display: flex;

@@ -26,6 +26,9 @@
      wide:   true -> la tarjeta ocupa 2 columnas
      acrostic: true -> la primera estrofa se muestra como acróstico
                        (primera letra de cada verso grande y en color)
+     riddle: acertijo que hay que responder antes de ver el body
+     answer: respuesta o lista de respuestas válidas para el acertijo
+     previewText: texto corto para la tarjeta cuando el body está oculto
      image:  URL opcional (se ve en la tarjeta y en la ventana)
      coupon: código opcional del vale
      links:   lista opcional de enlaces: [{ text: "Nuestra canción", url: "https://..." }]
@@ -68,19 +71,19 @@
       gallery: ["./img/img3.webp"], 
       action: "Marcar como completado" },
     { day: 4, kind: "recuerdo", wide: true, title: "Corona de pino", image: IMG_CORONA, imageAlt: "Corona de pino con luces y adornos navideños",
-      body: "Ya van 3 navidades que veremos juntos y cada una te amo mas y me gustaria pasar el resto contigo y formar una familia.\n\nAqui tienes el otro acertijo:\nBrillo en la punta del árbol y una noche guié a tres reyes hasta un portal. En el cielo soy una entre millones, y aun así hay quien me pide deseos.\n\n<b>¿Qué soy? Pista: 8 letras</b>", action: "Guardar recuerdo",
+      body: "Ya van 3 navidades que veremos juntos y cada una te amo mas y me gustaria pasar el resto contigo y formar una familia solo contigo por el resto de las navidades que vean mis ojos, ya sea una o mil.\n\nAqui tienes el otro acertijo:\n<b><i>'Brillo en la punta del árbol y una noche guié a tres reyes hasta un portal. En el cielo soy una entre millones, y aun así hay quien me pide deseos.'\n\n<azul><b>¿Qué soy? Pista: 8 letras</b>\n\n<i>PD:La palabra anterior fue tiempo", action: "Guardar recuerdo",
       gallery: ["./img/img43.webp", "./img/img7.webp", "./img/img23.webp", "./img/img21.webp"] },
     { day: 5, kind: "nota", title: "Acrostico navideño", acrostic: true,
-      body: "Son más bonitas las luces cuando estás cerca,\nAún falta todo por vivir juntos.\nReparas lo que se rompe con un abrazo,\nAmándote cada día un poco más.\n\nEsto es lo que siento cada vez que escucho tu nombre", action: "Guardar recuerdo" },
-    { day: 6, kind: "cupon", title: "Cine y un buen masaje",
-      body: "Tú eliges la película navideña o lo que quieres ver, y yo me encargo de los masajes por casi toda la pelicula.\n\nPD:Los cupones me los debes enviar al interno para ocuparlos solo tienen un uso💗", coupon: "CINE-MASAJE-06" },
-    { day: 7, kind: "reto", big: true, title: "Dia de las velitas",
-      body: "Hoy es el dia de las velitas y la velita que mas se demore en apagarse es el que gama el premio; unos mimos, abrazos o besos por parte del perdedor.\n\nTe dejo unas fotos de las beses que hemos prendido velitas juntos y te dejo el otro acertijo:\n\nTengo dos brazos y no tengo cuerpo. No me compran ni me venden, solo me dan. Si me das largo y fuerte, arreglo hasta el peor día.\n\n<b>¿Qué soy?Pista: 6 letras.</b>",
+      body: "Son más bonitas las luces cuando estás cerca,\nAún falta todo por vivir juntos.\nReparas lo que se rompe con un abrazo,\nAmándote cada día un poco más.\n\nEsto es lo que siento cada vez que escucho tu nombre o leo tu nombre", action: "Guardar recuerdo" },
+    { day: 6, kind: "cupon", title: "Cine y un buen masaje", ticTacToe: true,
+      body: "Tú eliges la película navideña o lo que quieres ver, y yo me encargo de los masajes por casi toda la pelicula.\n\n<i>PD:Los cupones me los debes enviar al interno para ocuparlos solo tienen un uso💗", coupon: "CINE-MASAJE-06" },
+    { day: 7, kind: "reto", big: true, previewIgnoreColors: true, title: "Dia de las velitas",
+      body: "<rojo><grande>Un dia mas en nuestra historia\n\nHoy es el dia de las velitas y la velita que mas se demore en apagarse es el que gama el premio; unos mimos, abrazos o besos por parte del perdedor.\n\nTe dejo unas fotos de las beses que hemos prendido velitas juntos y te dejo el otro acertijo:\n\nTengo dos brazos y no tengo cuerpo. No me compran ni me venden, solo me dan. Si me das largo y fuerte, arreglo hasta el peor día.\n\n<b>¿Qué soy?Pista: 6 letras.</b>",
       action: "Marcar como completado",
       gallery: ["./img/img14.webp", "./img/img11.webp", "./img/img4.webp", "./img/img16.webp"] },
     { day: 8, kind: "recuerdo", title: "Recuerdos",
-      body: "Vale por un chocolate caliente preparado por mí, con malvaviscos y toda la paciencia del mundo.",
-      links: [{text: "Pagina",url: "https://beautiful-melomakarona-59a987.netlify.app"},{text: "Pagina",url: "https://elaborate-alpaca-676927.netlify.app"}] },
+      body: "En este dia quiero mostrarte y que recuerdes algunas de las cosas que te hice alguna vez y quizas no te cuerdas.",
+      links: [{text: "Felíz primer año",url: "https://beautiful-melomakarona-59a987.netlify.app"},{text: "Te amo mucho",url: "https://elaborate-alpaca-676927.netlify.app"}] },
     { day: 9, kind: "reto", title: "Playlist navideña",
       body: "Reto de hoy: hornear una tanda de galletas y decorarlas con la cara más rara que se nos ocurra.", action: "Marcar como completado" },
     { day: 10, kind: "reto", title: "Dia de fotos",
@@ -88,7 +91,10 @@
     { day: 11, kind: "nota", title: "Lo que más me gusta",
       body: "Cinco cosas pequeñas de ti que me hacen feliz sin que te des cuenta.", action: "Guardar recuerdo" },
     { day: 12, kind: "carta", wide: true, title: "Promesa del proximo año",
-      body: "Ya vamos por la mitad. Gracias por abrir cada ventana con tanta ilusión; lo mejor todavía está por llegar. Acertigo:Soy suave y calentita. No soy un abrigo, pero en las noches de película me compartes, y cuando hace frío nos envuelvo a los dos.\n ¿Qué soy?Pista: 5 letras.", action: "Guardar recuerdo" },
+      riddle: "Soy suave y calentita. No soy un abrigo, pero en las noches de película me compartes, y cuando hace frío nos envuelve a los dos.\n¿Qué soy? Pista: 5 letras o su diminutivo.",
+      answer: ["manta", "mantita"],
+      previewText: "Resuelve el acertijo para descubrir la carta.",
+      body: "Ya vamos por la mitad. Gracias por abrir cada ventana con tanta ilusión; lo mejor todavía está por llegar.", action: "Guardar recuerdo" },
     { day: 13, kind: "cupon", title: "Masaje de 20 minutos",
       body: "Vale por un masaje de espalda con música navideña de fondo. Sin prisa y sin móviles.", coupon: "MASAJE-13DIC" },
     { day: 14, kind: "recuerdo", wide: true, title: "Foto secreta", image: "https://i.pinimg.com/736x/79/92/b2/7992b20201b41866995132312103f68c.jpg", imageAlt: "Foto de invierno con luces y nieve",
@@ -141,6 +147,12 @@
   var modalSubtitle = $("modal-subtitle");
   var modalImage = $("modal-image");
   var modalTree = $("modal-tree");
+  var modalTicTacToe = $("modal-tictactoe");
+  var modalRiddle = $("modal-riddle");
+  var modalRiddleText = $("modal-riddle-text");
+  var modalRiddleForm = $("modal-riddle-form");
+  var modalRiddleInput = $("modal-riddle-input");
+  var modalRiddleFeedback = $("modal-riddle-feedback");
   var modalBody = $("modal-body");
   var modalExtras = $("modal-extras");
   var modalCoupon = $("modal-coupon");
@@ -155,6 +167,7 @@
 
   var currentFilter = "all";
   var currentDay = null;
+  var solvedRiddles = {};
   var toastTimer = null;
   var tapTimer = null;
   var lightboxItems = [];
@@ -346,11 +359,77 @@
     return html;
   }
 
-  function formatBody(text) {
-    return String(text == null ? "" : text)
+  function formatBody(text, options) {
+    var bodyText = String(text == null ? "" : text);
+    if (options && options.ignoreColors) {
+      bodyText = bodyText.replace(/<\/?(?:rojo|verde|oro|dorado|azul)>/gi, "");
+    }
+    return bodyText
       .split("\n")
       .map(formatLine)
       .join("\n");
+  }
+
+  function renderModalBody(item) {
+    if (item.acrostic) {
+      modalBody.classList.add("acrostic");
+      modalBody.innerHTML = renderAcrostic(item.body);
+    } else {
+      modalBody.classList.remove("acrostic");
+      modalBody.innerHTML = formatBody(item.body);
+    }
+  }
+
+  /* ---------- Acertijos ----------
+     Un día con `riddle` mantiene su body oculto hasta que se escribe una
+     de las respuestas de `answer`. No se distinguen mayúsculas, tildes,
+     signos ni artículos como "una" o "la". */
+  function normalizeAnswer(value) {
+    return String(value == null ? "" : value)
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[¿?¡!.,;:]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .replace(/^(?:una|un|la|el|las|los)\s+/, "");
+  }
+
+  function isRiddleSolved(item) {
+    return !!(item && item.riddle && solvedRiddles[item.day]);
+  }
+
+  function checkRiddleAnswer(item, value) {
+    var given = normalizeAnswer(value);
+    if (!given || !item || !item.answer) return false;
+    var answers = Array.isArray(item.answer) ? item.answer : [item.answer];
+    return answers.some(function (answer) {
+      return normalizeAnswer(answer) === given;
+    });
+  }
+
+  function updateSolvedCard(item) {
+    var card = grid.querySelector('.card[data-day="' + item.day + '"]');
+    if (!card) return;
+    var text = card.querySelector(".card__text");
+    if (text) text.innerHTML = formatBody(item.body);
+    var mediaIcon = card.querySelector(".card__media .material-symbols-outlined");
+    if (mediaIcon) mediaIcon.textContent = KIND_META[item.kind].icon;
+  }
+
+  function revealRiddle(item) {
+    solvedRiddles[item.day] = true;
+    modalRiddleInput.blur();
+    modalRiddle.hidden = true;
+    modalBody.hidden = false;
+    renderModalBody(item);
+    modalBody.classList.remove("is-revealing");
+    void modalBody.offsetWidth;
+    modalBody.classList.add("is-revealing");
+    modalAction.hidden = false;
+    updateSolvedCard(item);
+    showToast("¡Correcto! Carta desbloqueada.");
+    showCinna();
   }
 
   /* ---------- Acróstico ----------
@@ -480,16 +559,22 @@
         "</div>" +
         '<div class="card__stack">' +
           '<h3 class="card__title card__title--display">' + escapeHtml(locked ? "Sorpresa especial" : item.title) + "</h3>" +
-          '<p class="card__text">' + (locked ? "Se desbloquea el " + dateText(item.day) + "." : formatBody(item.body)) + "</p>" +
+          '<p class="card__text">' + (locked ? "Se desbloquea el " + dateText(item.day) + "." : formatBody(item.body, { ignoreColors: item.previewIgnoreColors })) + "</p>" +
         "</div>" +
         '<span class="cta">' + (locked
           ? icon("lock") + countdownText(item.day, now)
           : "Abrir día " + num + icon("arrow_forward")) + "</span>";
 
     } else if (item.wide) {
+      var riddleLocked = !!item.riddle && !isRiddleSolved(item);
       var media = (!locked && item.image)
         ? '<img class="card__media" src="' + item.image + '" alt="' + escapeHtml(item.imageAlt || "") + '" loading="lazy">'
-        : '<span class="card__media card__icon">' + icon(locked ? "lock" : meta.icon) + "</span>";
+        : '<span class="card__media card__icon">' + icon(locked ? "lock" : (riddleLocked ? "key" : meta.icon)) + "</span>";
+      var cardText = locked
+        ? "Se abre el " + dateText(item.day) + "."
+        : (riddleLocked
+          ? formatBody(item.previewText || "Resuelve el acertijo para descubrir el contenido.")
+          : formatBody(item.body));
       html =
         '<div class="card__row">' +
           '<div class="card__stack">' +
@@ -501,7 +586,7 @@
           "</div>" +
           media +
         "</div>" +
-        '<p class="card__text">' + (locked ? "Se abre el " + dateText(item.day) + "." : formatBody(item.body)) + "</p>";
+        '<p class="card__text">' + cardText + "</p>";
 
     } else {
       html =
@@ -689,7 +774,7 @@
 
   function makeFilterGhost(card, rect) {
     var ghost = card.cloneNode(true);
-    ghost.classList.remove("is-filter-entering", "is-defrosting", "is-revealing", "is-tapped", "is-today");
+    ghost.classList.remove("is-filter-entering", "is-defrosting", "is-revealing", "is-tapped");
     ghost.classList.add("is-revealed", "card--filter-ghost");
     ghost.removeAttribute("data-day");
     ghost.setAttribute("aria-hidden", "true");
@@ -747,7 +832,9 @@
 
     var newHeight = grid.getBoundingClientRect().height;
     grid.style.height = oldHeight + "px";
-    grid.style.overflow = "clip";
+    // Keep card decorations (especially the floating "Hoy" badge and gold
+    // halo) outside the grid's edge visible while its height animates.
+    grid.style.overflow = "visible";
     grid.getBoundingClientRect();
 
     var entering = 0;
@@ -1135,16 +1222,30 @@
     modalBadge.textContent = KIND_META[item.kind].label;
     modalTitle.textContent = "Día " + pad(item.day) + " · " + item.title;
     modalSubtitle.textContent = dateText(item.day);
-    if (item.acrostic) {
-      modalBody.classList.add("acrostic");
-      modalBody.innerHTML = renderAcrostic(item.body);
+
+    var riddleActive = !!item.riddle;
+    var riddleSolved = riddleActive && isRiddleSolved(item);
+
+    modalRiddle.hidden = !riddleActive || riddleSolved;
+    modalRiddle.classList.remove("is-shaking");
+    modalRiddleText.textContent = riddleActive ? item.riddle : "";
+    modalRiddleForm.hidden = false;
+    modalRiddleInput.value = "";
+    modalRiddleInput.removeAttribute("aria-invalid");
+    modalRiddleFeedback.textContent = "";
+    modalRiddleFeedback.classList.remove("is-error", "is-correct");
+
+    modalBody.hidden = riddleActive && !riddleSolved;
+    modalBody.classList.remove("is-revealing");
+    if (modalBody.hidden) {
+      modalBody.innerHTML = "";
     } else {
-      modalBody.classList.remove("acrostic");
-      modalBody.innerHTML = formatBody(item.body);
+      renderModalBody(item);
     }
     renderExtras(item);
 
     modalTree.hidden = !item.tree;
+    modalTicTacToe.hidden = !item.ticTacToe;
 
     if (item.image) {
       modalImage.src = item.image;
@@ -1163,6 +1264,7 @@
       modalAction.textContent = item.action || "Guardar";
     }
 
+    modalAction.hidden = riddleActive && !riddleSolved;
     modal.showModal();
   }
 
@@ -1319,6 +1421,51 @@
   modal.addEventListener("close", function () {
     if (lightbox.open) lightbox.close();
     modalExtras.innerHTML = "";
+    modalRiddle.classList.remove("is-shaking");
+    modalRiddleFeedback.textContent = "";
+    modalRiddleFeedback.classList.remove("is-error", "is-correct");
+    modalRiddleInput.value = "";
+    modalRiddleInput.removeAttribute("aria-invalid");
+  });
+
+  /* ---------- Respuesta del acertijo ---------- */
+
+  modalRiddleForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var item = currentDay;
+    if (!item || !item.riddle || isRiddleSolved(item)) return;
+
+    if (!normalizeAnswer(modalRiddleInput.value)) {
+      modalRiddleFeedback.textContent = "Escribe una respuesta para comprobarla.";
+      modalRiddleFeedback.classList.add("is-error");
+      modalRiddleFeedback.classList.remove("is-correct");
+      modalRiddleInput.setAttribute("aria-invalid", "true");
+      modalRiddleInput.focus();
+      return;
+    }
+
+    if (checkRiddleAnswer(item, modalRiddleInput.value)) {
+      modalRiddleInput.removeAttribute("aria-invalid");
+      revealRiddle(item);
+      return;
+    }
+
+    modalRiddleFeedback.textContent = "Esa no es... piensa un poquito más e inténtalo de nuevo.";
+    modalRiddleFeedback.classList.add("is-error");
+    modalRiddleFeedback.classList.remove("is-correct");
+    modalRiddleInput.setAttribute("aria-invalid", "true");
+    modalRiddle.classList.remove("is-shaking");
+    void modalRiddle.offsetWidth;
+    modalRiddle.classList.add("is-shaking");
+    modalRiddleInput.focus();
+    modalRiddleInput.select();
+  });
+
+  modalRiddleInput.addEventListener("input", function () {
+    if (!modalRiddleInput.hasAttribute("aria-invalid")) return;
+    modalRiddleInput.removeAttribute("aria-invalid");
+    modalRiddleFeedback.textContent = "";
+    modalRiddleFeedback.classList.remove("is-error");
   });
 
   /* ---------- Controles del visor de fotos ---------- */
