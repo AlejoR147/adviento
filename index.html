@@ -246,6 +246,49 @@
           </svg>
         </div>
 
+        <div id="modal-tictactoe" class="modal-tictactoe" role="img" aria-label="Animación de una partida de tres en raya con corazones y estrellas: los corazones ganan con una diagonal y el mensaje final dice: Siempre gano yo" hidden>
+          <span class="modal-tictactoe__label">TRES EN RAYA · CORAZONES Y ESTRELLAS</span>
+          <svg class="modal-tictactoe__board" viewBox="0 0 300 300" aria-hidden="true" focusable="false">
+            <path class="tictactoe__grid" d="M100 18V282 M200 18V282 M18 100H282 M18 200H282" />
+            <path class="tictactoe__win-line" pathLength="100" d="M34 34L266 266" />
+            <path class="tictactoe__mark tictactoe__mark--heart tictactoe__move-1" pathLength="100" transform="translate(50 50)" d="M0 22 C -23 5 -23 -15 -9 -18 C -3 -19 0 -13 0 -7 C 0 -13 3 -19 9 -18 C 23 -15 23 5 0 22 Z" />
+            <path class="tictactoe__mark tictactoe__mark--star tictactoe__move-2" pathLength="100" transform="translate(150 50)" d="M0 -22 L6.5 -7.5 L22 -7.5 L9.5 3 L14 19 L0 10.5 L-14 19 L-9.5 3 L-22 -7.5 L-6.5 -7.5 Z" />
+            <path class="tictactoe__mark tictactoe__mark--heart tictactoe__move-3" pathLength="100" transform="translate(150 150)" d="M0 22 C -23 5 -23 -15 -9 -18 C -3 -19 0 -13 0 -7 C 0 -13 3 -19 9 -18 C 23 -15 23 5 0 22 Z" />
+            <path class="tictactoe__mark tictactoe__mark--star tictactoe__move-4" pathLength="100" transform="translate(50 150)" d="M0 -22 L6.5 -7.5 L22 -7.5 L9.5 3 L14 19 L0 10.5 L-14 19 L-9.5 3 L-22 -7.5 L-6.5 -7.5 Z" />
+            <path class="tictactoe__mark tictactoe__mark--heart tictactoe__move-5" pathLength="100" transform="translate(250 250)" d="M0 22 C -23 5 -23 -15 -9 -18 C -3 -19 0 -13 0 -7 C 0 -13 3 -19 9 -18 C 23 -15 23 5 0 22 Z" />
+          </svg>
+          <span class="modal-tictactoe__result">Siempre gano yo</span>
+        </div>
+
+        <section id="modal-riddle" class="modal-riddle" aria-labelledby="modal-riddle-title" hidden>
+          <div class="modal-riddle__head">
+            <span class="modal-riddle__icon material-symbols-outlined" aria-hidden="true">key</span>
+            <div>
+              <p class="modal-riddle__eyebrow">Antes de abrir la carta</p>
+              <h3 id="modal-riddle-title" class="modal-riddle__title">Resuelve el acertijo</h3>
+            </div>
+          </div>
+          <p id="modal-riddle-text" class="modal-riddle__text"></p>
+          <form id="modal-riddle-form" class="modal-riddle__form" novalidate>
+            <label class="modal-riddle__label" for="modal-riddle-input">Tu respuesta</label>
+            <div class="modal-riddle__row">
+              <input
+                id="modal-riddle-input"
+                class="modal-riddle__input"
+                type="text"
+                name="respuesta"
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+                aria-describedby="modal-riddle-feedback"
+                placeholder="Escribe aquí..."
+              />
+              <button id="modal-riddle-check" class="btn btn--primary modal-riddle__check" type="submit">Comprobar</button>
+            </div>
+            <p id="modal-riddle-feedback" class="modal-riddle__feedback" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
         <img id="modal-image" class="modal__image" alt="" hidden />
         <p id="modal-body" class="modal__body"></p>
         <div id="modal-extras" class="extras"></div>
