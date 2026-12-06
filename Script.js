@@ -76,7 +76,7 @@
     { day: 5, kind: "nota", title: "Acrostico navideño", acrostic: true,
       body: "Son más bonitas las luces cuando estás cerca,\nAún falta todo por vivir juntos.\nReparas lo que se rompe con un abrazo,\nAmándote cada día un poco más.\n\nEsto es lo que siento cada vez que escucho tu nombre o leo tu nombre", action: "Guardar recuerdo" },
     { day: 6, kind: "cupon", title: "Cine y un buen masaje", ticTacToe: true,
-      body: "Tú eliges la película navideña o lo que quieres ver, y yo me encargo de los masajes por casi toda la pelicula.\n\n<i>PD:Los cupones me los debes enviar al interno para ocuparlos solo tienen un uso💗", coupon: "CINE-MASAJE-06" },
+      body: "Se que no estamos en los mejores momentos, pero nos amamos y eso es lo que importa entonces que te parece un poco de tranquilidad y que nos demostremos lo mucho que nos queremos.\n\nVeamos una pelicua, tú eliges la película que quieras; debe ser entretenida, y yo me encargo de los masajes por el tiempo que quieras en la película y tú de los mimos.\n\n<i>PD:Los cupones me los debes enviar al interno para ocuparlos solo tienen un uso, y se usan el dia que me los envies💗\n\n<i>PD:Que te vaya bien comprando ropa.", coupon: "CINE-MASAJE-06" },
     { day: 7, kind: "reto", big: true, previewIgnoreColors: true, title: "Dia de las velitas",
       body: "<rojo><grande>Un dia mas en nuestra historia\n\nHoy es el dia de las velitas y la velita que mas se demore en apagarse es el que gama el premio; unos mimos, abrazos o besos por parte del perdedor.\n\nTe dejo unas fotos de las beses que hemos prendido velitas juntos y te dejo el otro acertijo:\n\nTengo dos brazos y no tengo cuerpo. No me compran ni me venden, solo me dan. Si me das largo y fuerte, arreglo hasta el peor día.\n\n<b>¿Qué soy?Pista: 6 letras.</b>",
       action: "Marcar como completado",
@@ -157,6 +157,7 @@
   var modalExtras = $("modal-extras");
   var modalCoupon = $("modal-coupon");
   var modalCode = $("modal-code");
+  var modalCouponDate = $("modal-coupon-date");
   var modalAction = $("modal-action");
   var lightbox = $("lightbox");
   var lightboxImage = $("lightbox-image");
@@ -1257,6 +1258,8 @@
 
     if (item.coupon) {
       modalCode.textContent = item.coupon;
+      modalCouponDate.textContent =
+        pad(item.day) + "/" + pad(MONTH + 1) + "/" + String(YEAR).slice(-2);
       modalCoupon.hidden = false;
       modalAction.textContent = "Copiar código";
     } else {
