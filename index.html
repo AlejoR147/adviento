@@ -293,13 +293,19 @@
         <p id="modal-body" class="modal__body"></p>
         <div id="modal-extras" class="extras"></div>
         <div id="modal-coupon" class="coupon" hidden>
-          <div>
+          <div class="coupon__main">
             <p class="coupon__label">Código del vale</p>
             <p id="modal-code" class="coupon__code mono"></p>
+            <span
+              class="coupon__icon material-symbols-outlined"
+              aria-hidden="true"
+              >redeem</span
+            >
           </div>
-          <span class="material-symbols-outlined" aria-hidden="true"
-            >redeem</span
-          >
+          <div class="coupon__stub" aria-hidden="true">
+            <span id="modal-coupon-date" class="coupon__date mono"></span>
+            <span class="coupon__barcode"></span>
+          </div>
         </div>
       </div>
 
