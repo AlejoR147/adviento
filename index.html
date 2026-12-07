@@ -143,6 +143,109 @@
       </header>
 
       <div class="modal__content">
+        <div
+          id="modal-candle"
+          class="modal-candle"
+          role="img"
+          aria-label="Velita encendida con la llama parpadeando"
+          hidden
+        >
+          <span class="modal-candle__label">Día de las velitas</span>
+          <svg
+            class="modal-candle__svg"
+            viewBox="0 0 160 184"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <defs>
+              <radialGradient id="candleHalo" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffd98a" stop-opacity=".65" />
+                <stop offset="45%" stop-color="#ffb347" stop-opacity=".2" />
+                <stop offset="100%" stop-color="#ffb347" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="candleWax" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#dcc08d" />
+                <stop offset="24%" stop-color="#f9edcf" />
+                <stop offset="52%" stop-color="#fff8e6" />
+                <stop offset="78%" stop-color="#f0dfb8" />
+                <stop offset="100%" stop-color="#cbab72" />
+              </linearGradient>
+              <linearGradient id="candleTray" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e6c27a" />
+                <stop offset="55%" stop-color="#c9973b" />
+                <stop offset="100%" stop-color="#7a5620" />
+              </linearGradient>
+              <radialGradient id="candleFlameGrad" cx="50%" cy="70%" r="62%">
+                <stop offset="0%" stop-color="#fffdf0" />
+                <stop offset="35%" stop-color="#ffe08a" />
+                <stop offset="70%" stop-color="#ffa92f" />
+                <stop offset="100%" stop-color="#ff6d1f" />
+              </radialGradient>
+              <radialGradient id="candleFlameCore" cx="50%" cy="68%" r="60%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="55%" stop-color="#fff3bd" />
+                <stop offset="100%" stop-color="#ffd166" stop-opacity=".25" />
+              </radialGradient>
+            </defs>
+
+            <ellipse
+              class="candle__halo"
+              cx="80"
+              cy="92"
+              rx="64"
+              ry="72"
+              fill="url(#candleHalo)"
+            />
+            <ellipse
+              class="candle__flame-glow"
+              cx="80"
+              cy="56"
+              rx="30"
+              ry="40"
+              fill="url(#candleHalo)"
+            />
+
+            <path
+              class="candle__body"
+              d="M58 92 C58 86 63 83 69 83 C73 83 76 87 80 87 C84 87 87 83 91 83 C97 83 102 86 102 92 L102 152 Q102 160 94 160 L66 160 Q58 160 58 152 Z"
+              fill="url(#candleWax)"
+            />
+            <path d="M63 84 C63 93 64.4 100 66 100 C67.6 100 68 93 68 84 Z" fill="#fff5da" />
+            <path d="M92 84 C92 91 93.4 98 95 98 C96.6 98 97 91 97 84 Z" fill="#f3e2bd" />
+            <path d="M71 88 C71 100 72.4 108 74.2 108 C76 108 77 100 76.6 88 Z" fill="#f9edd2" />
+            <path
+              d="M80 86 C80 81 79 78 80.5 74"
+              fill="none"
+              stroke="#3a2718"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+
+            <g class="candle__flame">
+              <path
+                class="candle__flame-outer"
+                d="M80 30 C86 43 93 51 93 60 C93 69 87 75 80 75 C73 75 67 69 67 60 C67 51 74 43 80 30 Z"
+                fill="url(#candleFlameGrad)"
+              />
+              <path
+                class="candle__flame-inner"
+                d="M80 45 C84 53 88 58 88 63 C88 69 84.4 72.4 80 72.4 C75.6 72.4 72 69 72 63 C72 58 76 53 80 45 Z"
+                fill="url(#candleFlameCore)"
+              />
+              <ellipse cx="80" cy="72.6" rx="6.4" ry="2.4" fill="#8fc7ff" opacity=".55" />
+            </g>
+
+            <ellipse class="candle__tray" cx="80" cy="162" rx="52" ry="10" fill="url(#candleTray)" />
+            <ellipse cx="80" cy="158.4" rx="38" ry="6.4" fill="#f6e5bd" />
+
+            <circle class="candle__spark" cx="62" cy="58" r="1.6" fill="#ffd98a" />
+            <circle class="candle__spark" cx="96" cy="50" r="1.2" fill="#ffe8b3" />
+            <circle class="candle__spark" cx="72" cy="40" r="1.1" fill="#fff2cf" />
+            <circle class="candle__spark" cx="91" cy="66" r="1.4" fill="#ffcf7a" />
+          </svg>
+          <span class="modal-candle__caption">Que nunca se apague tu luz</span>
+        </div>
+
         <div id="modal-tree" class="modal-tree" aria-hidden="true" hidden>
           <svg
             class="modal-tree__svg"
@@ -291,6 +394,62 @@
 
         <img id="modal-image" class="modal__image" alt="" hidden />
         <p id="modal-body" class="modal__body"></p>
+
+        <div id="modal-beforeafter" class="modal-beforeafter" hidden>
+          <div class="beforeafter__head">
+            <p id="beforeafter-title" class="beforeafter__title">Antes y después</p>
+            <p id="beforeafter-hint" class="beforeafter__hint">
+              <span class="material-symbols-outlined" aria-hidden="true">swipe</span>
+              <span id="beforeafter-hint-text">Desliza la barra para comparar</span>
+            </p>
+          </div>
+
+          <div
+            id="beforeafter-stage"
+            class="beforeafter"
+            role="group"
+            aria-label="Comparación de dos fotos, antes y después"
+          >
+            <img
+              id="beforeafter-img-before"
+              class="beforeafter__img"
+              alt=""
+              draggable="false"
+              decoding="async"
+            />
+            <div class="beforeafter__after">
+              <img
+                id="beforeafter-img-after"
+                class="beforeafter__img"
+                alt=""
+                draggable="false"
+                decoding="async"
+              />
+            </div>
+
+            <span id="beforeafter-label-before" class="beforeafter__tag beforeafter__tag--before">Antes</span>
+            <span id="beforeafter-label-after" class="beforeafter__tag beforeafter__tag--after">Después</span>
+            <span class="beforeafter__line" aria-hidden="true"></span>
+
+            <div
+              id="beforeafter-handle"
+              class="beforeafter__handle"
+              role="slider"
+              tabindex="0"
+              aria-label="Barra para comparar las fotos"
+              aria-orientation="horizontal"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="50"
+              aria-valuetext="Se ve el 50 % de la foto de antes"
+            >
+              <span class="material-symbols-outlined beforeafter__grip" aria-hidden="true">unfold_more</span>
+            </div>
+          </div>
+
+          <p id="beforeafter-caption" class="beforeafter__caption" hidden></p>
+        </div>
+
         <div id="modal-extras" class="extras"></div>
         <div id="modal-coupon" class="coupon" hidden>
           <div class="coupon__main">

@@ -376,6 +376,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .card__hint { font-size: 12px; line-height: 1.35; opacity: 0.85; }
 .card__hint strong { display: block; font-size: 13px; opacity: 1; }
 
+/* Alineación opcional por día (`align` en Script.js). */
+.card--align-center .card__title,
+.card--align-center .card__text,
+.card--align-center .card__hint { text-align: center; }
+.card--align-center .cta { align-self: center; }
+.card--align-right .card__title,
+.card--align-right .card__text,
+.card--align-right .card__hint { text-align: right; }
+.card--align-right .cta { align-self: flex-end; }
+
 .card__media {
   display: flex;
   align-items: center;
@@ -855,6 +865,266 @@ html.motion-off .tictactoe__mark { opacity: 1; stroke-dashoffset: 0; }
 html.motion-off .tictactoe__win-line { stroke-dashoffset: 0; }
 html.motion-off .modal-tictactoe__result { opacity: 1; }
 
+/* Velita animada del día 7: fondo nocturno, llama que parpadea, halo que
+   respira y chispas que suben. */
+.modal-candle {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 18px 16px 14px;
+  border: 1px solid rgba(201, 151, 59, 0.55);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(120% 90% at 50% 112%, rgba(201, 151, 59, 0.26), transparent 58%),
+    radial-gradient(70% 60% at 50% 40%, rgba(255, 195, 92, 0.14), transparent 70%),
+    linear-gradient(160deg, #052319, #0d3527 55%, #123a2b);
+  overflow: hidden;
+  animation: candle-panel-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.modal-candle[hidden] { display: none; }
+
+.modal-candle__label {
+  color: var(--gold-tint);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.modal-candle__svg {
+  display: block;
+  width: clamp(118px, 34vw, 152px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.28));
+}
+.modal-candle__caption {
+  color: var(--pine-tint);
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1.2;
+  opacity: 0.9;
+}
+
+.candle__halo,
+.candle__flame-glow,
+.candle__flame,
+.candle__flame-inner,
+.candle__spark {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.candle__halo { animation: candle-halo 3.8s ease-in-out infinite; }
+.candle__flame-glow { animation: candle-glow 2.6s ease-in-out infinite; }
+.candle__flame {
+  transform-origin: 50% 92%;
+  animation: candle-flicker 1.9s ease-in-out infinite;
+}
+.candle__flame-inner {
+  transform-origin: 50% 100%;
+  animation: candle-flicker-inner 1.15s ease-in-out infinite;
+}
+.candle__spark { opacity: 0; animation: candle-spark 2.8s ease-out infinite; }
+.candle__spark:nth-of-type(2) { animation-delay: 0.7s; }
+.candle__spark:nth-of-type(3) { animation-delay: 1.4s; }
+.candle__spark:nth-of-type(4) { animation-delay: 2.1s; }
+
+@keyframes candle-panel-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes candle-halo {
+  0%, 100% { opacity: 0.55; transform: scale(0.94); }
+  50% { opacity: 0.95; transform: scale(1.06); }
+}
+@keyframes candle-glow {
+  0%, 100% { opacity: 0.5; transform: scale(0.92); }
+  42% { opacity: 0.9; transform: scale(1.1); }
+  68% { opacity: 0.68; transform: scale(1.02); }
+}
+@keyframes candle-flicker {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  24% { transform: scale(0.97, 1.04) rotate(-1.8deg); }
+  48% { transform: scale(1.04, 0.97) rotate(1.4deg); }
+  72% { transform: scale(0.98, 1.02) rotate(-0.7deg); }
+}
+@keyframes candle-flicker-inner {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  30% { transform: scale(1.06, 0.95) rotate(1.6deg); }
+  62% { transform: scale(0.95, 1.06) rotate(-1.2deg); }
+}
+@keyframes candle-spark {
+  0% { opacity: 0; transform: translateY(5px) scale(0.4); }
+  22% { opacity: 0.9; }
+  70% { opacity: 0.45; }
+  100% { opacity: 0; transform: translateY(-24px) scale(0.1); }
+}
+
+/* Comparador de fotos "antes y después" del día 8.
+   Las dos fotos están superpuestas: la de después se recorta con
+   `clip-path` a la derecha de la barra, que se puede arrastrar. */
+.modal-beforeafter {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 12px 14px;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, #fffdf7, var(--surface-low));
+  animation: beforeafter-in 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.modal-beforeafter[hidden] { display: none; }
+
+.beforeafter__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+}
+.beforeafter__title {
+  color: var(--gold-text);
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.beforeafter__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--on-surface-variant);
+  font-size: 11px;
+  font-weight: 700;
+}
+.beforeafter__hint .material-symbols-outlined { color: var(--gold); font-size: 16px; }
+
+.beforeafter {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: min(440px, 55dvh);
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--surface-mid);
+  box-shadow: inset 0 0 0 1px rgba(1, 45, 29, 0.08);
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.beforeafter__img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Solo se ve la parte derecha de la foto de después. */
+.beforeafter__after {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 var(--ba-pos, 50%));
+}
+
+.beforeafter__tag {
+  position: absolute;
+  top: 10px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--pine);
+  box-shadow: 0 3px 10px rgba(1, 45, 29, 0.18);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+  transition: opacity 160ms ease-out;
+}
+.beforeafter__tag--before { left: 10px; }
+.beforeafter__tag--after { right: 10px; }
+
+.beforeafter__line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--ba-pos, 50%);
+  z-index: 3;
+  width: 2px;
+  margin-left: -1px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 0 1px rgba(1, 45, 29, 0.18), 0 0 14px rgba(0, 0, 0, 0.32);
+  pointer-events: none;
+}
+
+.beforeafter__handle {
+  position: absolute;
+  top: 50%;
+  left: clamp(20px, var(--ba-pos, 50%), calc(100% - 20px));
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--gold-dark);
+  box-shadow: 0 6px 16px rgba(1, 45, 29, 0.32);
+  transform: translate(-50%, -50%);
+  cursor: ew-resize;
+  touch-action: pan-y;
+  transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+}
+.beforeafter__grip {
+  font-size: 22px;
+  transform: rotate(90deg);
+  pointer-events: none;
+}
+.beforeafter__handle:hover { transform: translate(-50%, -50%) scale(1.06); }
+.beforeafter__handle:focus-visible { outline: 2px solid var(--pine); outline-offset: 3px; }
+.beforeafter.is-dragging { cursor: grabbing; }
+.beforeafter.is-dragging .beforeafter__handle {
+  cursor: grabbing;
+  transform: translate(-50%, -50%) scale(1.1);
+  box-shadow: 0 8px 22px rgba(1, 45, 29, 0.42);
+}
+
+.beforeafter__caption {
+  color: var(--on-surface-variant);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+.beforeafter__caption[hidden] { display: none; }
+
+@keyframes beforeafter-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.99); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 400px) {
+  .modal-beforeafter { padding: 10px; }
+  .beforeafter__title { font-size: 19px; }
+  .beforeafter__handle {
+    width: 36px;
+    height: 36px;
+    left: clamp(18px, var(--ba-pos, 50%), calc(100% - 18px));
+  }
+}
+
 /* Acertijo que bloquea el contenido de la carta del día 12. */
 .modal-riddle {
   display: flex;
@@ -1010,17 +1280,33 @@ html.motion-off .modal-tictactoe__result { opacity: 1; }
 
 /* ---------- Texto con formato dentro del body ----------
    Etiquetas disponibles (ver `formatBody` en Script.js):
-   <grande>, <b>, <rojo>, <verde>, <oro>, <azul>, <i>, <u>… */
+   <grande>, <enorme>, <pequeno>, <b>, <i>, <u>, colores, <centro>,
+   <derecha>, <izquierda>, <serif>, <mono>, <mayus>… */
 .txt-big { font-size: 1.2em; }
+.txt-huge { font-size: 1.55em; line-height: 1.1; }
+.txt-small { font-size: 0.85em; }
 .txt-rojo { color: var(--cranberry); }
 .txt-verde { color: var(--pine-container); }
 .txt-oro { color: var(--gold-text); }
 .txt-azul { color: #2f5d8a; }
+.txt-rosa { color: #b74a70; }
+.txt-morado { color: #6b4a9e; }
+.txt-naranja { color: #c4651f; }
+.txt-menta { color: #2f7d63; }
+.txt-gris { color: #5b625d; }
+.txt-vino { color: #7a2233; }
+.txt-cafe { color: #7a5535; }
+.txt-center { display: block; text-align: center; }
+.txt-right { display: block; text-align: right; }
+.txt-left { display: block; text-align: left; }
+.txt-serif { font-family: var(--font-display); }
+.txt-mono { font-family: var(--font-mono); }
+.txt-upper { text-transform: uppercase; letter-spacing: 0.06em; }
 
 /* Acróstico del día 5: primera letra de cada verso destacada */
 .modal__body.acrostic {
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: calc(1.25rem * var(--body-scale, 1));
   line-height: 1.6;
   letter-spacing: 0.01em;
   color: var(--on-surface);
@@ -1032,7 +1318,7 @@ html.motion-off .modal-tictactoe__result { opacity: 1; }
   font-size: 1.45em;
   font-weight: 700;
   line-height: 0.9;
-  color: var(--cranberry);
+  color: var(--acrostic-letter-color, var(--cranberry));
   vertical-align: -0.06em;
   margin-right: 0.02em;
 }
@@ -1042,6 +1328,13 @@ html.motion-off .modal-tictactoe__result { opacity: 1; }
 .txt-verde .acrostic__letter { color: var(--pine-container); }
 .txt-oro .acrostic__letter { color: var(--gold-text); }
 .txt-azul .acrostic__letter { color: #2f5d8a; }
+.txt-rosa .acrostic__letter { color: #b74a70; }
+.txt-morado .acrostic__letter { color: #6b4a9e; }
+.txt-naranja .acrostic__letter { color: #c4651f; }
+.txt-menta .acrostic__letter { color: #2f7d63; }
+.txt-gris .acrostic__letter { color: #5b625d; }
+.txt-vino .acrostic__letter { color: #7a2233; }
+.txt-cafe .acrostic__letter { color: #7a5535; }
 .acrostic__gap { display: block; height: 0.7em; }
 .acrostic__closing {
   display: block;
@@ -1054,6 +1347,15 @@ html.motion-off .modal-tictactoe__result { opacity: 1; }
   line-height: 1.6;
   color: var(--on-surface-variant);
 }
+
+/* Opciones de estilo por día (`align`, `textSize`, `font`, `textColor`).
+   Van después del acróstico para que también puedan cambiar su letra. */
+.modal__body { font-size: calc(1rem * var(--body-scale, 1)); }
+.modal__body.modal__body--display { font-family: var(--font-display); }
+.modal__body.modal__body--mono { font-family: var(--font-mono); }
+.modal__body.modal__body--align-center { text-align: center; }
+.modal__body.modal__body--align-right { text-align: right; }
+
 .modal__foot {
   display: flex;
   flex: 0 0 auto;
