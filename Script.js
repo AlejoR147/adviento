@@ -35,18 +35,41 @@
      gallery: lista opcional de fotos: ["foto1.webp", "foto2.webp"]
      audio:   archivo o URL de audio opcional: "mensaje.mp3"
      video:   archivo o URL de video opcional: "video.mp4"
+     beforeAfter: comparador de dos fotos superpuestas (día 8):
+                  { before, after, beforeAlt, afterAlt, beforeLabel,
+                    afterLabel, title, hint, caption, start }
+                  `start` es la posición inicial de la barra (0-100).
      tree:    true -> muestra el árbol luminoso (día 24)
+     candle:  true -> muestra la velita animada (día 7)
      (en body puedes usar saltos de línea con \n)
+
+     Estilo opcional por día (si no lo pones, todo queda como ahora):
+       align:     "center" | "right" -> alinea el texto de la tarjeta y la ventana
+       textSize:  "sm" | "lg" | "xl" -> tamaño del texto del body
+       font:      "display" | "mono" -> tipografía del texto del body
+       textColor: "rosa" o "#c04a7a" -> color del texto del body
+                  (rojo, verde, oro, azul, rosa, morado, naranja,
+                   menta, gris, vino, cafe o cualquier color #hex)
 
      Formato dentro de cualquier body:
        <b>texto</b> / <strong>texto</strong>   -> negrita
        <i>texto</i> / <em>texto</em>           -> cursiva
        <u>texto</u>                            -> subrayado
        <grande>texto</grande>                  -> más grande
+       <enorme>texto</enorme>                  -> aún más grande
+       <pequeno>texto</pequeno>                -> más pequeño
        <rojo>texto</rojo>                      -> rojo
        <verde>texto</verde>                    -> verde
        <oro>texto</oro>                        -> dorado
        <azul>texto</azul>                      -> azul
+       <rosa>, <morado>, <naranja>, <menta>, <gris>, <vino>, <cafe>
+       <color:#ff8800>texto</color>            -> color personalizado
+       <centro>texto</centro>                  -> línea centrada
+       <derecha>texto</derecha>                -> línea a la derecha
+       <izquierda>texto</izquierda>            -> línea a la izquierda
+       <serif>texto</serif>                    -> letra elegante
+       <mono>texto</mono>                      -> letra de máquina
+       <mayus>texto</mayus>                    -> MAYÚSCULAS
      Se pueden combinar: <grande><b><rojo>texto</rojo></b></grande>
 
      Cada etiqueta se cierra sola al final de su línea, aunque olvides
@@ -77,12 +100,25 @@
       body: "Son más bonitas las luces cuando estás cerca,\nAún falta todo por vivir juntos.\nReparas lo que se rompe con un abrazo,\nAmándote cada día un poco más.\n\nEsto es lo que siento cada vez que escucho tu nombre o leo tu nombre", action: "Guardar recuerdo" },
     { day: 6, kind: "cupon", title: "Cine y un buen masaje", ticTacToe: true,
       body: "Se que no estamos en los mejores momentos, pero nos amamos y eso es lo que importa entonces que te parece un poco de tranquilidad y que nos demostremos lo mucho que nos queremos.\n\nVeamos una pelicua, tú eliges la película que quieras; debe ser entretenida, y yo me encargo de los masajes por el tiempo que quieras en la película y tú de los mimos.\n\n<i>PD:Los cupones me los debes enviar al interno para ocuparlos solo tienen un uso, y se usan el dia que me los envies💗\n\n<i>PD:Que te vaya bien comprando ropa.", coupon: "CINE-MASAJE-06" },
-    { day: 7, kind: "reto", big: true, previewIgnoreColors: true, title: "Dia de las velitas",
-      body: "<rojo><grande>Un dia mas en nuestra historia\n\nHoy es el dia de las velitas y la velita que mas se demore en apagarse es el que gama el premio; unos mimos, abrazos o besos por parte del perdedor.\n\nTe dejo unas fotos de las beses que hemos prendido velitas juntos y te dejo el otro acertijo:\n\nTengo dos brazos y no tengo cuerpo. No me compran ni me venden, solo me dan. Si me das largo y fuerte, arreglo hasta el peor día.\n\n<b>¿Qué soy?Pista: 6 letras.</b>",
+    { day: 7, kind: "reto", big: true, previewIgnoreColors: true, candle: true, title: "Dia de las velitas",
+      body: "<rojo><grande>Un dia mas en nuestra historia\n\nHoy es el dia de las velitas y la velita que mas se demore en apagarse es el ganador del premio; unos mimos, abrazos o besos por parte del perdedor; el ganador escoge.\n\nTe dejo unas fotos de las veces que hemos prendido velitas juntos y te dejo el otro acertijo más:\n<i><b>'Tengo dos brazos y no tengo cuerpo. No me compran ni me venden, solo me dan. Si me das largo y fuerte, arreglo hasta el peor día'.\n\n<b><azul>¿Qué soy?Pista: 6 letras.</b>\n\n<i>PD:La palabra anterior fue <b>'Estrella'<b> y la anterior a esa fue <b>'Tiempo'<b><i>",
       action: "Marcar como completado",
       gallery: ["./img/img14.webp", "./img/img11.webp", "./img/img4.webp", "./img/img16.webp"] },
     { day: 8, kind: "recuerdo", title: "Recuerdos",
       body: "En este dia quiero mostrarte y que recuerdes algunas de las cosas que te hice alguna vez y quizas no te cuerdas.",
+      beforeAfter: {
+        // Reemplaza estas dos rutas por tus fotos de antes y después.
+        before: "./img/img1.webp",
+        after: "./img/img2.webp",
+        beforeAlt: "Nosotros de pie junto a la figura de luces",
+        afterAlt: "Nosotros arrodillados junto a la figura de luces",
+        beforeLabel: "Antes",
+        afterLabel: "Después",
+        title: "Antes y después",
+        hint: "Desliza la barra para comparar",
+        caption: "",
+        start: 50
+      },
       links: [{text: "Felíz primer año",url: "https://beautiful-melomakarona-59a987.netlify.app"},{text: "Te amo mucho",url: "https://elaborate-alpaca-676927.netlify.app"}] },
     { day: 9, kind: "reto", title: "Playlist navideña",
       body: "Reto de hoy: hornear una tanda de galletas y decorarlas con la cara más rara que se nos ocurra.", action: "Marcar como completado" },
@@ -121,6 +157,24 @@
       body: "Ha llegado el momento: aquí está la gran sorpresa final de este calendario. ¡Feliz Navidad!", coupon: "NOCHEBUENA-24", action: "Copiar código"}
   ];
 
+  // Opciones de estilo por día: escala del texto y colores con nombre.
+  var TEXT_SCALES = { sm: 0.92, lg: 1.12, xl: 1.28 };
+  var TEXT_COLORS = {
+    rojo: "#ad312f",
+    verde: "#1b4332",
+    oro: "#5d4200",
+    dorado: "#5d4200",
+    azul: "#2f5d8a",
+    rosa: "#b74a70",
+    morado: "#6b4a9e",
+    naranja: "#c4651f",
+    menta: "#2f7d63",
+    gris: "#5b625d",
+    vino: "#7a2233",
+    cafe: "#7a5535",
+    "café": "#7a5535"
+  };
+
   var KIND_META = {
     carta:    { label: "Carta",    icon: "mail" },
     cupon:    { label: "Cupón",    icon: "confirmation_number" },
@@ -147,7 +201,18 @@
   var modalSubtitle = $("modal-subtitle");
   var modalImage = $("modal-image");
   var modalTree = $("modal-tree");
+  var modalCandle = $("modal-candle");
   var modalTicTacToe = $("modal-tictactoe");
+  var modalBeforeAfter = $("modal-beforeafter");
+  var beforeAfterTitle = $("beforeafter-title");
+  var beforeAfterHintText = $("beforeafter-hint-text");
+  var beforeAfterStage = $("beforeafter-stage");
+  var beforeAfterImageBefore = $("beforeafter-img-before");
+  var beforeAfterImageAfter = $("beforeafter-img-after");
+  var beforeAfterLabelBefore = $("beforeafter-label-before");
+  var beforeAfterLabelAfter = $("beforeafter-label-after");
+  var beforeAfterHandle = $("beforeafter-handle");
+  var beforeAfterCaption = $("beforeafter-caption");
   var modalRiddle = $("modal-riddle");
   var modalRiddleText = $("modal-riddle-text");
   var modalRiddleForm = $("modal-riddle-form");
@@ -169,6 +234,12 @@
   var currentFilter = "all";
   var currentDay = null;
   var solvedRiddles = {};
+  var beforeAfterPosition = 50;
+  var beforeAfterPointerId = null;
+  var beforeAfterStartX = 0;
+  var beforeAfterStartY = 0;
+  var beforeAfterDragging = false;
+  var beforeAfterMoved = false;
   var toastTimer = null;
   var tapTimer = null;
   var lightboxItems = [];
@@ -307,21 +378,54 @@
     subrayado: "u",
     big: "txt-big",
     grande: "txt-big",
+    enorme: "txt-huge",
+    pequeno: "txt-small",
+    "pequeño": "txt-small",
+    chico: "txt-small",
     rojo: "txt-rojo",
     verde: "txt-verde",
     oro: "txt-oro",
     dorado: "txt-oro",
-    azul: "txt-azul"
+    azul: "txt-azul",
+    rosa: "txt-rosa",
+    morado: "txt-morado",
+    naranja: "txt-naranja",
+    menta: "txt-menta",
+    gris: "txt-gris",
+    vino: "txt-vino",
+    cafe: "txt-cafe",
+    "café": "txt-cafe",
+    centro: "txt-center",
+    centrado: "txt-center",
+    derecha: "txt-right",
+    izquierda: "txt-left",
+    serif: "txt-serif",
+    mono: "txt-mono",
+    mayus: "txt-upper",
+    mayusculas: "txt-upper",
+    "mayúsculas": "txt-upper"
   };
 
   function formatLine(line) {
     var safe = escapeHtml(line);
     var openTags = [];
 
+    function isSpanTarget(target) {
+      return target.indexOf("txt-") === 0 || target.indexOf("color:") === 0;
+    }
+
     function outputFor(target, closing) {
-      var isUtilityClass = target.indexOf("txt-") === 0;
-      if (closing) return isUtilityClass ? "</span>" : "</" + target + ">";
-      return isUtilityClass ? '<span class="' + target + '">' : "<" + target + ">";
+      if (closing) return isSpanTarget(target) ? "</span>" : "</" + target + ">";
+      return isSpanTarget(target) ? '<span class="' + target + '">' : "<" + target + ">";
+    }
+
+    // <color:#ff8800> se convierte en un span con estilo en línea. El valor
+    // se valida como hexadecimal antes de llegar aquí, así que es seguro.
+    function openingMarkup(target) {
+      if (target.indexOf("color:") === 0) {
+        return '<span style="color:' + target.slice(6) + '">';
+      }
+      return outputFor(target, false);
     }
 
     // Cierra todas las etiquetas abiertas desde `index` hacia arriba.
@@ -335,25 +439,46 @@
       return out;
     }
 
-    var html = safe.replace(/&lt;(\/?)([a-záéíóúüñ]+)&gt;/gi, function (match, slash, tag) {
-      var target = RICH_TAGS[tag.toLowerCase()];
-      if (!target) return match;
+    var html = safe.replace(
+      /&lt;(\/?)([a-záéíóúüñ]+|color\s*:\s*#[0-9a-f]{3,8})&gt;/gi,
+      function (match, slash, rawTag) {
+        var tag = rawTag.toLowerCase().replace(/\s+/g, "");
+        var colorMatch = /^color:(#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8}))$/.exec(tag);
+        var target = colorMatch ? "color:" + colorMatch[1] : RICH_TAGS[tag];
+        var closesCustomColor = slash && tag === "color";
 
-      if (slash) {
-        var closingIndex = openTags.lastIndexOf(target);
-        // Un cierre sin apertura se ignora (no aparece como texto raro).
-        if (closingIndex === -1) return "";
-        return closeFrom(closingIndex);
+        if (slash) {
+          var closingIndex = -1;
+
+          if (closesCustomColor) {
+            for (var i = openTags.length - 1; i >= 0; i--) {
+              if (openTags[i].indexOf("color:") === 0) {
+                closingIndex = i;
+                break;
+              }
+            }
+            if (closingIndex === -1) return "";
+          } else {
+            if (!target) return match;
+            closingIndex = openTags.lastIndexOf(target);
+            // Un cierre sin apertura se ignora (no aparece como texto raro).
+            if (closingIndex === -1) return "";
+          }
+
+          return closeFrom(closingIndex);
+        }
+
+        if (!target) return match;
+
+        // "<b>texto<b>" es el error más habitual al escribir a mano:
+        // la segunda apertura se interpreta como cierre.
+        var existing = openTags.lastIndexOf(target);
+        if (existing !== -1) return closeFrom(existing);
+
+        openTags.push(target);
+        return openingMarkup(target);
       }
-
-      // "<b>texto<b>" es el error más habitual al escribir a mano:
-      // la segunda apertura se interpreta como cierre.
-      var existing = openTags.lastIndexOf(target);
-      if (existing !== -1) return closeFrom(existing);
-
-      openTags.push(target);
-      return outputFor(target, false);
-    });
+    );
 
     // Al final de la línea no dejamos ninguna etiqueta abierta.
     if (openTags.length) html += closeFrom(0);
@@ -363,7 +488,10 @@
   function formatBody(text, options) {
     var bodyText = String(text == null ? "" : text);
     if (options && options.ignoreColors) {
-      bodyText = bodyText.replace(/<\/?(?:rojo|verde|oro|dorado|azul)>/gi, "");
+      bodyText = bodyText
+        .replace(/<\/?(?:rojo|verde|oro|dorado|azul|rosa|morado|naranja|menta|gris|vino|cafe)>/gi, "")
+        .replace(/<color\s*:\s*#[0-9a-f]{3,8}>/gi, "")
+        .replace(/<\/color>/gi, "");
     }
     return bodyText
       .split("\n")
@@ -371,7 +499,35 @@
       .join("\n");
   }
 
+  function resolveTextColor(value) {
+    if (!value) return "";
+    var v = String(value).trim().toLowerCase();
+    if (TEXT_COLORS[v]) return TEXT_COLORS[v];
+    return /^#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/.test(v) ? v : "";
+  }
+
+  function applyBodyStyle(item) {
+    var scale = TEXT_SCALES[item.textSize];
+    if (scale) modalBody.style.setProperty("--body-scale", String(scale));
+    else modalBody.style.removeProperty("--body-scale");
+
+    var color = resolveTextColor(item.textColor);
+    if (color) {
+      modalBody.style.color = color;
+      modalBody.style.setProperty("--acrostic-letter-color", color);
+    } else {
+      modalBody.style.removeProperty("color");
+      modalBody.style.removeProperty("--acrostic-letter-color");
+    }
+
+    modalBody.classList.toggle("modal__body--display", item.font === "display");
+    modalBody.classList.toggle("modal__body--mono", item.font === "mono");
+    modalBody.classList.toggle("modal__body--align-center", item.align === "center");
+    modalBody.classList.toggle("modal__body--align-right", item.align === "right");
+  }
+
   function renderModalBody(item) {
+    applyBodyStyle(item);
     if (item.acrostic) {
       modalBody.classList.add("acrostic");
       modalBody.innerHTML = renderAcrostic(item.body);
@@ -531,6 +687,8 @@
     var cls = ["card", "card--" + item.kind, "is-" + status];
     if (item.big) cls.push("card--big");
     else if (item.wide) cls.push("card--wide");
+    if (item.align === "center") cls.push("card--align-center");
+    else if (item.align === "right") cls.push("card--align-right");
 
     var html = "";
 
@@ -1176,6 +1334,170 @@
     modalExtras.hidden = !modalExtras.children.length;
   }
 
+  /* ---------- Comparador de fotos "antes y después" ----------
+     El día 8 puede definir `beforeAfter` con dos fotos. La foto de antes
+     queda debajo y la de después se recorta desde la barra hacia la derecha,
+     así que al arrastrarla se ven más o menos partes de cada una. */
+  function setBeforeAfterPosition(value) {
+    var pct = Math.max(0, Math.min(100, Number(value)));
+    if (isNaN(pct)) pct = 50;
+    beforeAfterPosition = pct;
+    beforeAfterStage.style.setProperty("--ba-pos", pct + "%");
+    beforeAfterHandle.setAttribute("aria-valuenow", String(Math.round(pct)));
+    beforeAfterHandle.setAttribute(
+      "aria-valuetext",
+      "Se ve el " + Math.round(pct) + " % de la foto de antes"
+    );
+
+    // Cuando una de las dos fotos casi no se ve, su etiqueta desaparece.
+    beforeAfterLabelBefore.style.opacity = pct < 12 ? "0" : "";
+    beforeAfterLabelAfter.style.opacity = pct > 88 ? "0" : "";
+  }
+
+  function beforeAfterPositionFromClientX(clientX) {
+    var rect = beforeAfterStage.getBoundingClientRect();
+    if (!rect.width) return beforeAfterPosition;
+    return ((clientX - rect.left) / rect.width) * 100;
+  }
+
+  function renderBeforeAfter(item) {
+    var config = item.beforeAfter;
+    if (!config || !config.before || !config.after) {
+      modalBeforeAfter.hidden = true;
+      return;
+    }
+
+    modalBeforeAfter.hidden = false;
+    cancelBeforeAfterDrag();
+
+    beforeAfterTitle.textContent = config.title || "Antes y después";
+    beforeAfterHintText.textContent = config.hint || "Desliza la barra para comparar";
+    beforeAfterLabelBefore.textContent = config.beforeLabel || "Antes";
+    beforeAfterLabelAfter.textContent = config.afterLabel || "Después";
+    beforeAfterImageBefore.src = config.before;
+    beforeAfterImageBefore.alt = config.beforeAlt || "Foto de antes";
+    beforeAfterImageAfter.src = config.after;
+    beforeAfterImageAfter.alt = config.afterAlt || "Foto de después";
+    beforeAfterCaption.textContent = config.caption || "";
+    beforeAfterCaption.hidden = !config.caption;
+    setBeforeAfterPosition(config.start == null ? 50 : config.start);
+  }
+
+  // Si una de las dos fotos no carga, es preferible ocultar el comparador
+  // antes que dejar un rectángulo roto dentro de la ventana.
+  function hideBrokenBeforeAfter() {
+    if (!modalBeforeAfter.hidden) modalBeforeAfter.hidden = true;
+  }
+  beforeAfterImageBefore.addEventListener("error", hideBrokenBeforeAfter);
+  beforeAfterImageAfter.addEventListener("error", hideBrokenBeforeAfter);
+
+  function resetBeforeAfterDrag() {
+    beforeAfterPointerId = null;
+    beforeAfterStartX = 0;
+    beforeAfterStartY = 0;
+    beforeAfterDragging = false;
+    beforeAfterMoved = false;
+    beforeAfterStage.classList.remove("is-dragging");
+  }
+
+  function cancelBeforeAfterDrag() {
+    if (beforeAfterPointerId !== null) {
+      try { beforeAfterStage.releasePointerCapture(beforeAfterPointerId); } catch (e) {}
+    }
+    resetBeforeAfterDrag();
+  }
+
+  function beginBeforeAfterDrag(event) {
+    if (modalBeforeAfter.hidden || beforeAfterPointerId !== null) return;
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+
+    beforeAfterPointerId = event.pointerId;
+    beforeAfterStartX = event.clientX;
+    beforeAfterStartY = event.clientY;
+    beforeAfterDragging = false;
+    beforeAfterMoved = false;
+
+    // Con ratón se puede empezar a arrastrar de inmediato. En táctil
+    // esperamos a ver si el gesto es horizontal o vertical: así se puede
+    // seguir desplazando la ventana aunque el dedo empiece sobre la foto.
+    if (event.pointerType === "mouse") {
+      beforeAfterDragging = true;
+      beforeAfterStage.classList.add("is-dragging");
+      setBeforeAfterPosition(beforeAfterPositionFromClientX(event.clientX));
+      try { beforeAfterStage.setPointerCapture(event.pointerId); } catch (e) {}
+      beforeAfterHandle.focus({ preventScroll: true });
+      event.preventDefault();
+    }
+  }
+
+  function moveBeforeAfterDrag(event) {
+    if (beforeAfterPointerId === null || event.pointerId !== beforeAfterPointerId) return;
+
+    var dx = event.clientX - beforeAfterStartX;
+    var dy = event.clientY - beforeAfterStartY;
+
+    if (!beforeAfterDragging) {
+      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+
+      if (Math.abs(dy) > Math.abs(dx)) {
+        // Es un desplazamiento vertical: dejamos que la ventana haga scroll.
+        cancelBeforeAfterDrag();
+        return;
+      }
+
+      beforeAfterDragging = true;
+      beforeAfterStage.classList.add("is-dragging");
+      try { beforeAfterStage.setPointerCapture(event.pointerId); } catch (e) {}
+      beforeAfterHandle.focus({ preventScroll: true });
+    }
+
+    beforeAfterMoved = true;
+    setBeforeAfterPosition(beforeAfterPositionFromClientX(event.clientX));
+    event.preventDefault();
+  }
+
+  function endBeforeAfterDrag(event) {
+    if (beforeAfterPointerId === null) return;
+    if (event && event.pointerId !== beforeAfterPointerId) return;
+
+    var pointerId = beforeAfterPointerId;
+    var wasDragging = beforeAfterDragging;
+    var moved = beforeAfterMoved;
+
+    // Un toque rápido (sin arrastrar) mueve la barra hasta ese punto.
+    if (!wasDragging && !moved) {
+      setBeforeAfterPosition(beforeAfterPositionFromClientX(event.clientX));
+      beforeAfterHandle.focus({ preventScroll: true });
+    }
+
+    resetBeforeAfterDrag();
+    try {
+      beforeAfterStage.releasePointerCapture(pointerId);
+    } catch (e) {}
+  }
+
+  beforeAfterStage.addEventListener("pointerdown", beginBeforeAfterDrag);
+  beforeAfterStage.addEventListener("pointermove", moveBeforeAfterDrag);
+  beforeAfterStage.addEventListener("pointerup", endBeforeAfterDrag);
+  beforeAfterStage.addEventListener("pointercancel", cancelBeforeAfterDrag);
+  beforeAfterStage.addEventListener("lostpointercapture", cancelBeforeAfterDrag);
+
+  beforeAfterHandle.addEventListener("keydown", function (event) {
+    var step = event.shiftKey ? 10 : 2;
+    var next = null;
+
+    if (event.key === "ArrowLeft" || event.key === "ArrowDown") next = beforeAfterPosition - step;
+    else if (event.key === "ArrowRight" || event.key === "ArrowUp") next = beforeAfterPosition + step;
+    else if (event.key === "PageDown") next = beforeAfterPosition - 10;
+    else if (event.key === "PageUp") next = beforeAfterPosition + 10;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = 100;
+
+    if (next === null) return;
+    event.preventDefault();
+    setBeforeAfterPosition(next);
+  });
+
   /* ---------- Visor de fotos ampliadas ---------- */
 
   function updateLightbox() {
@@ -1246,7 +1568,9 @@
     renderExtras(item);
 
     modalTree.hidden = !item.tree;
+    modalCandle.hidden = !item.candle;
     modalTicTacToe.hidden = !item.ticTacToe;
+    renderBeforeAfter(item);
 
     if (item.image) {
       modalImage.src = item.image;
@@ -1388,7 +1712,7 @@
   function isEmptyPageClick(target) {
     if (!(target instanceof Element)) return false;
     return !target.closest(
-      ".card, button, a, input, textarea, select, label, summary, dialog, [role='button'], .toast"
+      ".card, button, a, input, textarea, select, label, summary, dialog, [role='button'], [role='slider'], .beforeafter, .toast"
     );
   }
 
@@ -1424,6 +1748,8 @@
   modal.addEventListener("close", function () {
     if (lightbox.open) lightbox.close();
     modalExtras.innerHTML = "";
+    cancelBeforeAfterDrag();
+    modalBeforeAfter.hidden = true;
     modalRiddle.classList.remove("is-shaking");
     modalRiddleFeedback.textContent = "";
     modalRiddleFeedback.classList.remove("is-error", "is-correct");
