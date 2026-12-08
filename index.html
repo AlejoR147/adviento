@@ -27,11 +27,16 @@
     <header class="topbar">
       <div class="topbar__inner">
         <div class="brand">
-          <span class="brand__icon">
+          <button
+            id="brand-tree"
+            type="button"
+            class="brand__icon"
+            aria-label="Pino de Navidad"
+          >
             <span class="material-symbols-outlined fill" aria-hidden="true"
               >park</span
             >
-          </span>
+          </button>
           <div>
             <p class="eyebrow">Edición Diciembre</p>
             <h1 class="brand__title">Adviento Bento</h1>
@@ -91,14 +96,31 @@
             para descubrir la siguiente.
           </p>
         </div>
-        <div class="status-card">
-          <span class="material-symbols-outlined fill" aria-hidden="true"
-            >featured_seasonal_and_gifts</span
-          >
-          <div>
-            <p id="status-title" class="status-card__title">Cargando…</p>
-            <p id="status-sub" class="status-card__sub"></p>
+        <div class="intro__side">
+          <div class="status-card">
+            <span
+              id="status-gift"
+              class="material-symbols-outlined fill"
+              aria-hidden="true"
+              >featured_seasonal_and_gifts</span
+            >
+            <div>
+              <p id="status-title" class="status-card__title">Cargando…</p>
+              <p id="status-sub" class="status-card__sub"></p>
+            </div>
           </div>
+
+          <button
+            id="answers-open"
+            type="button"
+            class="answers-btn"
+            aria-haspopup="dialog"
+            aria-controls="answers-modal"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">key</span>
+            <span>Mirar respuestas de acertijos</span>
+            <span id="answers-count" class="answers-btn__count mono">0/8</span>
+          </button>
         </div>
       </section>
 
@@ -474,6 +496,67 @@
         </button>
         <button id="modal-action" type="button" class="btn btn--primary">
           Guardar
+        </button>
+      </footer>
+    </dialog>
+
+    <dialog
+      id="answers-modal"
+      class="answers-modal"
+      aria-labelledby="answers-title"
+      aria-describedby="answers-subtitle"
+    >
+      <header class="modal__head">
+        <div>
+          <span class="tag">Acertijos</span>
+          <h2 id="answers-title" class="modal__title">Respuestas guardadas</h2>
+          <p id="answers-subtitle" class="modal__subtitle"></p>
+        </div>
+        <button
+          id="answers-close-x"
+          type="button"
+          class="icon-btn"
+          aria-label="Cerrar respuestas"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="modal__content">
+        <p class="answers-intro">
+          Cada respuesta se guarda aquí sola, un día después de su acertijo.
+          No tienes que hacer nada: se quedan todas contigo.
+        </p>
+
+        <div id="answers-empty" class="answers-empty">
+          <span class="material-symbols-outlined" aria-hidden="true"
+            >hourglass_top</span
+          >
+          <p class="answers-empty__title">Todavía no hay respuestas guardadas</p>
+          <p class="answers-empty__text">
+            La primera aparecerá al día siguiente de tu primer acertijo.
+          </p>
+        </div>
+
+        <ul id="answers-list" class="answers-list"></ul>
+
+        <div id="answers-secret" class="answers-secret" hidden>
+          <span
+            class="answers-secret__icon material-symbols-outlined"
+            aria-hidden="true"
+            >favorite</span
+          >
+          <p class="answers-secret__title">TE AMO, MI VIDA</p>
+          <p class="answers-secret__letters mono">T · E · A · M · O · M · V · D</p>
+          <p class="answers-secret__text">
+            Las letras de las respuestas guardaban este mensaje.
+          </p>
+        </div>
+      </div>
+
+      <footer class="modal__foot">
+        <button id="answers-close-btn" type="button" class="btn btn--ghost">
+          Cerrar
         </button>
       </footer>
     </dialog>

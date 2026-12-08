@@ -105,25 +105,31 @@
       action: "Marcar como completado",
       gallery: ["./img/img14.webp", "./img/img11.webp", "./img/img4.webp", "./img/img16.webp"] },
     { day: 8, kind: "recuerdo", title: "Recuerdos",
-      body: "En este dia quiero mostrarte y que recuerdes algunas de las cosas que te hice alguna vez y quizas no te cuerdas.",
+      body: "En este dia quiero mostrarte y que recuerdes algunas de las cosas que te hice alguna vez y quizas no te cuerdas.\n\n<centro><b><rojo><grande>💗💗Te amo mucho💗💗<b><rojo></centro>\nEspero que te guste y que te haga recordar lo mucho que te amo y lo mucho que me haces feliz.",
       beforeAfter: {
         // Reemplaza estas dos rutas por tus fotos de antes y después.
-        before: "./img/img1.webp",
-        after: "./img/img2.webp",
+        before: "./img/antes.webp",
+        after: "./img/despues.webp",
         beforeAlt: "Nosotros de pie junto a la figura de luces",
         afterAlt: "Nosotros arrodillados junto a la figura de luces",
         beforeLabel: "Antes",
         afterLabel: "Después",
         title: "Antes y después",
         hint: "Desliza la barra para comparar",
-        caption: "",
+        caption: "💗Tu y yo para siempre💗",
         start: 50
       },
+      audio: "./img/audio.ogg",
       links: [{text: "Felíz primer año",url: "https://beautiful-melomakarona-59a987.netlify.app"},{text: "Te amo mucho",url: "https://elaborate-alpaca-676927.netlify.app"}] },
-    { day: 9, kind: "reto", title: "Playlist navideña",
+    { day: 9, kind: "reto", title: "Dia de fotos",
+      body: "recreemos fotos viejas o que siempre haz querido",
+      gallery: ["./img/foto1.webp", "./img/foto2.webp", "./img/foto3.webp", "./img/foto4.webp",
+                "./img/foto5.webp", "./img/foto6.webp", "./img/foto7.webp", "./img/foto8.webp",
+                "./img/foto9.webp", "./img/foto10.webp", "./img/foto11.webp", "./img/foto12.webp",
+                "./img/foto13.webp", "./img/foto14.webp", "./img/foto15.webp", "./img/foto16.webp"],
+      action: "Guardar recuerdo" },
+    { day: 10, kind: "reto", title: "Playlist navideña",
       body: "Reto de hoy: hornear una tanda de galletas y decorarlas con la cara más rara que se nos ocurra.", action: "Marcar como completado" },
-    { day: 10, kind: "reto", title: "Dia de fotos",
-      body: "recreemos fotos viejas o que siempre haz querido", action: "Guardar recuerdo" },
     { day: 11, kind: "nota", title: "Lo que más me gusta",
       body: "Cinco cosas pequeñas de ti que me hacen feliz sin que te des cuenta.", action: "Guardar recuerdo" },
     { day: 12, kind: "carta", wide: true, title: "Promesa del proximo año",
@@ -155,6 +161,21 @@
       body: "Última pista antes de Nochebuena: mañana el regalo más grande te está esperando. Acertijo: Soy el último de los doce, pero el primero en el que se encienden las luces, huele a buñuelos y empiezan las novenas.\n ¿Qué mes soy?Pista: 9 letras.", action: "Guardar recuerdo", tree: true },
     { day: 24, kind: "final", title: "Regalo especial de Nochebuena", image: IMG_FINAL, imageAlt: "Cinnamoroll navideño sobre una nube con estrellas doradas y regalo",
       body: "Ha llegado el momento: aquí está la gran sorpresa final de este calendario. ¡Feliz Navidad!", coupon: "NOCHEBUENA-24", action: "Copiar código"}
+  ];
+
+  /* Respuestas de los acertijos.
+     Se guardan solas al día siguiente de cada acertijo: la del día 2
+     aparece el 3, la del día 4 el 5, etc. La última es la del acertijo
+     del día 23 y aparece el 24, para completar el mensaje en Nochebuena. */
+  var RIDDLE_ANSWERS = [
+    { day: 2, letter: "T", word: "Tiempo" },
+    { day: 4, letter: "E", word: "Estrella" },
+    { day: 7, letter: "A", word: "Abrazo" },
+    { day: 12, letter: "M", word: "Manta" },
+    { day: 15, letter: "O", word: "Oro" },
+    { day: 18, letter: "M", word: "Mañana" },
+    { day: 20, letter: "V", word: "Vela" },
+    { day: 23, letter: "D", word: "Diciembre" }
   ];
 
   // Opciones de estilo por día: escala del texto y colores con nombre.
@@ -193,6 +214,15 @@
   var progressLabel = $("progress-label");
   var statusTitle = $("status-title");
   var statusSub = $("status-sub");
+  var brandTree = $("brand-tree");
+  var statusGift = $("status-gift");
+  var answersOpen = $("answers-open");
+  var answersModal = $("answers-modal");
+  var answersList = $("answers-list");
+  var answersEmpty = $("answers-empty");
+  var answersSubtitle = $("answers-subtitle");
+  var answersCount = $("answers-count");
+  var answersSecret = $("answers-secret");
   var toast = $("toast");
   var toastMessage = $("toast-message");
   var modal = $("modal");
@@ -801,6 +831,7 @@
     grid.appendChild(frag);
     progressLabel.textContent = pad(available) + " / " + TOTAL_DAYS;
     updateStatusCard(now, available);
+    updateAnswersButton(now);
     applyFilter();
     setupCardReveals();
   }
@@ -878,6 +909,138 @@
       statusTitle.textContent = "Calendario completo";
       statusSub.textContent = "Ya se han desbloqueado los " + available + " días. ¡Feliz Navidad!";
     }
+  }
+
+  /* ---------- Respuestas de los acertijos ----------
+     Una respuesta se desbloquea al día siguiente del acertijo. La lista
+     se calcula con la fecha actual, así que se añade sola y permanece
+     guardada para los días posteriores. */
+
+  function answerRevealDay(item) {
+    return item.revealDay || item.day + 1;
+  }
+
+  function getUnlockedAnswers(now) {
+    return RIDDLE_ANSWERS.filter(function (item) {
+      return now >= unlockDate(answerRevealDay(item));
+    });
+  }
+
+  function updateAnswersButton(now) {
+    var count = getUnlockedAnswers(now).length;
+    answersCount.textContent = count + "/" + RIDDLE_ANSWERS.length;
+    answersOpen.setAttribute(
+      "aria-label",
+      "Mirar respuestas de acertijos. " +
+        count + " de " + RIDDLE_ANSWERS.length + " guardadas."
+    );
+  }
+
+  var answersSequenceProgress = 0;
+  var answersSecretFound = false;
+
+  function resetAnswerSequence() {
+    answersSequenceProgress = 0;
+    var lit = answersList.querySelectorAll(".answers-item__letter.is-lit");
+    Array.prototype.forEach.call(lit, function (el) {
+      el.classList.remove("is-lit");
+    });
+  }
+
+  function revealAnswerSecret() {
+    answersSecretFound = true;
+    answersSequenceProgress = RIDDLE_ANSWERS.length;
+
+    var letters = answersList.querySelectorAll(".answers-item__letter");
+    Array.prototype.forEach.call(letters, function (el) {
+      el.classList.add("is-lit");
+    });
+
+    answersSecret.hidden = false;
+
+    var scroller = answersSecret.closest(".modal__content");
+    if (scroller) {
+      requestAnimationFrame(function () {
+        scroller.scrollTop = scroller.scrollHeight;
+      });
+    }
+  }
+
+  function handleAnswerLetterTap(index, button) {
+    var unlocked = getUnlockedAnswers(getNow());
+    if (unlocked.length < RIDDLE_ANSWERS.length || answersSecretFound) return;
+
+    if (index === answersSequenceProgress) {
+      answersSequenceProgress++;
+      button.classList.add("is-lit");
+      if (answersSequenceProgress === RIDDLE_ANSWERS.length) {
+        revealAnswerSecret();
+      }
+      return;
+    }
+
+    // Si se sale del orden, se apagan todas y se vuelve a empezar.
+    resetAnswerSequence();
+    button.classList.remove("is-wrong");
+    void button.offsetWidth;
+    button.classList.add("is-wrong");
+    setTimeout(function () { button.classList.remove("is-wrong"); }, 360);
+  }
+
+  function renderAnswers(now) {
+    var unlocked = getUnlockedAnswers(now);
+
+    if (unlocked.length < RIDDLE_ANSWERS.length) {
+      answersSequenceProgress = 0;
+      answersSecretFound = false;
+    }
+
+    answersList.innerHTML = "";
+    answersList.hidden = unlocked.length === 0;
+    answersEmpty.hidden = unlocked.length > 0;
+    answersSecret.hidden = !answersSecretFound;
+    answersSubtitle.textContent =
+      unlocked.length + " de " + RIDDLE_ANSWERS.length +
+      " guardadas · se añaden solas al día siguiente de cada acertijo.";
+
+    unlocked.forEach(function (item, index) {
+      var revealDay = answerRevealDay(item);
+
+      var li = document.createElement("li");
+      li.className = "answers-item";
+      li.style.setProperty("--answer-delay", Math.min(index, 8) * 45 + "ms");
+
+      var letter = document.createElement("button");
+      letter.type = "button";
+      letter.className = "answers-item__letter";
+      letter.textContent = item.letter;
+      letter.setAttribute("aria-label", "Letra " + item.letter);
+      if (answersSecretFound || index < answersSequenceProgress) {
+        letter.classList.add("is-lit");
+      }
+      letter.addEventListener("click", function () {
+        handleAnswerLetterTap(index, letter);
+      });
+
+      var body = document.createElement("div");
+      body.className = "answers-item__body";
+
+      var word = document.createElement("p");
+      word.className = "answers-item__word";
+      word.textContent = item.word;
+
+      var meta = document.createElement("p");
+      meta.className = "answers-item__meta";
+      meta.textContent =
+        "Acertijo del día " + item.day +
+        " · guardada el " + revealDay + " de diciembre";
+
+      body.appendChild(word);
+      body.appendChild(meta);
+      li.appendChild(letter);
+      li.appendChild(body);
+      answersList.appendChild(li);
+    });
   }
 
   /* ---------- Filtros ----------
@@ -1161,6 +1324,36 @@
     toast.hidden = false;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toast.hidden = true; }, 2800);
+  }
+
+  /* ---------- Secuencias de toques ----------
+     Un mismo ayudante para celular y PC: usa `click`, que se dispara
+     igual con ratón, con el dedo y con el teclado. El contador se
+     reinicia solo si pasa demasiado tiempo sin tocar el elemento. */
+  function bindTapSequence(target, needed, timeout, onTap, onComplete) {
+    var count = 0;
+    var timer = null;
+
+    function reset() {
+      count = 0;
+      clearTimeout(timer);
+      timer = null;
+    }
+
+    if (!target) return;
+
+    target.addEventListener("click", function (event) {
+      count++;
+      if (onTap) onTap(count, event);
+
+      clearTimeout(timer);
+      if (count >= needed) {
+        reset();
+        onComplete(event);
+        return;
+      }
+      timer = setTimeout(reset, timeout);
+    });
   }
 
   /* ---------- Modal ---------- */
@@ -1740,6 +1933,41 @@
     }, EMPTY_CLICKS_TIMEOUT);
   });
 
+  /* Siete toques al pino de la cabecera: pide un deseo. */
+  var treeNudgeTimer = null;
+  var treeWishTimer = null;
+
+  bindTapSequence(brandTree, 7, 3000, function () {
+    brandTree.classList.remove("is-nudged");
+    void brandTree.offsetWidth;
+    brandTree.classList.add("is-nudged");
+    clearTimeout(treeNudgeTimer);
+    treeNudgeTimer = setTimeout(function () {
+      brandTree.classList.remove("is-nudged");
+    }, 190);
+  }, function () {
+    brandTree.classList.remove("is-nudged");
+    var treeRect = brandTree.getBoundingClientRect();
+    spawnTapSparkles(treeRect.left + treeRect.width / 2, treeRect.top + treeRect.height / 2);
+
+    brandTree.classList.remove("is-wishing");
+    void brandTree.offsetWidth;
+    brandTree.classList.add("is-wishing");
+    clearTimeout(treeWishTimer);
+    treeWishTimer = setTimeout(function () {
+      brandTree.classList.remove("is-wishing");
+    }, 820);
+
+    showToast("Pide un deseo… este árbol guarda los tuyos y los míos.");
+  });
+
+  /* Tres toques al regalo de la tarjeta de estado: Cinna también en celular. */
+  bindTapSequence(statusGift, 3, 1800, null, function () {
+    var giftRect = statusGift.getBoundingClientRect();
+    spawnTapSparkles(giftRect.left + giftRect.width / 2, giftRect.top + giftRect.height / 2);
+    showCinna();
+  });
+
   $("modal-close-x").addEventListener("click", function () { modal.close(); });
   $("modal-close-btn").addEventListener("click", function () { modal.close(); });
   modalImage.addEventListener("error", function () { modalImage.hidden = true; });
@@ -1755,6 +1983,18 @@
     modalRiddleFeedback.classList.remove("is-error", "is-correct");
     modalRiddleInput.value = "";
     modalRiddleInput.removeAttribute("aria-invalid");
+  });
+
+  /* ---------- Ventana de respuestas guardadas ---------- */
+
+  answersOpen.addEventListener("click", function () {
+    renderAnswers(getNow());
+    answersModal.showModal();
+  });
+  $("answers-close-x").addEventListener("click", function () { answersModal.close(); });
+  $("answers-close-btn").addEventListener("click", function () { answersModal.close(); });
+  answersModal.addEventListener("click", function (e) {
+    if (e.target === answersModal) answersModal.close();
   });
 
   /* ---------- Respuesta del acertijo ---------- */
@@ -2278,13 +2518,18 @@
   updateTopbar();
   scheduleLockedShake();
 
-  // Se refresca cada minuto para que los días se abran solos al cambiar la fecha
+  // Se refresca cada minuto para que los días y las respuestas se abran
+  // solos al cambiar la fecha.
   var lastDate = getNow().toDateString();
   setInterval(function () {
     var nowStr = getNow().toDateString();
-    if (nowStr !== lastDate && !modal.open) {
-      lastDate = nowStr;
+    if (nowStr === lastDate) return;
+    lastDate = nowStr;
+    if (!modal.open) {
       render();
+    } else {
+      updateAnswersButton(getNow());
     }
+    if (answersModal.open) renderAnswers(getNow());
   }, 60000);
 })();
