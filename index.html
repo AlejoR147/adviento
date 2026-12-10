@@ -97,7 +97,7 @@
           </p>
         </div>
         <div class="intro__side">
-          <div class="status-card">
+          <div id="status-card" class="status-card">
             <span
               id="status-gift"
               class="material-symbols-outlined fill"
@@ -412,6 +412,73 @@
             </div>
             <p id="modal-riddle-feedback" class="modal-riddle__feedback" role="status" aria-live="polite"></p>
           </form>
+        </section>
+
+        <section id="modal-game" class="modal-game" aria-labelledby="game-title" hidden>
+          <div class="modal-game__head">
+            <div class="modal-game__heading">
+              <span class="modal-game__icon material-symbols-outlined" aria-hidden="true">sports_esports</span>
+              <div>
+                <p class="modal-game__eyebrow">Minijuego</p>
+                <h3 id="game-title" class="modal-game__title">Happy Bird</h3>
+              </div>
+            </div>
+            <div class="modal-game__stats" aria-live="polite">
+              <span class="modal-game__stat"><span>Puntos</span><b id="game-score">0</b><span>/</span><b id="game-score-target">20</b></span>
+              <span class="modal-game__stat"><span>Nivel</span><b id="game-level">1</b></span>
+              <span class="modal-game__stat"><span>Récord</span><b id="game-best">0</b></span>
+            </div>
+          </div>
+
+          <div id="game-stage" class="modal-game__stage">
+            <canvas
+              id="game-canvas"
+              width="1280"
+              height="720"
+              tabindex="0"
+              role="img"
+              aria-label="Happy Bird. Toca la pantalla o pulsa Espacio para volar y esquivar los obstáculos."
+            ></canvas>
+
+            <div id="game-overlay" class="modal-game__overlay">
+              <div class="modal-game__overlay-card">
+                <img id="game-avatar" class="modal-game__avatar" alt="" />
+                <p id="game-overlay-eyebrow" class="modal-game__overlay-eyebrow">Happy Bird</p>
+                <p id="game-overlay-title" class="modal-game__overlay-title">¡Vuela hasta 20!</p>
+                <p id="game-overlay-text" class="modal-game__overlay-text">
+                  Toca la pantalla o pulsa Espacio para aletear. La dificultad sube cada 4 puntos.
+                </p>
+                <button id="game-start" type="button" class="btn btn--primary modal-game__button">Jugar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-game__foot">
+            <p class="modal-game__hint">
+              <span class="material-symbols-outlined" aria-hidden="true">touch_app</span>
+              <span>Toca la pantalla o pulsa Espacio para volar.</span>
+            </p>
+            <p class="modal-game__goal">Llega a <b id="game-target">20</b> y gana un cupón especial.</p>
+          </div>
+
+          <div id="game-reward" class="modal-game__reward" hidden>
+            <p class="modal-game__reward-title">¡Cupón especial desbloqueado!</p>
+            <div class="coupon">
+              <div class="coupon__main">
+                <p class="coupon__label">Cupón especial</p>
+                <p id="game-coupon-code" class="coupon__code mono"></p>
+                <span class="coupon__icon material-symbols-outlined" aria-hidden="true">redeem</span>
+              </div>
+              <div class="coupon__stub" aria-hidden="true">
+                <span id="game-coupon-date" class="coupon__date mono"></span>
+                <span class="coupon__barcode"></span>
+              </div>
+            </div>
+            <p id="game-coupon-text" class="modal-game__coupon-text"></p>
+            <button id="game-coupon-copy" type="button" class="btn btn--ghost modal-game__copy">
+              Copiar código
+            </button>
+          </div>
         </section>
 
         <img id="modal-image" class="modal__image" alt="" hidden />

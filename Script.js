@@ -41,6 +41,8 @@
                   `start` es la posición inicial de la barra (0-100).
      tree:    true -> muestra el árbol luminoso (día 24)
      candle:  true -> muestra la velita animada (día 7)
+     game:    minijuego Happy Bird (día 12):
+              { target, coupon, avatar, text }
      (en body puedes usar saltos de línea con \n)
 
      Estilo opcional por día (si no lo pones, todo queda como ahora):
@@ -107,7 +109,6 @@
     { day: 8, kind: "recuerdo", title: "Recuerdos",
       body: "En este dia quiero mostrarte y que recuerdes algunas de las cosas que te hice alguna vez y quizas no te cuerdas.\n\n<centro><b><rojo><grande>💗💗Te amo mucho💗💗<b><rojo></centro>\nEspero que te guste y que te haga recordar lo mucho que te amo y lo mucho que me haces feliz.",
       beforeAfter: {
-        // Reemplaza estas dos rutas por tus fotos de antes y después.
         before: "./img/antes.webp",
         after: "./img/despues.webp",
         beforeAlt: "Nosotros de pie junto a la figura de luces",
@@ -119,26 +120,45 @@
         caption: "💗Tu y yo para siempre💗",
         start: 50
       },
-      audio: "./img/audio.ogg",
+      audio: "./audio/audio.ogg",
       links: [{text: "Felíz primer año",url: "https://beautiful-melomakarona-59a987.netlify.app"},{text: "Te amo mucho",url: "https://elaborate-alpaca-676927.netlify.app"}] },
     { day: 9, kind: "reto", title: "Dia de fotos",
-      body: "recreemos fotos viejas o que siempre haz querido",
+      body: "Recreemos fotos viejas y fotos que siempre hemos querido, que este sea la navidad con mas fotos de nuestra historia juntos, mua mua.",
       gallery: ["./img/foto1.webp", "./img/foto2.webp", "./img/foto3.webp", "./img/foto4.webp",
                 "./img/foto5.webp", "./img/foto6.webp", "./img/foto7.webp", "./img/foto8.webp",
                 "./img/foto9.webp", "./img/foto10.webp", "./img/foto11.webp", "./img/foto12.webp",
                 "./img/foto13.webp", "./img/foto14.webp", "./img/foto15.webp", "./img/foto16.webp"],
       action: "Guardar recuerdo" },
     { day: 10, kind: "reto", title: "Playlist navideña",
-      body: "Reto de hoy: hornear una tanda de galletas y decorarlas con la cara más rara que se nos ocurra.", action: "Marcar como completado" },
+      body: "Hoy es un dia mas tranquilo, entonces quiero que hagamos una playlist para lo que quieras, no tiene que ser especificamente navideña, puede ser para coger o para lo que quieras.\n\nAdemas quiero que veas",beforeAfter: {
+        before: "./img/luna1.webp",
+        after: "./img/luna2.webp",
+        beforeAlt: "luna 1",
+        afterAlt: "luna 2",
+        beforeLabel: "Luna de cuando nacíste",
+        afterLabel: "Luna de cuando nací",
+        title: "Tú luna y mi luna",
+        hint: "Desliza la barra para comparar",
+        caption: "💗Tu y yo desde el cielo💗",
+        start: 50
+      }, 
+      links: [{text:"Playlist", url:"https://open.spotify.com/playlist/5ZxQVaKdyl4QOYxvnqYVU3?si=d0d6d5d63209459c&pt=08ba250b382e3873f73726e6e330eeb8"}],
+      action: "Marcar como completado" },
     { day: 11, kind: "nota", title: "Lo que más me gusta",
-      body: "Cinco cosas pequeñas de ti que me hacen feliz sin que te des cuenta.", action: "Guardar recuerdo" },
+      body: "Cinco cosas pequeñas de ti que me hacen feliz sin que te des cuenta:<grande>\n\n<rojo><b>1-<rojo><b>Que me abraces de repente.\n<rojo><b>2-<b><rojo><b>Que me beses de repente.\n<rojo><b>3-<b><rojo><b>Que me digas cosas lindas.\n<rojo><b>4-<b><rojo><b>Cuando te pones mimada y quieres mi amor como un bebe.\n<rojo><b>5-<b><rojo><b>Cuando me miras como perro regañado\n\nY muchas cosas mas que no puedo nombrar pero todo me encanta de ti. te amo muchisimo mvd, ya casi vamos por la mitad.", action: "Guardar nota" },
     { day: 12, kind: "carta", wide: true, title: "Promesa del proximo año",
+      game: {
+        target: 20,
+        coupon: "HAPPY-BIRD-20",
+        avatar: "./img/happy.png",
+        text: "Vale por un premio especial de Navidad: tú eliges el plan y yo me encargo de prepararlo todo. Envíame este código al interno para canjearlo."
+      },
       riddle: "Soy suave y calentita. No soy un abrigo, pero en las noches de película me compartes, y cuando hace frío nos envuelve a los dos.\n¿Qué soy? Pista: 5 letras o su diminutivo.",
       answer: ["manta", "mantita"],
-      previewText: "Resuelve el acertijo para descubrir la carta.",
+      previewText: "Resuelve el acertijo y juega a Happy Bird para ganar un cupón especial.",
       body: "Ya vamos por la mitad. Gracias por abrir cada ventana con tanta ilusión; lo mejor todavía está por llegar.", action: "Guardar recuerdo" },
     { day: 13, kind: "cupon", title: "Masaje de 20 minutos",
-      body: "Vale por un masaje de espalda con música navideña de fondo. Sin prisa y sin móviles.", coupon: "MASAJE-13DIC" },
+      body: "Vale por un masaje de espalda con música navideña de fondo o lo que quieras. Sin prisa y sin móviles.", coupon: "MASAJE-13DIC" },
     { day: 14, kind: "recuerdo", wide: true, title: "Foto secreta", image: "https://i.pinimg.com/736x/79/92/b2/7992b20201b41866995132312103f68c.jpg", imageAlt: "Foto de invierno con luces y nieve",
       body: "Una foto de invierno que guardé para este día. Mírala despacio y cuéntame qué recuerdas.", action: "Guardar recuerdo" },
     { day: 15, kind: "reto", title: "•	Hacer una lista de 10 metas para 2027 entre los dos",
@@ -214,6 +234,7 @@
   var progressLabel = $("progress-label");
   var statusTitle = $("status-title");
   var statusSub = $("status-sub");
+  var statusCard = $("status-card");
   var brandTree = $("brand-tree");
   var statusGift = $("status-gift");
   var answersOpen = $("answers-open");
@@ -233,6 +254,25 @@
   var modalTree = $("modal-tree");
   var modalCandle = $("modal-candle");
   var modalTicTacToe = $("modal-tictactoe");
+  var modalGame = $("modal-game");
+  var gameStage = $("game-stage");
+  var gameCanvas = $("game-canvas");
+  var gameOverlay = $("game-overlay");
+  var gameOverlayEyebrow = $("game-overlay-eyebrow");
+  var gameOverlayTitle = $("game-overlay-title");
+  var gameOverlayText = $("game-overlay-text");
+  var gameStartBtn = $("game-start");
+  var gameAvatar = $("game-avatar");
+  var gameScoreEl = $("game-score");
+  var gameLevelEl = $("game-level");
+  var gameBestEl = $("game-best");
+  var gameTargetEl = $("game-target");
+  var gameScoreTargetEl = $("game-score-target");
+  var gameReward = $("game-reward");
+  var gameCouponCode = $("game-coupon-code");
+  var gameCouponDate = $("game-coupon-date");
+  var gameCouponText = $("game-coupon-text");
+  var gameCouponCopy = $("game-coupon-copy");
   var modalBeforeAfter = $("modal-beforeafter");
   var beforeAfterTitle = $("beforeafter-title");
   var beforeAfterHintText = $("beforeafter-hint-text");
@@ -271,6 +311,8 @@
   var beforeAfterDragging = false;
   var beforeAfterMoved = false;
   var toastTimer = null;
+  var todaySpotlightTimer = null;
+  var smoothScrollToken = 0;
   var tapTimer = null;
   var lightboxItems = [];
   var lightboxIndex = 0;
@@ -278,6 +320,9 @@
   var lightboxTouchY = null;
   var sparklesControl = null;
   var snowControl = null;
+  var game = null;
+  var gameCtx = null;
+  var gameBirdImage = null;
 
   /* ---------- Animaciones encendidas/apagadas ----------
      Por defecto están encendidas aunque Windows tenga los efectos de
@@ -893,22 +938,153 @@
     });
   }
 
+  function setStatusCardLink(item) {
+    if (!statusCard) return;
+    if (!item) {
+      statusCard.classList.remove("is-linked");
+      statusCard.removeAttribute("role");
+      statusCard.removeAttribute("tabindex");
+      statusCard.removeAttribute("aria-label");
+      statusCard.removeAttribute("title");
+      return;
+    }
+    statusCard.classList.add("is-linked");
+    statusCard.setAttribute("role", "button");
+    statusCard.setAttribute("tabindex", "0");
+    statusCard.setAttribute("aria-label", "Hoy es " + dateText(item.day) + ". Ir a la caja del día " + item.day + ".");
+    statusCard.title = "Ir a la caja de hoy";
+  }
+
   function updateStatusCard(now, available) {
     var first = unlockDate(1);
     if (now < first) {
       var d = daysUntil(1, now);
       statusTitle.textContent = "El calendario empieza el 1 de diciembre";
       statusSub.textContent = d <= 1 ? "Empieza mañana a medianoche" : "Faltan " + d + " días para abrir la primera ventana";
+      setStatusCardLink(null);
       return;
     }
     var todayItem = DAYS.filter(function (i) { return getStatus(i.day, now) === "today"; })[0];
     if (todayItem) {
       statusTitle.textContent = "Hoy es " + dateText(todayItem.day) + " · día " + pad(todayItem.day);
       statusSub.textContent = "Tienes 1 sorpresa lista para abrir";
+      setStatusCardLink(todayItem);
     } else {
       statusTitle.textContent = "Calendario completo";
       statusSub.textContent = "Ya se han desbloqueado los " + available + " días. ¡Feliz Navidad!";
+      setStatusCardLink(null);
     }
+  }
+
+  /* ---------- Atajo al día de hoy ----------
+     La tarjeta de estado que dice qué día es hoy lleva a la caja que toca.
+     Si un filtro la tiene oculta, se vuelve a "Todos" antes de bajar. */
+
+  // Desplazamiento suave propio: `scrollIntoView({ behavior: "smooth" })`
+  // se convierte en un salto seco cuando el sistema tiene reducido el
+  // movimiento, así que animamos la posición a mano.
+  function smoothScrollToY(targetY, duration, done) {
+    var startY = window.pageYOffset || window.scrollY || 0;
+    var distance = targetY - startY;
+
+    if (Math.abs(distance) < 1) {
+      if (done) done();
+      return;
+    }
+
+    var token = ++smoothScrollToken;
+    var startTime = null;
+    var cancelled = false;
+
+    function cancel() {
+      cancelled = true;
+      cleanup();
+    }
+
+    function cleanup() {
+      window.removeEventListener("wheel", cancel);
+      window.removeEventListener("touchstart", cancel);
+      window.removeEventListener("keydown", cancel);
+    }
+
+    // Si la persona intenta moverse mientras baja, recupera el control.
+    window.addEventListener("wheel", cancel, { passive: true });
+    window.addEventListener("touchstart", cancel, { passive: true });
+    window.addEventListener("keydown", cancel);
+
+    function frame(timestamp) {
+      if (cancelled || token !== smoothScrollToken) return;
+      if (startTime === null) startTime = timestamp;
+
+      var progress = Math.min((timestamp - startTime) / duration, 1);
+      // easeInOutCubic: arranca y frena suave, sin tirones.
+      var eased = progress < 0.5
+        ? 4 * progress * progress * progress
+        : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+      window.scrollTo(0, startY + distance * eased);
+
+      if (progress < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        cleanup();
+        if (done) done();
+      }
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  function spotlightCard(card) {
+    clearTimeout(todaySpotlightTimer);
+    card.classList.remove("is-spotlight");
+    void card.offsetWidth;
+    card.classList.add("is-spotlight");
+    todaySpotlightTimer = setTimeout(function () {
+      card.classList.remove("is-spotlight");
+    }, 1400);
+  }
+
+  function goToTodayCard() {
+    var card = grid.querySelector(".card.is-today");
+    if (!card) return;
+
+    if (card.classList.contains("is-hidden")) {
+      setActiveFilter("all");
+      applyFilter(false);
+    }
+
+    var currentY = window.pageYOffset || window.scrollY || 0;
+    var rect = card.getBoundingClientRect();
+    var targetY = rect.top + currentY - (window.innerHeight - rect.height) / 2;
+    var maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    targetY = Math.max(0, Math.min(targetY, maxY));
+
+    smoothScrollToY(targetY, 760, function () {
+      spotlightCard(card);
+      // Enfocamos al final: si un navegador antiguo ignora `preventScroll`,
+      // la caja ya está centrada y el foco no provoca otro salto.
+      try {
+        card.focus({ preventScroll: true });
+      } catch (e) {
+        card.focus();
+      }
+    });
+  }
+
+  function handleStatusCardActivate(event) {
+    // El regalo tiene su propio easter egg (tres toques): no lo movemos.
+    if (event && event.target && event.target.closest && event.target.closest("#status-gift")) return;
+    goToTodayCard();
+  }
+
+  if (statusCard) {
+    statusCard.addEventListener("click", handleStatusCardActivate);
+    statusCard.addEventListener("keydown", function (event) {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      handleStatusCardActivate(event);
+    });
   }
 
   /* ---------- Respuestas de los acertijos ----------
@@ -1236,12 +1412,16 @@
     setFilterState();
   }
 
+  function setActiveFilter(name) {
+    currentFilter = name;
+    Array.prototype.forEach.call(document.querySelectorAll(".filter-btn"), function (btn) {
+      btn.classList.toggle("is-active", btn.getAttribute("data-filter") === name);
+    });
+  }
+
   Array.prototype.forEach.call(document.querySelectorAll(".filter-btn"), function (btn) {
     btn.addEventListener("click", function () {
-      currentFilter = btn.getAttribute("data-filter");
-      Array.prototype.forEach.call(document.querySelectorAll(".filter-btn"), function (b) {
-        b.classList.toggle("is-active", b === btn);
-      });
+      setActiveFilter(btn.getAttribute("data-filter"));
       applyFilter(true);
     });
   });
@@ -1763,6 +1943,11 @@
     modalTree.hidden = !item.tree;
     modalCandle.hidden = !item.candle;
     modalTicTacToe.hidden = !item.ticTacToe;
+    if (item.game) {
+      showGame(item);
+    } else {
+      hideGame();
+    }
     renderBeforeAfter(item);
 
     if (item.image) {
@@ -1975,6 +2160,7 @@
   // Al cerrar se vacía el contenido extra (así el audio y el video se detienen)
   modal.addEventListener("close", function () {
     if (lightbox.open) lightbox.close();
+    hideGame();
     modalExtras.innerHTML = "";
     cancelBeforeAfterDrag();
     modalBeforeAfter.hidden = true;
@@ -2489,6 +2675,817 @@
     return snowControl;
   }
 
+  /* ---------- Happy Bird · minijuego del día 12 ----------
+     Un Flappy Bird casero con la foto `happy.png`. Cada 4 puntos sube el
+     nivel: los obstáculos van más rápido y el hueco se estrecha. Al llegar
+     a 20 se desbloquea un cupón especial que queda guardado en el navegador. */
+
+  var GAME_KEY = "adviento-happy-bird";
+  var GAME_DEFAULT_TARGET = 20;
+  var GAME_DEFAULT_COUPON = "HAPPY-BIRD-20";
+  var GAME_AVATAR = "./img/happy.png";
+
+  function readGameRecord() {
+    try {
+      var saved = JSON.parse(window.localStorage.getItem(GAME_KEY) || "{}");
+      return {
+        best: Math.max(0, Math.min(GAME_DEFAULT_TARGET, parseInt(saved.best, 10) || 0)),
+        rewardWon: !!saved.rewardWon
+      };
+    } catch (e) {
+      return { best: 0, rewardWon: false };
+    }
+  }
+
+  function saveGameRecord() {
+    if (!game) return;
+    try {
+      window.localStorage.setItem(GAME_KEY, JSON.stringify({
+        best: game.best,
+        rewardWon: game.rewardWon
+      }));
+    } catch (e) {
+      // Sin almacenamiento disponible: el récord dura solo esta visita.
+    }
+  }
+
+  function createGameState() {
+    var record = readGameRecord();
+    return {
+      status: "idle", // idle | playing | over | won
+      config: null,
+      target: GAME_DEFAULT_TARGET,
+      score: 0,
+      best: record.best,
+      rewardWon: record.rewardWon,
+      level: 1,
+      width: 0,
+      height: 0,
+      groundY: 0,
+      bird: { x: 0, y: 0, vy: 0, r: 18, rot: 0 },
+      pipes: [],
+      flakes: [],
+      spawnIn: 0,
+      elapsed: 0,
+      lastTime: 0,
+      raf: null,
+      hitTimer: null
+    };
+  }
+
+  function updateGameHud() {
+    if (!game) return;
+    if (gameScoreEl) gameScoreEl.textContent = game.score;
+    if (gameScoreTargetEl) gameScoreTargetEl.textContent = game.target;
+    if (gameTargetEl) gameTargetEl.textContent = game.target;
+    if (gameLevelEl) gameLevelEl.textContent = 1 + Math.floor(game.score / 4);
+    if (gameBestEl) gameBestEl.textContent = game.best;
+  }
+
+  function setGameOverlay(title, text, label) {
+    if (!gameOverlay) return;
+    gameOverlay.hidden = false;
+    if (gameOverlayTitle) gameOverlayTitle.textContent = title;
+    if (gameOverlayText) gameOverlayText.textContent = text;
+    if (gameStartBtn) gameStartBtn.textContent = label;
+  }
+
+  function setupGameCoupon(item) {
+    var config = item.game || {};
+    if (gameCouponCode) gameCouponCode.textContent = config.coupon || GAME_DEFAULT_COUPON;
+    if (gameCouponDate) {
+      gameCouponDate.textContent =
+        pad(item.day) + "/" + pad(MONTH + 1) + "/" + String(YEAR).slice(-2);
+    }
+    if (gameCouponText) {
+      gameCouponText.textContent = config.text ||
+        "Vale por un premio especial de Navidad: tú eliges el plan y yo lo preparo todo. Envíame este código al interno para canjearlo.";
+    }
+  }
+
+  function showGame(item) {
+    if (!modalGame || !game) return;
+    modalGame.hidden = false;
+    game.config = item.game || {};
+    game.target = Math.max(1, parseInt(game.config.target, 10) || GAME_DEFAULT_TARGET);
+    setupGameCoupon(item);
+    var avatar = game.config.avatar || GAME_AVATAR;
+    if (gameAvatar && gameAvatar.getAttribute("src") !== avatar) gameAvatar.src = avatar;
+    if (gameBirdImage && gameBirdImage.getAttribute("src") !== avatar) gameBirdImage.src = avatar;
+    if (gameReward) gameReward.hidden = !game.rewardWon;
+    resetGameRound();
+    updateGameHud();
+    window.setTimeout(resizeGame, 0);
+    window.setTimeout(resizeGame, 340);
+  }
+
+  function hideGame() {
+    if (!game) return;
+    stopGameLoop();
+    game.status = "idle";
+    if (modalGame) modalGame.hidden = true;
+  }
+
+  function resetGameRound() {
+    if (!game) return;
+    stopGameLoop();
+    game.status = "idle";
+    game.score = 0;
+    game.level = 1;
+    game.pipes = [];
+    game.spawnIn = 0;
+    game.elapsed = 0;
+    game.bird.vy = 0;
+    game.bird.rot = 0;
+    if (game.width > 0 && game.height > 0) {
+      game.bird.x = game.width * 0.26;
+      game.bird.y = game.height * 0.46;
+    }
+    if (gameStage) gameStage.classList.remove("is-hit", "is-won");
+    if (gameOverlayEyebrow) {
+      gameOverlayEyebrow.textContent = game.rewardWon ? "Premio desbloqueado" : "Happy Bird";
+    }
+    setGameOverlay(
+      game.rewardWon ? "¡Cupón conseguido!" : "¡Vuela hasta " + game.target + "!",
+      game.rewardWon
+        ? "Ya tienes tu cupón especial. Puedes volver a jugar cuando quieras."
+        : "Toca la pantalla o pulsa Espacio para aletear. La dificultad sube cada 4 puntos.",
+      game.rewardWon ? "Jugar otra vez" : "Jugar"
+    );
+    drawGame();
+  }
+
+  function startGame() {
+    if (!game || !modalGame || modalGame.hidden) return;
+    if (game.status === "playing") return;
+
+    resizeGame();
+    if (!game.width || !game.height) return;
+
+    game.status = "playing";
+    game.score = 0;
+    game.level = 1;
+    game.pipes = [];
+    game.elapsed = 0;
+    game.spawnIn = 0.8;
+    game.bird.x = game.width * 0.26;
+    game.bird.y = game.height * 0.46;
+    game.bird.vy = -game.height * 0.32;
+    game.bird.rot = 0;
+    if (gameReward) gameReward.hidden = !game.rewardWon;
+    if (gameOverlay) gameOverlay.hidden = true;
+    if (gameStage) gameStage.classList.remove("is-hit", "is-won");
+    updateGameHud();
+
+    try {
+      gameCanvas.focus({ preventScroll: true });
+    } catch (e) {
+      gameCanvas.focus();
+    }
+    startGameLoop();
+  }
+
+  function startGameLoop() {
+    if (!game || game.raf !== null) return;
+    game.lastTime = 0;
+    game.raf = requestAnimationFrame(gameFrame);
+  }
+
+  function stopGameLoop() {
+    if (!game || game.raf === null) return;
+    cancelAnimationFrame(game.raf);
+    game.raf = null;
+  }
+
+  function gameSpeed(level) {
+    return Math.min(330, 160 + (level - 1) * 22 + (game ? game.score : 0) * 1.4);
+  }
+
+  function flapGame() {
+    if (!game || game.status !== "playing") return;
+    game.bird.vy = -Math.max(310, Math.min(480, game.height * 1.35));
+  }
+
+  function spawnGamePipe() {
+    if (!game) return;
+    var level = 1 + Math.floor(game.score / 4);
+    // El hueco se mide con la altura del lienzo para que en celular no
+    // quede casi toda la pantalla libre.
+    var gap = Math.max(96, game.height * (0.61 - (level - 1) * 0.045));
+    var pipeW = Math.max(44, Math.min(72, game.width * 0.15));
+    var margin = Math.max(24, game.height * 0.12);
+    var playable = game.groundY - gap - margin * 2;
+    if (playable < 1) playable = 1;
+    var gapY = margin + Math.random() * playable;
+
+    game.pipes.push({
+      x: game.width + 24,
+      w: pipeW,
+      gapY: gapY,
+      gap: gap,
+      scored: false
+    });
+
+    var spacing = Math.max(232, game.width * 0.64) - (level - 1) * 10;
+    game.spawnIn = Math.max(0.72, spacing / gameSpeed(level));
+  }
+
+  function circleHitsRect(cx, cy, radius, rx, ry, rw, rh) {
+    if (rw <= 0 || rh <= 0) return false;
+    var nx = Math.max(rx, Math.min(cx, rx + rw));
+    var ny = Math.max(ry, Math.min(cy, ry + rh));
+    var dx = cx - nx;
+    var dy = cy - ny;
+    return dx * dx + dy * dy < radius * radius;
+  }
+
+  function updateGame(dt) {
+    if (!game || game.status !== "playing") return;
+
+    game.elapsed += dt;
+    game.level = 1 + Math.floor(game.score / 4);
+
+    var speed = gameSpeed(game.level);
+    var gravity = Math.max(980, Math.min(1750, game.height * 4.4));
+    var bird = game.bird;
+
+    bird.vy += gravity * dt;
+    if (bird.vy > 980) bird.vy = 980;
+    bird.y += bird.vy * dt;
+    bird.rot = Math.max(-0.28, Math.min(0.9, bird.vy / 760));
+
+    if (bird.y - bird.r < 0) {
+      bird.y = bird.r;
+      if (bird.vy < 0) bird.vy = 0;
+    }
+
+    if (bird.y + bird.r >= game.groundY) {
+      bird.y = game.groundY - bird.r;
+      loseGame();
+      return;
+    }
+
+    game.spawnIn -= dt;
+    if (game.spawnIn <= 0) spawnGamePipe();
+
+    for (var i = 0; i < game.pipes.length; i++) {
+      var pipe = game.pipes[i];
+      pipe.x -= speed * dt;
+
+      if (!pipe.scored && pipe.x + pipe.w < bird.x) {
+        pipe.scored = true;
+        game.score++;
+        updateGameHud();
+        if (game.score >= game.target) {
+          winGame();
+          return;
+        }
+      }
+
+      if (
+        circleHitsRect(bird.x, bird.y, bird.r, pipe.x, 0, pipe.w, pipe.gapY) ||
+        circleHitsRect(
+          bird.x, bird.y, bird.r,
+          pipe.x, pipe.gapY + pipe.gap, pipe.w,
+          game.groundY - pipe.gapY - pipe.gap
+        )
+      ) {
+        loseGame();
+        return;
+      }
+    }
+
+    game.pipes = game.pipes.filter(function (pipe) {
+      return pipe.x + pipe.w > -30;
+    });
+
+    for (var k = 0; k < game.flakes.length; k++) {
+      var flake = game.flakes[k];
+      flake.y += flake.speed * dt;
+      flake.phase += dt * flake.spin;
+      if (flake.y > game.height + 6) {
+        flake.y = -6;
+        flake.x = Math.random() * game.width;
+      }
+    }
+  }
+
+  function gameFrame(timestamp) {
+    if (!game || game.status !== "playing" || document.hidden) {
+      if (game) game.raf = null;
+      return;
+    }
+
+    if (!game.lastTime) game.lastTime = timestamp;
+    var dt = (timestamp - game.lastTime) / 1000;
+    game.lastTime = timestamp;
+    if (!isFinite(dt) || dt <= 0) dt = 1 / 60;
+    if (dt > 0.05) dt = 0.05;
+
+    updateGame(dt);
+    drawGame();
+
+    if (game.status === "playing") {
+      game.raf = requestAnimationFrame(gameFrame);
+    } else {
+      game.raf = null;
+    }
+  }
+
+  function loseGame() {
+    if (!game || game.status !== "playing") return;
+    game.status = "over";
+    stopGameLoop();
+    game.best = Math.max(game.best, game.score);
+    saveGameRecord();
+    updateGameHud();
+
+    if (gameStage) {
+      gameStage.classList.remove("is-hit");
+      void gameStage.offsetWidth;
+      gameStage.classList.add("is-hit");
+      window.clearTimeout(game.hitTimer);
+      game.hitTimer = window.setTimeout(function () {
+        if (gameStage) gameStage.classList.remove("is-hit");
+      }, 460);
+    }
+
+    if (gameOverlayEyebrow) gameOverlayEyebrow.textContent = "Happy Bird";
+    setGameOverlay(
+      "¡Casi!",
+      game.score > 0
+        ? "Te quedaste en " + game.score + " punto" + (game.score === 1 ? "" : "s") +
+          ". Llega a " + game.target + " para conseguir el cupón."
+        : "Toca la pantalla para aletear y pasar entre los obstáculos. ¡Tú puedes!",
+      "Reintentar"
+    );
+    drawGame();
+  }
+
+  function winGame() {
+    if (!game || game.status !== "playing") return;
+    game.status = "won";
+    stopGameLoop();
+    game.best = Math.max(game.best, game.score);
+    game.rewardWon = true;
+    saveGameRecord();
+    updateGameHud();
+
+    if (gameReward) gameReward.hidden = false;
+    if (gameStage) gameStage.classList.add("is-won");
+    if (gameOverlayEyebrow) gameOverlayEyebrow.textContent = "¡Premio conseguido!";
+    setGameOverlay(
+      "¡Cupón desbloqueado!",
+      "Llegaste a " + game.target + " puntos. Tu premio especial te espera justo abajo.",
+      "Jugar otra vez"
+    );
+    showToast("¡Cupón especial desbloqueado!");
+    showCinna();
+    drawGame();
+
+    window.setTimeout(function () {
+      if (!game || game.status !== "won" || !modal.open) return;
+      if (gameReward && gameReward.scrollIntoView) {
+        gameReward.scrollIntoView({ block: "nearest" });
+      }
+    }, 120);
+  }
+
+  function roundedRectPath(c, x, y, w, h, r) {
+    r = Math.max(0, Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2));
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.lineTo(x + w - r, y);
+    c.quadraticCurveTo(x + w, y, x + w, y + r);
+    c.lineTo(x + w, y + h - r);
+    c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    c.lineTo(x + r, y + h);
+    c.quadraticCurveTo(x, y + h, x, y + h - r);
+    c.lineTo(x, y + r);
+    c.quadraticCurveTo(x, y, x + r, y);
+    c.closePath();
+  }
+
+  function drawGamePine(c, x, base, height) {
+    var width = height * 0.44;
+    c.fillStyle = "rgba(27, 67, 50, 0.3)";
+    c.beginPath();
+    c.moveTo(x, base - height);
+    c.lineTo(x + width / 2, base);
+    c.lineTo(x - width / 2, base);
+    c.closePath();
+    c.fill();
+
+    c.fillStyle = "rgba(255, 255, 255, 0.36)";
+    c.beginPath();
+    c.moveTo(x, base - height);
+    c.lineTo(x + width * 0.22, base - height * 0.66);
+    c.lineTo(x - width * 0.2, base - height * 0.66);
+    c.closePath();
+    c.fill();
+  }
+
+  function drawGameBackground(c) {
+    var w = game.width;
+    var h = game.height;
+    var groundY = game.groundY;
+
+    var sky = c.createLinearGradient(0, 0, 0, h);
+    sky.addColorStop(0, "#a9d7ea");
+    sky.addColorStop(0.5, "#e2f1f5");
+    sky.addColorStop(0.86, "#fff4dd");
+    sky.addColorStop(1, "#fff8e9");
+    c.fillStyle = sky;
+    c.fillRect(0, 0, w, h);
+
+    var sun = c.createRadialGradient(w * 0.8, h * 0.18, 0, w * 0.8, h * 0.18, h * 0.7);
+    sun.addColorStop(0, "rgba(255, 246, 205, 0.95)");
+    sun.addColorStop(0.32, "rgba(255, 231, 171, 0.45)");
+    sun.addColorStop(1, "rgba(255, 231, 171, 0)");
+    c.fillStyle = sun;
+    c.fillRect(0, 0, w, h);
+
+    c.fillStyle = "rgba(169, 205, 190, 0.55)";
+    c.beginPath();
+    c.moveTo(0, h * 0.72);
+    c.quadraticCurveTo(w * 0.18, h * 0.58, w * 0.38, h * 0.71);
+    c.quadraticCurveTo(w * 0.6, h * 0.84, w * 0.78, h * 0.66);
+    c.quadraticCurveTo(w * 0.9, h * 0.57, w, h * 0.68);
+    c.lineTo(w, groundY);
+    c.lineTo(0, groundY);
+    c.closePath();
+    c.fill();
+
+    var spots = [0.07, 0.16, 0.3, 0.62, 0.75, 0.9];
+    for (var i = 0; i < spots.length; i++) {
+      var pineHeight = h * (0.1 + (i % 3) * 0.026);
+      drawGamePine(c, w * spots[i], groundY - 1, pineHeight);
+    }
+
+    var ground = c.createLinearGradient(0, groundY, 0, h);
+    ground.addColorStop(0, "#ffffff");
+    ground.addColorStop(0.45, "#f2faf8");
+    ground.addColorStop(1, "#cfe5df");
+    c.fillStyle = ground;
+    c.fillRect(0, groundY, w, h - groundY);
+
+    c.strokeStyle = "rgba(201, 151, 59, 0.6)";
+    c.lineWidth = 1.5;
+    c.beginPath();
+    c.moveTo(0, groundY + 1);
+    c.lineTo(w, groundY + 1);
+    c.stroke();
+
+    c.fillStyle = "rgba(255, 255, 255, 0.85)";
+    for (var m = 0; m < 5; m++) {
+      var mx = (m + 0.5) * (w / 5);
+      var radius = Math.min(18, w * 0.035);
+      c.beginPath();
+      c.arc(mx, groundY + 2, radius, Math.PI, 0);
+      c.fill();
+    }
+  }
+
+  function drawGamePipeBody(c, x, y, w, h) {
+    if (h <= 0) return;
+    var grad = c.createLinearGradient(x, 0, x + w, 0);
+    grad.addColorStop(0, "#0a2b1d");
+    grad.addColorStop(0.22, "#1b4332");
+    grad.addColorStop(0.5, "#3f8a68");
+    grad.addColorStop(0.72, "#1b4332");
+    grad.addColorStop(1, "#08251a");
+    c.fillStyle = grad;
+    roundedRectPath(c, x, y, w, h, Math.min(10, w * 0.18));
+    c.fill();
+
+    c.fillStyle = "rgba(255, 255, 255, 0.16)";
+    c.fillRect(x + w * 0.2, y, Math.max(2, w * 0.06), h);
+  }
+
+  function drawGamePipeCap(c, x, w, edgeY, isBottom) {
+    var capW = w + 10;
+    var capX = x - 5;
+    var capH = Math.max(13, Math.min(20, w * 0.3));
+    var capY = isBottom ? edgeY : edgeY - capH;
+
+    var gold = c.createLinearGradient(capX, capY, capX, capY + capH);
+    gold.addColorStop(0, "#f7df9b");
+    gold.addColorStop(0.45, "#c9973b");
+    gold.addColorStop(1, "#8a5f1c");
+    c.fillStyle = gold;
+    roundedRectPath(c, capX, capY, capW, capH, Math.min(7, capH / 2));
+    c.fill();
+    c.strokeStyle = "rgba(65, 45, 0, 0.35)";
+    c.lineWidth = 1;
+    c.stroke();
+
+    if (isBottom) {
+      c.fillStyle = "#ffffff";
+      roundedRectPath(c, capX - 2, capY - 4, capW + 4, 7, 3.5);
+      c.fill();
+    } else {
+      c.fillStyle = "rgba(226, 245, 255, 0.95)";
+      for (var i = 0; i < 3; i++) {
+        var ix = capX + capW * (0.25 + i * 0.25);
+        var length = 4 + (i % 2) * 3;
+        c.beginPath();
+        c.moveTo(ix - 3, edgeY);
+        c.lineTo(ix + 3, edgeY);
+        c.lineTo(ix, edgeY + length);
+        c.closePath();
+        c.fill();
+      }
+    }
+  }
+
+  function drawGameFlakes(c) {
+    for (var i = 0; i < game.flakes.length; i++) {
+      var flake = game.flakes[i];
+      c.globalAlpha = flake.alpha;
+      c.fillStyle = "#ffffff";
+      c.beginPath();
+      c.arc(
+        flake.x + Math.sin(flake.phase) * flake.sway,
+        flake.y,
+        flake.r,
+        0,
+        Math.PI * 2
+      );
+      c.fill();
+    }
+    c.globalAlpha = 1;
+  }
+
+  function drawGameBird(c) {
+    var bird = game.bird;
+    var r = bird.r;
+
+    c.save();
+    c.globalAlpha = 0.12;
+    c.fillStyle = "#0a2b1d";
+    c.beginPath();
+    c.ellipse(
+      bird.x,
+      game.groundY + 3,
+      r * 0.8,
+      r * 0.24,
+      0, 0, Math.PI * 2
+    );
+    c.fill();
+    c.restore();
+
+    c.save();
+    c.translate(bird.x, bird.y);
+    c.rotate(bird.rot);
+
+    c.shadowColor = "rgba(201, 151, 59, 0.5)";
+    c.shadowBlur = 12;
+    c.fillStyle = "#fffaf0";
+    c.beginPath();
+    c.arc(0, 0, r + 3, 0, Math.PI * 2);
+    c.fill();
+    c.shadowBlur = 0;
+
+    c.lineWidth = Math.max(2, r * 0.14);
+    c.strokeStyle = "#c9973b";
+    c.beginPath();
+    c.arc(0, 0, r + 3, 0, Math.PI * 2);
+    c.stroke();
+
+    c.save();
+    c.beginPath();
+    c.arc(0, 0, r, 0, Math.PI * 2);
+    c.clip();
+
+    if (gameBirdImage && gameBirdImage.complete && gameBirdImage.naturalWidth > 0) {
+      var iw = gameBirdImage.naturalWidth;
+      var ih = gameBirdImage.naturalHeight;
+      var scale = Math.max((r * 2) / iw, (r * 2) / ih);
+      var dw = iw * scale;
+      var dh = ih * scale;
+      c.drawImage(gameBirdImage, -dw / 2, -dh / 2, dw, dh);
+    } else {
+      c.fillStyle = "#ffe7b8";
+      c.fillRect(-r, -r, r * 2, r * 2);
+      c.fillStyle = "#1a1c1a";
+      c.beginPath();
+      c.arc(r * 0.3, -r * 0.16, r * 0.1, 0, Math.PI * 2);
+      c.arc(-r * 0.3, -r * 0.16, r * 0.1, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = "#e58b2b";
+      c.beginPath();
+      c.moveTo(r * 0.62, 0);
+      c.lineTo(r * 1.02, r * 0.14);
+      c.lineTo(r * 0.62, r * 0.28);
+      c.closePath();
+      c.fill();
+    }
+    c.restore();
+
+    c.fillStyle = "#ad312f";
+    c.beginPath();
+    c.moveTo(r * 0.45, r * 0.6);
+    c.lineTo(r * 1.25, r * 0.85);
+    c.lineTo(r * 0.5, r * 1.15);
+    c.closePath();
+    c.fill();
+
+    c.restore();
+  }
+
+  function drawGame() {
+    if (!game || !gameCtx || game.width < 2 || game.height < 2) return;
+    var c = gameCtx;
+
+    c.clearRect(0, 0, game.width, game.height);
+    drawGameBackground(c);
+
+    for (var i = 0; i < game.pipes.length; i++) {
+      var pipe = game.pipes[i];
+      drawGamePipeBody(c, pipe.x, 0, pipe.w, pipe.gapY);
+      drawGamePipeBody(
+        c,
+        pipe.x,
+        pipe.gapY + pipe.gap,
+        pipe.w,
+        game.groundY - pipe.gapY - pipe.gap
+      );
+      drawGamePipeCap(c, pipe.x, pipe.w, pipe.gapY, false);
+      drawGamePipeCap(c, pipe.x, pipe.w, pipe.gapY + pipe.gap, true);
+    }
+
+    drawGameFlakes(c);
+    drawGameBird(c);
+  }
+
+  function seedGameFlakes() {
+    if (!game) return;
+    var count = Math.max(12, Math.min(36, Math.round(game.width / 26)));
+    game.flakes = [];
+    for (var i = 0; i < count; i++) {
+      game.flakes.push({
+        x: Math.random() * game.width,
+        y: Math.random() * game.height,
+        r: 0.8 + Math.random() * 1.8,
+        speed: 10 + Math.random() * 20,
+        sway: 5 + Math.random() * 10,
+        phase: Math.random() * Math.PI * 2,
+        spin: 0.6 + Math.random() * 1.2,
+        alpha: 0.35 + Math.random() * 0.45
+      });
+    }
+  }
+
+  function resizeGame() {
+    if (!game || !gameCanvas || !gameCtx) return;
+    var rect = gameCanvas.getBoundingClientRect();
+    if (!rect || rect.width < 2 || rect.height < 2) return;
+
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var oldWidth = game.width;
+    var oldHeight = game.height;
+
+    gameCanvas.width = Math.max(1, Math.round(rect.width * dpr));
+    gameCanvas.height = Math.max(1, Math.round(rect.height * dpr));
+    gameCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    game.width = rect.width;
+    game.height = rect.height;
+    game.groundY = rect.height - Math.max(18, rect.height * 0.085);
+    game.bird.r = Math.max(13, Math.min(24, rect.height * 0.072));
+    game.bird.x = rect.width * 0.26;
+
+    if (oldWidth > 1 && oldHeight > 1) {
+      var sx = rect.width / oldWidth;
+      var sy = rect.height / oldHeight;
+      game.bird.y = Math.min(
+        game.groundY - game.bird.r,
+        Math.max(game.bird.r, game.bird.y * sy)
+      );
+      game.pipes.forEach(function (pipe) {
+        pipe.x *= sx;
+        pipe.w *= sx;
+        pipe.gapY *= sy;
+        pipe.gap *= sy;
+      });
+    } else {
+      game.bird.y = rect.height * 0.46;
+    }
+
+    seedGameFlakes();
+    if (game.status !== "playing") drawGame();
+  }
+
+  function initHappyBird() {
+    if (!modalGame || !gameCanvas) return;
+
+    gameCtx = gameCanvas.getContext("2d");
+    game = createGameState();
+
+    gameBirdImage = new Image();
+    gameBirdImage.decoding = "async";
+    gameBirdImage.onload = function () {
+      if (game && game.status !== "playing") drawGame();
+    };
+    gameBirdImage.src = GAME_AVATAR;
+    if (gameAvatar) gameAvatar.src = GAME_AVATAR;
+
+    // El juego va después de la carta, no entre el acertijo y el texto.
+    if (modalBody && modalBody.parentNode === modalGame.parentNode) {
+      modalBody.parentNode.insertBefore(modalGame, modalBody.nextSibling);
+    }
+
+    gameCanvas.addEventListener("pointerdown", function (event) {
+      if (!game || game.status !== "playing") return;
+      event.preventDefault();
+      flapGame();
+    });
+
+    gameCanvas.addEventListener("keydown", function (event) {
+      var key = event.key;
+      var isFlapKey = key === " " || key === "Spacebar" || key === "ArrowUp" ||
+        key === "w" || key === "W" || event.code === "Space";
+      if (!isFlapKey) return;
+      event.preventDefault();
+      if (game && game.status === "playing") {
+        flapGame();
+      } else {
+        startGame();
+      }
+    });
+
+    if (gameStartBtn) {
+      gameStartBtn.addEventListener("click", startGame);
+    }
+
+    if (gameCouponCopy) {
+      gameCouponCopy.addEventListener("click", function () {
+        var code = gameCouponCode ? gameCouponCode.textContent : "";
+        if (!code) return;
+        copyText(code).then(
+          function () {
+            showToast("Código " + code + " copiado.");
+            showCinna();
+            gameCouponCopy.textContent = "¡Copiado!";
+            window.setTimeout(function () {
+              if (gameCouponCopy) gameCouponCopy.textContent = "Copiar código";
+            }, 1600);
+          },
+          function () {
+            showToast("Tu código es " + code + ".");
+          }
+        );
+      });
+    }
+
+    if ("ResizeObserver" in window && gameStage) {
+      new ResizeObserver(function () { resizeGame(); }).observe(gameStage);
+    }
+    window.addEventListener("resize", resizeGame, { passive: true });
+
+    document.addEventListener("visibilitychange", function () {
+      if (!game) return;
+      if (document.hidden) {
+        if (game.status === "playing") stopGameLoop();
+      } else if (game.status === "playing" && modal.open && !modalGame.hidden) {
+        game.lastTime = 0;
+        startGameLoop();
+      }
+    });
+
+    // Lectura del estado para poder comprobar el minijuego desde la consola.
+    window.AdvientoGame = {
+      state: function () {
+        if (!game) return null;
+        var next = null;
+        for (var i = 0; i < game.pipes.length; i++) {
+          if (game.pipes[i].x + game.pipes[i].w > game.bird.x - game.bird.r) {
+            next = game.pipes[i];
+            break;
+          }
+        }
+        return {
+          status: game.status,
+          score: game.score,
+          target: game.target,
+          best: game.best,
+          rewardWon: game.rewardWon,
+          birdX: game.bird.x,
+          birdY: game.bird.y,
+          birdR: game.bird.r,
+          gapY: next ? next.gapY : null,
+          gap: next ? next.gap : null,
+          pipes: game.pipes.length,
+          spawnIn: game.spawnIn,
+          rafActive: game.raf !== null,
+          hidden: document.hidden,
+          width: game.width,
+          height: game.height
+        };
+      }
+    };
+  }
+
   /* ---------- Sombra del encabezado al hacer scroll ---------- */
   var topbar = document.querySelector(".topbar");
   var scrollTick = false;
@@ -2512,6 +3509,7 @@
   //   Adviento.formatBody("<b>Hola</b> <grande>mundo</grande>")
   window.Adviento = { formatBody: formatBody, renderAcrostic: renderAcrostic, showCinna: showCinna };
 
+  initHappyBird();
   startSparkles();
   startSnow();
   render();
