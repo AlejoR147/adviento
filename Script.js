@@ -149,22 +149,22 @@
     { day: 12, kind: "carta", wide: true, title: "Promesa del proximo año",
       game: {
         target: 20,
-        coupon: "HAPPY-BIRD-20",
-        avatar: "./img/happy.png",
-        text: "Vale por un premio especial de Navidad: tú eliges el plan y yo me encargo de prepararlo todo. Envíame este código al interno para canjearlo."
+        coupon: "BIRD-20",
+        avatar: "./img/cinna.gif",
+        text: "Vale por un premio especial de Navidad: un dia cumpliendo y haciendo todo lo que quiera, solo uno."
       },
       riddle: "Soy suave y calentita. No soy un abrigo, pero en las noches de película me compartes, y cuando hace frío nos envuelve a los dos.\n¿Qué soy? Pista: 5 letras o su diminutivo.",
       answer: ["manta", "mantita"],
-      previewText: "Resuelve el acertijo y juega a Happy Bird para ganar un cupón especial.",
-      body: "Ya vamos por la mitad. Gracias por abrir cada ventana con tanta ilusión; lo mejor todavía está por llegar.", action: "Guardar recuerdo" },
+      previewText: "Resuelve el acertijo y juega a Flappy Cinna para ganar un cupón especial.",
+      body: "Ya vamos por la mitad de este calendario. Y a día de hoy no tengo nada mas para decir, que estoy muy orgulloso de ti y que cada dia te amo mas, y que me comprometo a mejorar como pareja, y algún dia esposarte; es decri comprometerme contigo.", action: "Guardar recuerdo" },
     { day: 13, kind: "cupon", title: "Masaje de 20 minutos",
       body: "Vale por un masaje de espalda con música navideña de fondo o lo que quieras. Sin prisa y sin móviles.", coupon: "MASAJE-13DIC" },
     { day: 14, kind: "recuerdo", wide: true, title: "Foto secreta", image: "https://i.pinimg.com/736x/79/92/b2/7992b20201b41866995132312103f68c.jpg", imageAlt: "Foto de invierno con luces y nieve",
       body: "Una foto de invierno que guardé para este día. Mírala despacio y cuéntame qué recuerdas.", action: "Guardar recuerdo" },
-    { day: 15, kind: "reto", title: "•	Hacer una lista de 10 metas para 2027 entre los dos",
-      body: "Reto de hoy: cantar un villancico completo juntos. Se valora la desafinación con entusiasmo. Acertijo:Soy uno de los tres regalos que le llevaron al niño en el portal. Soy amarillo, brillo y valgo mucho, pero lo mejor que tienes no se compra conmigo.\n ¿Qué soy? Pista: 3 letras.", action: "Marcar como completado" },
+    { day: 15, kind: "reto", title: "Metas para 2027 entre los dos",
+      body: "Reto de hoy: vamos a hacer una lista de meras y deseos entre los dos para este nuevo año nos llene de muchas cosas lindas.\n\n <rojo><b>Acertijo:<b><rojo><i><n>'Soy uno de los tres regalos que le llevaron al niño en el portal. Soy amarillo, brillo y valgo mucho, pero lo mejor que tienes no se compra conmigo'.\n\n<b><azul>¿Qué soy? Pista: 3 letras.", action: "Marcar como completado" },
     { day: 16, kind: "cupon", title: "tú decides",
-      body: "Tú eliges el restaurante o el menú casero, y yo pongo la mesa, las velas y el postre.", coupon: "CENA-16DIC" },
+      body: "Otro cupón para otras papitas porque se que te encantan, este cupon puede ser canjeado tambien y pagado por especie a la persona.", coupon: "Papitas-16DIC" },
     { day: 17, kind: "nota", title: "Carta corta",
       body: "Hay días en que solo hace falta decirlo: gracias por estar. Gracias por todo este año.", action: "Guardar recuerdo" },
     { day: 18, kind: "reto", title: "Escribe un deseo",
@@ -2803,7 +2803,7 @@
     }
     if (gameStage) gameStage.classList.remove("is-hit", "is-won");
     if (gameOverlayEyebrow) {
-      gameOverlayEyebrow.textContent = game.rewardWon ? "Premio desbloqueado" : "Happy Bird";
+      gameOverlayEyebrow.textContent = game.rewardWon ? "Premio desbloqueado" : "Flappy Cinna";
     }
     setGameOverlay(
       game.rewardWon ? "¡Cupón conseguido!" : "¡Vuela hasta " + game.target + "!",
@@ -3010,7 +3010,7 @@
       }, 460);
     }
 
-    if (gameOverlayEyebrow) gameOverlayEyebrow.textContent = "Happy Bird";
+    if (gameOverlayEyebrow) gameOverlayEyebrow.textContent = "Flappy Cinna";
     setGameOverlay(
       "¡Casi!",
       game.score > 0
