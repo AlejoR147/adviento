@@ -2207,6 +2207,13 @@ html.motion-off .card.is-locked.is-defrosting::after { display: none; }
 
 /* ---------- Responsive ---------- */
 
+/* En el móvil, la tarjeta "Hoy es..." y el botón de respuestas de los
+   acertijos comparten el margen izquierdo del resto del contenido. */
+@media (max-width: 767px) {
+  .status-card,
+  .answers-btn { align-self: flex-start; }
+}
+
 @media (min-width: 640px) {
   .footer { flex-direction: row; justify-content: space-between; }
   .toast { left: auto; right: 24px; bottom: 24px; }
