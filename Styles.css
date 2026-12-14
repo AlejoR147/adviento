@@ -1208,6 +1208,452 @@ html.motion-off .modal-tictactoe__result { opacity: 1; }
   .modal-game__stage { aspect-ratio: 1 / 1; }
 }
 
+/* Rompecabezas del día 15.
+   La foto elegida se divide en piezas que esperan en la bandeja. Se
+   arrastran al tablero (ratón, dedo o teclado) y cada hueco muestra su
+   trozo en tono tenue como guía. */
+.modal-puzzle {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(120% 100% at 8% 0%, rgba(201, 151, 59, 0.12), transparent 60%),
+    linear-gradient(150deg, #fffdf7, var(--surface-low));
+  animation: modal-puzzle-in 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.modal-puzzle[hidden] { display: none; }
+
+.modal-puzzle__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.modal-puzzle__heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.modal-puzzle__icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  background: var(--pine);
+  color: #ffe6a6;
+  font-size: 18px;
+}
+.modal-puzzle__eyebrow {
+  color: var(--gold-text);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.modal-puzzle__title {
+  color: var(--pine);
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.modal-puzzle__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.modal-puzzle__stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  padding: 4px 8px;
+  border: 1px solid var(--outline-variant);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--on-surface-variant);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.modal-puzzle__stat b {
+  color: var(--gold-text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.modal-puzzle__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  border: 1px solid rgba(27, 67, 50, 0.22);
+  border-radius: 14px;
+  background:
+    radial-gradient(120% 100% at 50% 0%, rgba(255, 255, 255, 0.9), transparent 62%),
+    var(--surface-low);
+  isolation: isolate;
+}
+.puzzle__frame {
+  position: relative;
+  width: min(100%, 400px);
+}
+.puzzle-board {
+  display: grid;
+  grid-template-columns: repeat(var(--puzzle-cols, 5), minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 3px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 3px;
+  border-radius: 12px;
+  background: rgba(27, 67, 50, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(27, 67, 50, 0.14);
+  transition: box-shadow 300ms ease;
+}
+.puzzle__slot {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: rgba(27, 67, 50, 0.05);
+  background-repeat: no-repeat;
+  box-shadow: inset 0 0 0 1px rgba(27, 67, 50, 0.1);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease;
+}
+/* Velo que deja entrever el trozo que va en cada hueco. */
+.puzzle__slot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(255, 253, 248, 0.86);
+  opacity: 1;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+.puzzle__slot.is-filled {
+  cursor: default;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+.puzzle__slot.is-filled::after { opacity: 0; }
+.puzzle__slot:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+  z-index: 2;
+}
+.puzzle-board.is-aiming .puzzle__slot:not(.is-filled) {
+  box-shadow: inset 0 0 0 2px rgba(201, 151, 59, 0.62);
+}
+.puzzle__slot.is-hover {
+  transform: scale(1.06);
+  box-shadow:
+    0 0 0 2px var(--gold),
+    0 6px 12px rgba(65, 45, 0, 0.28);
+  z-index: 3;
+}
+.puzzle__slot.is-wrong { animation: puzzle-wrong 400ms ease; }
+.puzzle__slot.is-dropping { animation: puzzle-drop 420ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.puzzle-board.is-solved {
+  box-shadow:
+    0 0 0 2px rgba(201, 151, 59, 0.8),
+    0 0 32px rgba(201, 151, 59, 0.32);
+  animation: puzzle-solved 900ms ease-out;
+}
+
+/* Bandeja de piezas sueltas. */
+.modal-puzzle__tray {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 7px 8px 8px;
+  border: 1px dashed rgba(27, 67, 50, 0.28);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.5);
+}
+.modal-puzzle__tray-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--on-surface-variant);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.modal-puzzle__tray-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--pine);
+  color: var(--gold-tint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+.puzzle-tray {
+  display: grid;
+  /* Tres filas: las 25 piezas caben a la vista en escritorio. Con más
+     piezas la bandeja se desplaza en horizontal. */
+  grid-template-rows: repeat(3, 41px);
+  grid-auto-flow: column;
+  grid-auto-columns: 41px;
+  justify-content: start;
+  gap: 4px;
+  min-height: 135px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior: contain;
+  padding: 2px;
+  scrollbar-width: thin;
+}
+.puzzle-tray:empty { display: none; }
+.puzzle-tray__empty {
+  margin: 0;
+  padding: 8px 4px;
+  color: var(--gold-text);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+}
+.puzzle-tray__empty[hidden] { display: none; }
+
+.puzzle__piece {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background-color: rgba(201, 151, 59, 0.16);
+  background-repeat: no-repeat;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+    0 1px 2px rgba(1, 45, 29, 0.12);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease,
+    filter 150ms ease,
+    opacity 180ms ease;
+  animation: puzzle-piece-in 320ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--puzzle-delay, 0ms);
+}
+.puzzle__piece:hover { filter: brightness(1.07); }
+.puzzle__piece:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  z-index: 3;
+}
+.puzzle__piece.is-selected {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow:
+    0 0 0 3px var(--gold),
+    0 8px 14px rgba(65, 45, 0, 0.25);
+  filter: brightness(1.08);
+  z-index: 2;
+}
+.puzzle__piece.is-dragging {
+  opacity: 0.25;
+  filter: saturate(0.6);
+}
+.puzzle__piece.is-placed {
+  pointer-events: none;
+  animation: puzzle-piece-away 230ms ease-in forwards;
+}
+.puzzle__drag {
+  position: fixed;
+  z-index: 5000;
+  border-radius: 6px;
+  background-repeat: no-repeat;
+  box-shadow:
+    0 14px 26px rgba(1, 45, 29, 0.34),
+    0 0 0 2px rgba(201, 151, 59, 0.9);
+  pointer-events: none;
+  opacity: 0.97;
+}
+
+.puzzle__preview {
+  position: absolute;
+  inset: 3px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(1, 45, 29, 0.35);
+  animation: puzzle-fade-in 220ms ease-out both;
+}
+.puzzle__preview[hidden] { display: none; }
+.puzzle__preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.puzzle__win {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(255, 253, 248, 0.72);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  animation: puzzle-win-in 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.puzzle__win[hidden] { display: none; }
+.puzzle__win-card {
+  width: min(100%, 260px);
+  padding: 14px 16px;
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  background: rgba(255, 253, 248, 0.96);
+  box-shadow: 0 16px 34px rgba(1, 45, 29, 0.22);
+  text-align: center;
+}
+.puzzle__win-icon { color: var(--gold); font-size: 30px; }
+.puzzle__win-title {
+  margin-top: 2px;
+  color: var(--pine);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.puzzle__win-text {
+  margin: 4px 0 10px;
+  color: var(--on-surface-variant);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.puzzle__win-button { padding: 6px 18px; font-size: 12px; }
+
+.modal-puzzle__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 10px;
+  color: var(--on-surface-variant);
+  font-size: 10.5px;
+}
+.modal-puzzle__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.modal-puzzle__hint .material-symbols-outlined {
+  color: var(--gold-text);
+  font-size: 15px;
+}
+.modal-puzzle__actions { display: flex; gap: 6px; margin-left: auto; }
+.puzzle__action { padding: 6px 14px; font-size: 12px; }
+
+@keyframes modal-puzzle-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.99); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes puzzle-piece-in {
+  from { opacity: 0; transform: scale(0.82); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes puzzle-piece-away {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.5) translateY(-10px); }
+}
+@keyframes puzzle-wrong {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-3px) rotate(-1.5deg); }
+  40% { transform: translateX(3px) rotate(1.5deg); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(2px); }
+}
+@keyframes puzzle-drop {
+  0% { transform: scale(0.9); }
+  55% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+@keyframes puzzle-solved {
+  0% { box-shadow: inset 0 0 0 1px rgba(27, 67, 50, 0.14); }
+  55% {
+    box-shadow:
+      0 0 0 2px rgba(201, 151, 59, 0.9),
+      0 0 40px rgba(201, 151, 59, 0.4);
+  }
+  100% {
+    box-shadow:
+      0 0 0 2px rgba(201, 151, 59, 0.8),
+      0 0 32px rgba(201, 151, 59, 0.32);
+  }
+}
+@keyframes puzzle-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes puzzle-win-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 520px) {
+  .modal-puzzle { gap: 7px; padding: 9px; }
+  .modal-puzzle__head { gap: 5px 8px; }
+  .modal-puzzle__heading { gap: 6px; }
+  .modal-puzzle__icon { width: 28px; height: 28px; border-radius: 9px; font-size: 16px; }
+  .modal-puzzle__title { font-size: 19px; }
+  .modal-puzzle__eyebrow { font-size: 8px; }
+  .modal-puzzle__stat { padding: 3px 6px; font-size: 8px; letter-spacing: 0.03em; }
+  .modal-puzzle__stat b { font-size: 10px; }
+  .modal-puzzle__stage { padding: 5px; }
+  .puzzle__frame { width: min(100%, 200px); }
+  /* En el móvil la bandeja se envuelve en cuatro filas: las 25 piezas
+     quedan a la vista sin desplazamiento horizontal. */
+  .puzzle-tray {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-flow: row;
+    grid-auto-rows: auto;
+    gap: 3px;
+    min-height: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .modal-puzzle__tray { padding: 6px 7px 7px; }
+  .modal-puzzle__foot { font-size: 10px; }
+}
+@media (max-width: 400px) {
+  .modal-puzzle__stat { font-size: 7.5px; padding: 3px 5px; }
+  .modal-puzzle__stat b { font-size: 10px; }
+}
+
 /* Velita animada del día 7: fondo nocturno, llama que parpadea, halo que
    respira y chispas que suben. */
 .modal-candle {

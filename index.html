@@ -481,6 +481,68 @@
           </div>
         </section>
 
+        <section id="modal-puzzle" class="modal-puzzle" aria-labelledby="puzzle-title" hidden>
+          <div class="modal-puzzle__head">
+            <div class="modal-puzzle__heading">
+              <span class="modal-puzzle__icon material-symbols-outlined" aria-hidden="true">extension</span>
+              <div>
+                <p class="modal-puzzle__eyebrow">Minijuego</p>
+                <h3 id="puzzle-title" class="modal-puzzle__title">Rompecabezas</h3>
+              </div>
+            </div>
+            <div class="modal-puzzle__stats" aria-live="polite">
+              <span class="modal-puzzle__stat"><span>Piezas</span><b id="puzzle-count">25</b></span>
+              <span class="modal-puzzle__stat"><span>Fallos</span><b id="puzzle-misses">0</b></span>
+              <span class="modal-puzzle__stat"><span>En su sitio</span><b id="puzzle-placed">0</b></span>
+            </div>
+          </div>
+
+          <div class="modal-puzzle__stage">
+            <div class="puzzle__frame">
+              <div id="puzzle-board" class="puzzle-board" role="group" aria-label="Tablero del rompecabezas"></div>
+
+              <div id="puzzle-preview" class="puzzle__preview" hidden>
+                <img id="puzzle-preview-img" alt="" />
+              </div>
+
+              <div id="puzzle-win" class="puzzle__win" hidden>
+                <div class="puzzle__win-card">
+                  <span class="puzzle__win-icon material-symbols-outlined" aria-hidden="true">celebration</span>
+                  <p id="puzzle-win-title" class="puzzle__win-title">¡Rompecabezas completado!</p>
+                  <p id="puzzle-win-text" class="puzzle__win-text"></p>
+                  <button id="puzzle-restart" type="button" class="btn btn--primary puzzle__win-button">
+                    Jugar otra vez
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-puzzle__tray">
+            <div class="modal-puzzle__tray-head">
+              <span class="modal-puzzle__tray-label">Piezas sueltas</span>
+              <b id="puzzle-tray-count" class="modal-puzzle__tray-count">25</b>
+            </div>
+            <div id="puzzle-tray" class="puzzle-tray" role="group" aria-label="Piezas sueltas para arrastrar al tablero"></div>
+            <p id="puzzle-tray-empty" class="puzzle-tray__empty" hidden>¡Todas las piezas están en el tablero!</p>
+          </div>
+
+          <div class="modal-puzzle__foot">
+            <p class="modal-puzzle__hint">
+              <span class="material-symbols-outlined" aria-hidden="true">drag_indicator</span>
+              <span id="puzzle-hint-text">Arrastra cada pieza a su hueco. También puedes tocarla y luego tocar el hueco.</span>
+            </p>
+            <div class="modal-puzzle__actions">
+              <button id="puzzle-preview-btn" type="button" class="btn btn--ghost puzzle__action" aria-pressed="false">
+                Ver foto
+              </button>
+              <button id="puzzle-shuffle" type="button" class="btn btn--ghost puzzle__action">
+                Mezclar
+              </button>
+            </div>
+          </div>
+        </section>
+
         <img id="modal-image" class="modal__image" alt="" hidden />
         <p id="modal-body" class="modal__body"></p>
 
