@@ -43,6 +43,13 @@
      candle:  true -> muestra la velita animada (día 7)
      game:    minijuego Happy Bird (día 12):
               { target, coupon, avatar, text }
+     puzzle:  rompecabezas de arrastrar y soltar (día 15):
+              { image, imageAlt, pieces, title, hint, winTitle, winText,
+                winToast }
+              `image` es la foto del rompecabezas, independiente de la
+              `image` del día (esa se queda para la tarjeta). `pieces` es la
+              cantidad de piezas (25 = 5×5). La foto y la cantidad se cambian
+              solo desde aquí, no desde la interfaz.
      (en body puedes usar saltos de línea con \n)
 
      Estilo opcional por día (si no lo pones, todo queda como ahora):
@@ -159,10 +166,21 @@
       body: "Ya vamos por la mitad de este calendario. Y a día de hoy no tengo nada mas para decir, que estoy muy orgulloso de ti y que cada dia te amo mas, y que me comprometo a mejorar como pareja, y algún dia esposarte; es decri comprometerme contigo.", action: "Guardar recuerdo" },
     { day: 13, kind: "cupon", title: "Masaje de 20 minutos",
       body: "Vale por un masaje de espalda con música navideña de fondo o lo que quieras. Sin prisa y sin móviles.", coupon: "MASAJE-13DIC" },
-    { day: 14, kind: "recuerdo", wide: true, title: "Foto secreta", image: "https://i.pinimg.com/736x/79/92/b2/7992b20201b41866995132312103f68c.jpg", imageAlt: "Foto de invierno con luces y nieve",
-      body: "Una foto de invierno que guardé para este día. Mírala despacio y cuéntame qué recuerdas.", action: "Guardar recuerdo" },
-    { day: 15, kind: "reto", title: "Metas para 2027 entre los dos",
-      body: "Reto de hoy: vamos a hacer una lista de meras y deseos entre los dos para este nuevo año nos llene de muchas cosas lindas.\n\n <rojo><b>Acertijo:<b><rojo><i><n>'Soy uno de los tres regalos que le llevaron al niño en el portal. Soy amarillo, brillo y valgo mucho, pero lo mejor que tienes no se compra conmigo'.\n\n<b><azul>¿Qué soy? Pista: 3 letras.", action: "Marcar como completado" },
+    { day: 14, kind: "reto", title: "Metas para 2027 entre los dos",
+      body: "Reto de hoy: vamos a hacer una lista de metas y deseos entre los dos para este nuevo año nos llene de muchas cosas lindas.\n\n <rojo><b>Acertijo:<b><rojo><i><n>'Soy uno de los tres regalos que le llevaron al niño en el portal. Soy amarillo, brillo y valgo mucho, pero lo mejor que tienes no se compra conmigo'.\n\n<b><azul>¿Qué soy? Pista: 3 letras.", action: "Marcar como completado" },
+    { day: 15, kind: "recuerdo", wide: true, title: "Rompecabezas de invierno", image: "https://i.pinimg.com/736x/79/92/b2/7992b20201b41866995132312103f68c.jpg", imageAlt: "Foto de invierno con luces y nieve",
+      body: "Hoy la foto es un juego: arrastra cada pieza hasta su hueco. Si no encaja, vuelve a intentarlo; cuando todas estén en su sitio, la foto aparecerá completa.\n\n<i>Cada pieza tiene un único lugar. Tómate tu tiempo y disfruta el armado.</i>",
+      puzzle: {
+        image: "./img/foto1.webp",
+        imageAlt: "Foto de invierno de la pareja",
+        pieces: 25,
+        title: "Arma la foto",
+        hint: "Arrastra cada pieza a su hueco. Si no encaja, vuelve a intentarlo.",
+        winTitle: "¡Rompecabezas completado!",
+        winText: "Cada pieza encontró su sitio, igual que tú y yo.",
+        winToast: "¡Lo lograste! Foto completa."
+      },
+      action: "Guardar recuerdo" },
     { day: 16, kind: "cupon", title: "tú decides",
       body: "Otro cupón para otras papitas porque se que te encantan, este cupon puede ser canjeado tambien y pagado por especie a la persona.", coupon: "Papitas-16DIC" },
     { day: 17, kind: "nota", title: "Carta corta",
@@ -192,7 +210,7 @@
     { day: 4, letter: "E", word: "Estrella" },
     { day: 7, letter: "A", word: "Abrazo" },
     { day: 12, letter: "M", word: "Manta" },
-    { day: 15, letter: "O", word: "Oro" },
+    { day: 14, letter: "O", word: "Oro" },
     { day: 18, letter: "M", word: "Mañana" },
     { day: 20, letter: "V", word: "Vela" },
     { day: 23, letter: "D", word: "Diciembre" }
@@ -273,6 +291,24 @@
   var gameCouponDate = $("game-coupon-date");
   var gameCouponText = $("game-coupon-text");
   var gameCouponCopy = $("game-coupon-copy");
+  var modalPuzzle = $("modal-puzzle");
+  var puzzleBoard = $("puzzle-board");
+  var puzzleTitleEl = $("puzzle-title");
+  var puzzleHintText = $("puzzle-hint-text");
+  var puzzleCountEl = $("puzzle-count");
+  var puzzleMissesEl = $("puzzle-misses");
+  var puzzlePlacedEl = $("puzzle-placed");
+  var puzzleTrayEl = $("puzzle-tray");
+  var puzzleTrayCountEl = $("puzzle-tray-count");
+  var puzzleTrayEmptyEl = $("puzzle-tray-empty");
+  var puzzlePreview = $("puzzle-preview");
+  var puzzlePreviewImg = $("puzzle-preview-img");
+  var puzzlePreviewBtn = $("puzzle-preview-btn");
+  var puzzleShuffle = $("puzzle-shuffle");
+  var puzzleWin = $("puzzle-win");
+  var puzzleWinTitle = $("puzzle-win-title");
+  var puzzleWinText = $("puzzle-win-text");
+  var puzzleRestart = $("puzzle-restart");
   var modalBeforeAfter = $("modal-beforeafter");
   var beforeAfterTitle = $("beforeafter-title");
   var beforeAfterHintText = $("beforeafter-hint-text");
@@ -1949,8 +1985,13 @@
       hideGame();
     }
     renderBeforeAfter(item);
+    if (item.puzzle) {
+      showPuzzle(item);
+    } else {
+      hidePuzzle();
+    }
 
-    if (item.image) {
+    if (item.image && !item.puzzle) {
       modalImage.src = item.image;
       modalImage.alt = item.imageAlt || "";
       modalImage.hidden = false;
@@ -2161,6 +2202,7 @@
   modal.addEventListener("close", function () {
     if (lightbox.open) lightbox.close();
     hideGame();
+    hidePuzzle();
     modalExtras.innerHTML = "";
     cancelBeforeAfterDrag();
     modalBeforeAfter.hidden = true;
@@ -3486,6 +3528,731 @@
     };
   }
 
+  /* ---------- Rompecabezas · minijuego del día 15 ----------
+     El día define `puzzle` con su propia foto (independiente de `image`) y
+     la cantidad de piezas. Ambos se ajustan solo desde la configuración. La
+     foto se reparte en una bandeja de piezas desordenadas; cada hueco del
+     tablero enseña su trozo en tono tenue y la pieza se arrastra (o se toca
+     y luego se toca el hueco) hasta él. */
+
+  var PUZZLE_DEFAULT_PIECES = 25; // 5×5
+  var PUZZLE_DRAG_DISTANCE = 6;
+
+  var puzzle = {
+    item: null,
+    image: "",
+    imageAlt: "",
+    aspect: 1,
+    cols: 5,
+    rows: 5,
+    pieces: 0,
+    order: [],
+    placed: [],
+    misses: 0,
+    selected: -1,
+    solved: false,
+    previewing: false,
+    winTimer: 0,
+    drag: null,
+    hoverSlot: null
+  };
+
+  // La cantidad de piezas debe formar una cuadrícula cuadrada: 9, 16, 25…
+  function puzzlePiecesFor(item) {
+    var config = (item && item.puzzle) || {};
+    var pieces = parseInt(config.pieces, 10);
+    if (!pieces || pieces < 4 || pieces > 100) return PUZZLE_DEFAULT_PIECES;
+    var side = Math.round(Math.sqrt(pieces));
+    if (side * side !== pieces) return PUZZLE_DEFAULT_PIECES;
+    return pieces;
+  }
+
+  // La foto del rompecabezas nunca sale de `item.image`: solo de `puzzle`.
+  function puzzleDefaultImage(item) {
+    var config = (item && item.puzzle) || {};
+    return typeof config.image === "string" ? config.image : "";
+  }
+
+  function shufflePuzzleOrder(pieces) {
+    var order = [];
+    for (var i = 0; i < pieces; i++) order.push(i);
+    if (pieces < 2) return order;
+
+    // Barajado de Fisher-Yates. Se repite si la foto queda ya resuelta.
+    do {
+      for (var j = order.length - 1; j > 0; j--) {
+        var k = Math.floor(Math.random() * (j + 1));
+        var tmp = order[j];
+        order[j] = order[k];
+        order[k] = tmp;
+      }
+    } while (puzzleOrderSolved(order));
+
+    return order;
+  }
+
+  function puzzleOrderSolved(order) {
+    if (!order || !order.length) return false;
+    for (var i = 0; i < order.length; i++) {
+      if (order[i] !== i) return false;
+    }
+    return true;
+  }
+
+  function puzzlePlacedCount() {
+    var count = 0;
+    for (var i = 0; i < puzzle.placed.length; i++) {
+      if (puzzle.placed[i]) count++;
+    }
+    return count;
+  }
+
+  // Cada pieza se recorta de un cuadrado central de la foto (como
+  // `object-fit: cover`) aunque la imagen original no sea cuadrada.
+  function puzzleTileMetrics(pieceId) {
+    var cols = puzzle.cols;
+    var rows = puzzle.rows;
+    var ratio = puzzle.aspect || 1;
+    var col = pieceId % cols;
+    var row = Math.floor(pieceId / cols);
+    var sizeX;
+    var sizeY;
+    var posX;
+    var posY;
+
+    if (ratio >= 1) {
+      sizeX = ratio * cols * 100;
+      sizeY = rows * 100;
+      posX = cols * (ratio - 1) / 2 + col;
+      posX = (posX / (cols * ratio - 1)) * 100;
+      posY = rows > 1 ? (row / (rows - 1)) * 100 : 0;
+    } else {
+      sizeX = cols * 100;
+      sizeY = (rows / ratio) * 100;
+      posX = cols > 1 ? (col / (cols - 1)) * 100 : 0;
+      posY = rows * (1 - ratio) / 2 + row * ratio;
+      posY = (posY / (rows - ratio)) * 100;
+    }
+
+    return {
+      size: sizeX + "% " + sizeY + "%",
+      pos: posX + "% " + posY + "%"
+    };
+  }
+
+  function applyPuzzleCrop(el, pieceId) {
+    if (!el || !puzzle.image) return;
+    var metrics = puzzleTileMetrics(pieceId);
+    var url = 'url("' + String(puzzle.image).replace(/"/g, '\\"') + '")';
+    el.style.backgroundImage = url;
+    el.style.backgroundSize = metrics.size;
+    el.style.backgroundPosition = metrics.pos;
+  }
+
+  // Si la foto se termina de cargar después de pintar, solo se recalculan
+  // los recortes: no se pierde la partida ni el foco.
+  function refreshPuzzleCrops() {
+    if (puzzleBoard) {
+      Array.prototype.forEach.call(puzzleBoard.children, function (slot, index) {
+        applyPuzzleCrop(slot, index);
+      });
+    }
+    if (puzzleTrayEl) {
+      Array.prototype.forEach.call(
+        puzzleTrayEl.querySelectorAll(".puzzle__piece"),
+        function (piece) {
+          applyPuzzleCrop(piece, parseInt(piece.getAttribute("data-piece"), 10));
+        }
+      );
+    }
+  }
+
+  function loadPuzzleAspect(src) {
+    if (!src) return;
+    var img = new Image();
+    img.onload = function () {
+      if (puzzle.image !== src) return;
+      if (!img.naturalWidth || !img.naturalHeight) return;
+      var aspect = img.naturalWidth / img.naturalHeight;
+      if (Math.abs(aspect - puzzle.aspect) < 0.001) return;
+      puzzle.aspect = aspect;
+      refreshPuzzleCrops();
+    };
+    img.onerror = function () {
+      if (puzzle.image !== src) return;
+      showToast("No se pudo cargar la foto del rompecabezas.");
+    };
+    img.src = src;
+  }
+
+  function renderPuzzleBoard() {
+    if (!puzzleBoard) return;
+    puzzleBoard.innerHTML = "";
+    puzzleBoard.style.setProperty("--puzzle-cols", puzzle.cols);
+    puzzleBoard.setAttribute(
+      "aria-label",
+      "Tablero del rompecabezas de " + puzzle.cols + " por " + puzzle.rows
+    );
+
+    var frag = document.createDocumentFragment();
+    for (var position = 0; position < puzzle.pieces; position++) {
+      var filled = !!puzzle.placed[position];
+      var slot = document.createElement("button");
+      slot.type = "button";
+      slot.className = "puzzle__slot";
+      slot.setAttribute("data-slot", position);
+      slot.setAttribute("aria-disabled", filled ? "true" : "false");
+      slot.setAttribute(
+        "aria-label",
+        "Hueco " + (position + 1) + (filled ? ", pieza colocada" : ", vacío")
+      );
+      if (filled) slot.classList.add("is-filled");
+      applyPuzzleCrop(slot, position);
+      frag.appendChild(slot);
+    }
+    puzzleBoard.appendChild(frag);
+  }
+
+  function renderPuzzleTray() {
+    if (!puzzleTrayEl) return;
+    puzzleTrayEl.innerHTML = "";
+
+    var frag = document.createDocumentFragment();
+    puzzle.order.forEach(function (pieceId, index) {
+      var active = puzzle.selected === pieceId;
+      var piece = document.createElement("button");
+      piece.type = "button";
+      piece.className = "puzzle__piece";
+      piece.setAttribute("data-piece", pieceId);
+      piece.setAttribute(
+        "aria-label",
+        "Pieza " + (pieceId + 1) + " de " + puzzle.pieces
+      );
+      piece.setAttribute("aria-pressed", active ? "true" : "false");
+      if (active) piece.classList.add("is-selected");
+      piece.style.setProperty("--puzzle-delay", Math.min(index, 16) * 18 + "ms");
+      applyPuzzleCrop(piece, pieceId);
+      frag.appendChild(piece);
+    });
+    puzzleTrayEl.appendChild(frag);
+    updatePuzzleAim();
+  }
+
+  function updatePuzzleAim() {
+    if (!puzzleBoard) return;
+    puzzleBoard.classList.toggle(
+      "is-aiming",
+      puzzle.selected !== -1 && !puzzle.solved
+    );
+  }
+
+  function updatePuzzleTrayMeta() {
+    if (puzzleTrayCountEl) puzzleTrayCountEl.textContent = puzzle.order.length;
+    if (puzzleTrayEmptyEl) {
+      puzzleTrayEmptyEl.hidden = puzzle.order.length !== 0;
+    }
+  }
+
+  function updatePuzzleHud() {
+    if (puzzleCountEl) puzzleCountEl.textContent = puzzle.pieces;
+    if (puzzleMissesEl) puzzleMissesEl.textContent = puzzle.misses;
+    if (puzzlePlacedEl) puzzlePlacedEl.textContent = puzzlePlacedCount();
+    updatePuzzleTrayMeta();
+  }
+
+  function setPuzzlePreview(on) {
+    if (!puzzlePreview || !puzzlePreviewBtn) return;
+    puzzle.previewing = !!on;
+    puzzlePreview.hidden = !puzzle.previewing;
+    puzzlePreviewBtn.setAttribute("aria-pressed", puzzle.previewing ? "true" : "false");
+    puzzlePreviewBtn.textContent = puzzle.previewing ? "Ocultar foto" : "Ver foto";
+  }
+
+  function startPuzzleRound(pieces) {
+    if (!puzzleBoard) return;
+    if (puzzle.winTimer) {
+      window.clearTimeout(puzzle.winTimer);
+      puzzle.winTimer = 0;
+    }
+    var side = Math.max(2, Math.round(Math.sqrt(pieces)));
+    puzzle.pieces = side * side;
+    puzzle.cols = side;
+    puzzle.rows = side;
+    puzzle.order = shufflePuzzleOrder(puzzle.pieces);
+    puzzle.placed = [];
+    for (var i = 0; i < puzzle.pieces; i++) puzzle.placed.push(false);
+    puzzle.selected = -1;
+    puzzle.misses = 0;
+    puzzle.solved = false;
+    puzzle.winTimer = 0;
+
+    puzzleBoard.classList.remove("is-solved", "is-aiming");
+    if (puzzleWin) puzzleWin.hidden = true;
+    setPuzzlePreview(false);
+    renderPuzzleBoard();
+    renderPuzzleTray();
+    updatePuzzleHud();
+  }
+
+  function clearPuzzleSelection() {
+    if (puzzle.selected === -1) return;
+    puzzle.selected = -1;
+    if (puzzleTrayEl) {
+      Array.prototype.forEach.call(
+        puzzleTrayEl.querySelectorAll(".puzzle__piece"),
+        function (piece) {
+          piece.classList.remove("is-selected");
+          piece.setAttribute("aria-pressed", "false");
+        }
+      );
+    }
+    updatePuzzleAim();
+  }
+
+  function selectPuzzlePiece(pieceId, viaKeyboard) {
+    if (puzzle.solved || isNaN(pieceId)) return;
+    if (pieceId < 0 || pieceId >= puzzle.pieces || puzzle.placed[pieceId]) return;
+
+    var next = puzzle.selected === pieceId ? -1 : pieceId;
+    clearPuzzleSelection();
+    if (next === -1) return;
+
+    puzzle.selected = next;
+    var piece = puzzlePieceElement(next);
+    if (piece) {
+      piece.classList.add("is-selected");
+      piece.setAttribute("aria-pressed", "true");
+    }
+    updatePuzzleAim();
+    if (viaKeyboard) focusPuzzleBoardSlot();
+  }
+
+  function focusPuzzleBoardSlot() {
+    if (!puzzleBoard) return;
+    var slot = puzzleBoard.querySelector(".puzzle__slot:not(.is-filled)");
+    if (slot) slot.focus({ preventScroll: true });
+  }
+
+  function focusPuzzleNextPiece() {
+    if (!puzzleTrayEl) return;
+    var piece = puzzleTrayEl.querySelector(".puzzle__piece:not(.is-placed)");
+    if (piece) piece.focus({ preventScroll: true });
+  }
+
+  // Flechas para recorrer los huecos vacíos del tablero sin depender del tabulador.
+  function puzzleBoardTarget(index, key) {
+    var dc = 0;
+    var dr = 0;
+    if (key === "ArrowLeft") dc = -1;
+    else if (key === "ArrowRight") dc = 1;
+    else if (key === "ArrowUp") dr = -1;
+    else if (key === "ArrowDown") dr = 1;
+    else return -1;
+
+    var cols = puzzle.cols;
+    var rows = puzzle.rows;
+    var col = (index % cols) + dc;
+    var row = Math.floor(index / cols) + dr;
+
+    for (; col >= 0 && col < cols && row >= 0 && row < rows; col += dc, row += dr) {
+      var target = row * cols + col;
+      if (!puzzle.placed[target]) return target;
+    }
+    return -1;
+  }
+
+  function puzzlePieceElement(pieceId) {
+    if (!puzzleTrayEl) return null;
+    var pieces = puzzleTrayEl.querySelectorAll(".puzzle__piece");
+    for (var i = 0; i < pieces.length; i++) {
+      if (parseInt(pieces[i].getAttribute("data-piece"), 10) === pieceId) {
+        return pieces[i];
+      }
+    }
+    return null;
+  }
+
+  function shakePuzzlePiece(piece) {
+    if (!piece || typeof piece.animate !== "function") return;
+    piece.animate(
+      [
+        { transform: "translateX(0) rotate(0deg)" },
+        { transform: "translateX(-4px) rotate(-2deg)" },
+        { transform: "translateX(4px) rotate(2deg)" },
+        { transform: "translateX(-3px) rotate(-1deg)" },
+        { transform: "translateX(0) rotate(0deg)" }
+      ],
+      { duration: 340, easing: "ease-in-out" }
+    );
+  }
+
+  function shakePuzzleSlot(slot) {
+    if (!slot) return;
+    slot.classList.remove("is-wrong");
+    void slot.offsetWidth;
+    slot.classList.add("is-wrong");
+    window.setTimeout(function () { slot.classList.remove("is-wrong"); }, 420);
+  }
+
+  function placePuzzlePiece(pieceId, slotIndex, viaKeyboard) {
+    if (puzzle.solved || !puzzleBoard) return false;
+    if (isNaN(pieceId) || isNaN(slotIndex)) return false;
+    if (pieceId < 0 || pieceId >= puzzle.pieces) return false;
+    if (slotIndex < 0 || slotIndex >= puzzle.pieces) return false;
+    if (puzzle.placed[pieceId]) return false;
+
+    var slot = puzzleBoard.children[slotIndex];
+    if (!slot) return false;
+
+    if (pieceId !== slotIndex) {
+      puzzle.misses++;
+      updatePuzzleHud();
+      shakePuzzleSlot(slot);
+      shakePuzzlePiece(puzzlePieceElement(pieceId));
+      return false;
+    }
+
+    puzzle.placed[pieceId] = true;
+    clearPuzzleSelection();
+
+    var orderIndex = puzzle.order.indexOf(pieceId);
+    if (orderIndex !== -1) puzzle.order.splice(orderIndex, 1);
+
+    slot.classList.add("is-filled", "is-dropping");
+    slot.setAttribute("aria-disabled", "true");
+    slot.setAttribute(
+      "aria-label",
+      "Hueco " + (slotIndex + 1) + ", pieza colocada"
+    );
+    window.setTimeout(function () {
+      slot.classList.remove("is-dropping");
+    }, 480);
+
+    var piece = puzzlePieceElement(pieceId);
+    if (piece) {
+      piece.classList.add("is-placed");
+      piece.setAttribute("aria-hidden", "true");
+      window.setTimeout(function () {
+        if (piece.parentNode) piece.parentNode.removeChild(piece);
+        updatePuzzleTrayMeta();
+      }, 240);
+    }
+
+    updatePuzzleHud();
+    if (viaKeyboard) focusPuzzleNextPiece();
+
+    if (puzzlePlacedCount() === puzzle.pieces && !puzzle.winTimer) {
+      puzzle.winTimer = window.setTimeout(winPuzzle, 430);
+    }
+    return true;
+  }
+
+  function winPuzzle() {
+    if (!puzzle.item || puzzle.solved) return;
+    puzzle.solved = true;
+    puzzle.winTimer = 0;
+    clearPuzzleSelection();
+    if (puzzleBoard) puzzleBoard.classList.add("is-solved");
+    setPuzzlePreview(false);
+    updatePuzzleHud();
+
+    var config = puzzle.item.puzzle || {};
+    if (puzzleWinTitle) {
+      puzzleWinTitle.textContent = config.winTitle || "¡Rompecabezas completado!";
+    }
+    if (puzzleWinText) {
+      puzzleWinText.textContent = config.winText ||
+        "Colocaste las " + puzzle.pieces + " piezas con " +
+        puzzle.misses + " fallo" + (puzzle.misses === 1 ? "" : "s") + ".";
+    }
+    if (puzzleWin) puzzleWin.hidden = false;
+    if (puzzleRestart) puzzleRestart.focus({ preventScroll: true });
+
+    showToast(config.winToast || "¡Rompecabezas completado!");
+    showCinna();
+  }
+
+  function puzzleSlotAt(x, y) {
+    if (!puzzleBoard) return null;
+    var el = document.elementFromPoint(x, y);
+    var slot = el && el.closest ? el.closest(".puzzle__slot") : null;
+    if (!slot || slot.parentNode !== puzzleBoard) return null;
+    return slot;
+  }
+
+  function setPuzzleHover(slot) {
+    if (puzzle.hoverSlot === slot) return;
+    if (puzzle.hoverSlot) puzzle.hoverSlot.classList.remove("is-hover");
+    puzzle.hoverSlot = slot;
+    if (slot) slot.classList.add("is-hover");
+  }
+
+  function positionPuzzleGhost(drag, x, y) {
+    if (!drag.ghost) return;
+    drag.ghost.style.left = (x - drag.offsetX) + "px";
+    drag.ghost.style.top = (y - drag.offsetY) + "px";
+  }
+
+  function startPuzzleDragGhost(drag) {
+    var ghost = document.createElement("div");
+    ghost.className = "puzzle__drag";
+    ghost.style.width = drag.width + "px";
+    ghost.style.height = drag.height + "px";
+    ghost.style.backgroundImage = drag.el.style.backgroundImage;
+    ghost.style.backgroundSize = drag.el.style.backgroundSize;
+    ghost.style.backgroundPosition = drag.el.style.backgroundPosition;
+    // Dentro del <dialog> para que quede por encima del resto de la página.
+    (modal || document.body).appendChild(ghost);
+
+    drag.ghost = ghost;
+    drag.active = true;
+    drag.el.classList.add("is-dragging");
+    clearPuzzleSelection();
+    setPuzzlePreview(false);
+    positionPuzzleGhost(drag, drag.startX, drag.startY);
+  }
+
+  function beginPuzzleDrag(event, piece) {
+    if (puzzle.solved || puzzle.drag) return;
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+
+    var pieceId = parseInt(piece.getAttribute("data-piece"), 10);
+    if (isNaN(pieceId)) return;
+
+    var rect = piece.getBoundingClientRect();
+    puzzle.drag = {
+      id: pieceId,
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      offsetX: event.clientX - rect.left,
+      offsetY: event.clientY - rect.top,
+      width: rect.width,
+      height: rect.height,
+      active: false,
+      el: piece,
+      ghost: null
+    };
+
+    try {
+      if (piece.setPointerCapture) piece.setPointerCapture(event.pointerId);
+    } catch (err) {
+      // Algunos navegadores no permiten capturar el puntero aquí.
+    }
+  }
+
+  function movePuzzleDrag(event) {
+    var drag = puzzle.drag;
+    if (!drag || event.pointerId !== drag.pointerId) return;
+
+    var dx = event.clientX - drag.startX;
+    var dy = event.clientY - drag.startY;
+    if (!drag.active) {
+      if (Math.sqrt(dx * dx + dy * dy) < PUZZLE_DRAG_DISTANCE) return;
+      startPuzzleDragGhost(drag);
+    }
+    if (!drag.active) return;
+
+    event.preventDefault();
+    positionPuzzleGhost(drag, event.clientX, event.clientY);
+
+    var slot = puzzleSlotAt(event.clientX, event.clientY);
+    if (slot && slot.classList.contains("is-filled")) slot = null;
+    setPuzzleHover(slot);
+  }
+
+  function cancelPuzzleDrag() {
+    var drag = puzzle.drag;
+    if (!drag) return;
+
+    if (drag.ghost && drag.ghost.parentNode) {
+      drag.ghost.parentNode.removeChild(drag.ghost);
+    }
+    if (drag.el) drag.el.classList.remove("is-dragging");
+    try {
+      if (
+        drag.el &&
+        drag.el.releasePointerCapture &&
+        drag.el.hasPointerCapture &&
+        drag.el.hasPointerCapture(drag.pointerId)
+      ) {
+        drag.el.releasePointerCapture(drag.pointerId);
+      }
+    } catch (err) {
+      // Ignorar: el navegador ya liberó el puntero.
+    }
+
+    puzzle.drag = null;
+    setPuzzleHover(null);
+  }
+
+  function endPuzzleDrag(event) {
+    var drag = puzzle.drag;
+    if (!drag) return;
+    if (event.pointerId !== undefined && event.pointerId !== drag.pointerId) return;
+
+    var active = drag.active;
+    var pieceId = drag.id;
+    var slot = active ? puzzleSlotAt(event.clientX, event.clientY) : null;
+    cancelPuzzleDrag();
+
+    if (!active) {
+      selectPuzzlePiece(pieceId);
+      return;
+    }
+    if (!slot || slot.classList.contains("is-filled")) return;
+    placePuzzlePiece(pieceId, parseInt(slot.getAttribute("data-slot"), 10));
+  }
+
+  function setPuzzleImage(src, alt) {
+    if (!src) return;
+    puzzle.image = src;
+    puzzle.imageAlt = alt || "Foto del rompecabezas";
+    puzzle.aspect = 1;
+
+    if (puzzlePreviewImg) {
+      puzzlePreviewImg.src = src;
+      puzzlePreviewImg.alt = puzzle.imageAlt;
+    }
+
+    loadPuzzleAspect(src);
+    startPuzzleRound(puzzlePiecesFor(puzzle.item));
+  }
+
+  function showPuzzle(item) {
+    if (!modalPuzzle) return;
+
+    var config = item.puzzle;
+    var image = puzzleDefaultImage(item);
+    if (!config || !image) {
+      hidePuzzle();
+      return;
+    }
+
+    modalPuzzle.hidden = false;
+
+    // Al cerrar y volver a abrir el día se conserva la partida en curso.
+    var samePuzzle = puzzle.item === item &&
+      puzzle.image &&
+      puzzle.pieces > 0 &&
+      puzzle.placed.length === puzzle.pieces;
+
+    puzzle.item = item;
+
+    if (puzzleTitleEl) puzzleTitleEl.textContent = config.title || "Rompecabezas";
+    if (puzzleHintText) {
+      puzzleHintText.textContent = config.hint ||
+        "Arrastra cada pieza a su hueco. También puedes tocarla y luego tocar el hueco.";
+    }
+
+    if (samePuzzle) {
+      updatePuzzleHud();
+      return;
+    }
+
+    setPuzzleImage(image, config.imageAlt || "Foto del rompecabezas");
+  }
+
+  function hidePuzzle() {
+    if (!modalPuzzle) return;
+    cancelPuzzleDrag();
+    modalPuzzle.hidden = true;
+    setPuzzlePreview(false);
+  }
+
+  function initPuzzle() {
+    if (!modalPuzzle || !puzzleBoard) return;
+
+    // El rompecabezas va primero para que el tablero y la bandeja queden a la
+    // vista; la carta del día queda debajo, accesible al desplazarse.
+    if (modalBody && modalBody.parentNode === modalPuzzle.parentNode) {
+      modalBody.parentNode.insertBefore(modalPuzzle, modalBody);
+    }
+
+    puzzleBoard.addEventListener("click", function (event) {
+      var slot = event.target.closest ? event.target.closest(".puzzle__slot") : null;
+      if (!slot || slot.parentNode !== puzzleBoard) return;
+      var slotIndex = parseInt(slot.getAttribute("data-slot"), 10);
+      if (isNaN(slotIndex) || puzzle.placed[slotIndex]) return;
+      if (puzzle.selected === -1) return;
+      placePuzzlePiece(puzzle.selected, slotIndex, event.detail === 0);
+    });
+
+    puzzleBoard.addEventListener("keydown", function (event) {
+      if (event.key.indexOf("Arrow") !== 0) return;
+      var slot = event.target.closest ? event.target.closest(".puzzle__slot") : null;
+      if (!slot || slot.parentNode !== puzzleBoard) return;
+      var slotIndex = parseInt(slot.getAttribute("data-slot"), 10);
+      if (isNaN(slotIndex)) return;
+      event.preventDefault();
+      var target = puzzleBoardTarget(slotIndex, event.key);
+      if (target !== -1) puzzleBoard.children[target].focus();
+    });
+
+    if (puzzleTrayEl) {
+      puzzleTrayEl.addEventListener("pointerdown", function (event) {
+        var piece = event.target.closest ? event.target.closest(".puzzle__piece") : null;
+        if (!piece || piece.parentNode !== puzzleTrayEl) return;
+        beginPuzzleDrag(event, piece);
+      });
+
+      // Teclado y lectores de pantalla: un click sin puntero elige la pieza.
+      puzzleTrayEl.addEventListener("click", function (event) {
+        if (event.detail !== 0) return;
+        var piece = event.target.closest ? event.target.closest(".puzzle__piece") : null;
+        if (!piece || piece.parentNode !== puzzleTrayEl) return;
+        selectPuzzlePiece(parseInt(piece.getAttribute("data-piece"), 10), true);
+      });
+    }
+
+    if (puzzleShuffle) {
+      puzzleShuffle.addEventListener("click", function () {
+        if (!puzzle.item) return;
+        startPuzzleRound(puzzle.pieces);
+        showToast("Piezas mezcladas. ¡A armar!");
+      });
+    }
+
+    if (puzzlePreviewBtn) {
+      puzzlePreviewBtn.addEventListener("click", function () {
+        setPuzzlePreview(!puzzle.previewing);
+      });
+    }
+
+    if (puzzleRestart) {
+      puzzleRestart.addEventListener("click", function () {
+        startPuzzleRound(puzzle.pieces);
+      });
+    }
+
+    document.addEventListener("pointermove", movePuzzleDrag, { passive: false });
+    document.addEventListener("pointerup", endPuzzleDrag);
+    document.addEventListener("pointercancel", cancelPuzzleDrag);
+
+    // Lectura del estado para poder comprobar el rompecabezas desde la consola.
+    window.AdvientoPuzzle = {
+      state: function () {
+        return {
+          day: puzzle.item ? puzzle.item.day : null,
+          image: puzzle.image,
+          aspect: puzzle.aspect,
+          pieces: puzzle.pieces,
+          cols: puzzle.cols,
+          rows: puzzle.rows,
+          misses: puzzle.misses,
+          placed: puzzlePlacedCount(),
+          solved: puzzle.solved,
+          selected: puzzle.selected,
+          previewing: puzzle.previewing,
+          trayCount: puzzle.order.length,
+          tray: puzzle.order.slice(),
+          slots: puzzle.placed.slice(),
+          dragging: puzzle.drag ? { id: puzzle.drag.id, active: puzzle.drag.active } : null
+        };
+      }
+    };
+  }
+
   /* ---------- Sombra del encabezado al hacer scroll ---------- */
   var topbar = document.querySelector(".topbar");
   var scrollTick = false;
@@ -3510,6 +4277,7 @@
   window.Adviento = { formatBody: formatBody, renderAcrostic: renderAcrostic, showCinna: showCinna };
 
   initHappyBird();
+  initPuzzle();
   startSparkles();
   startSnow();
   render();
