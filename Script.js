@@ -171,7 +171,7 @@
     { day: 15, kind: "recuerdo", title: "Rompecabezas de invierno", image: "https://i.pinimg.com/736x/79/92/b2/7992b20201b41866995132312103f68c.jpg", imageAlt: "Foto de invierno con luces y nieve",
       body: "Hoy la foto es un juego: arrastra cada pieza hasta su hueco. Si no encaja, vuelve a intentarlo; cuando todas estén en su sitio, la foto aparecerá completa.\n\n<i>Cada pieza tiene un único lugar. Tómate tu tiempo y disfruta el armado.</i>",
       puzzle: {
-        image: "./img/15.jpeg",
+        image: "./img/15.webp",
         imageAlt: "Foto de invierno de la pareja",
         pieces: 25,
         title: "Arma la foto",
@@ -184,27 +184,29 @@
     { day: 16, kind: "cupon", title: "tú decides",
       body: "Otro cupón para otras papitas porque se que te encantan, este cupon puede ser canjeado tambien y pagado por especie a la persona.", coupon: "Papitas-16DIC" },
     { day: 17, kind: "nota", title: "Carta corta",
-      body: "Hay días en que solo hace falta decirlo: gracias por estar. Gracias por todo este año.", action: "Guardar recuerdo" },
-    { day: 18, kind: "reto", title: "Escribe un deseo",
-      body: "Reto de hoy: escribe un deseo para el año nuevo en un papelito y guárdalo hasta el 31.Acertijo:Siempre estoy por llegar, pero nunca me alcanzas: cuando llego, ya me llaman 'hoy'. Contigo quiero que sean los más bonitos. \n¿Qué soy?Pista: 6 letras.", action: "Marcar como completado" },
-    { day: 19, kind: "nota", title: "audio",
-      body: "Vale por una mañana entera en pijama: desayuno largo, series y cero planes.", coupon: "PIJAMA-19DIC" },
+      body: "Hay días en que solo hace falta decirlo: gracias por estar. Gracias por todo este año. Este año hemos pasado tanto por cosas buenas como malas, al fin y a cabo somos humanos pero lo importante es que cada día luchamos por estar juntos y seguir adelante, muchas gracias por hacer parte de mi vida y de esta navidad. Te amo de aqui hasta el infinito a velocidad de carol de ida y regreso, mua mua.", action: "Guardar recuerdo" },
+    { day: 18, kind: "reto", title: "Escribe un deseo", riddle: "Siempre estoy por llegar, pero nunca me alcanzas: cuando llego, ya me llaman 'hoy'. Contigo quiero que sean los más bonitos.\n¿Qué soy?Pista: 6 letras",
+      answer: ["Mañana", "mañana", "manana", "Manana"],
+      body: "Reto de hoy: escribe un deseo para el año nuevo en un papelito y guárdalo hasta el 31, para que lo leamos. \n\n<i>PD:Ya casi se acaban los acertijos solo te faltan 3, estas lista para saber que hacer con todas estas respuestas ??", action: "Marcar como completado"},
+    { day: 19, kind: "nota", title: "Magia",
+      body: "Vale por un cupon magico, lo puedes canjear por lo que quiera y no me puedo negar. Quedo en tus manos", coupon: "MAGIA-19DIC" },
     { day: 20, kind: "reto", wide: true, title: "Tarjeta hecha a mano",
-      body: "Mini-actividad navideña: hagamos juntos una tarjeta con recortes, brillantina y mucho pegamento. acertijo: Cada 7 de diciembre me encienden, lloro lágrimas de cera y alumbro deseos. Cuanto más trabajo, menos soy. \n¿Qué soy?Pista: 4 letras.", action: "Marcar como completado" },
+      riddle: "Cada 7 de diciembre me encienden, lloro lágrimas de cera y alumbro deseos. Cuanto más trabajo, menos soy'.\n¿Qué soy? Pista: 4 letras.",
+      answer: ["Vela", "vela", "VELA"],
+      body: "Mini-actividad navideña: hagamos juntos una tarjeta con recortes, brillantina y mucho pegamento. ", action: "Marcar como completado" },
     { day: 21, kind: "nota", title: "La noche más larga",
-      body: "Hoy es el solsticio: la noche más larga del año. Perfecta para mantas, luces y una buena conversación.", action: "Guardar recuerdo" },
+      body: "<b><rojo>Hoy es el solsticio<b></rojo>: la noche más larga del año. Asi como aquella noche en la cual viniste a mi casa por primera vez con ojos de amor, para mi fue la noche mas larga de mi vida, una noche infinita que ojala durara para siempre, para ver tus hermosos ojos mirandome a mi y solo a mi.", action: "Guardar recuerdo" },
     { day: 22, kind: "cupon", title: "Paseo de luces",
       body: "Vale por un paseo nocturno para ver las luces del barrio, con chocolate para llevar.", coupon: "LUCES-22DIC" },
     { day: 23, kind: "carta", wide: true, title: "Víspera de Navidad",
-      body: "Última pista antes de Nochebuena: mañana el regalo más grande te está esperando. Acertijo: Soy el último de los doce, pero el primero en el que se encienden las luces, huele a buñuelos y empiezan las novenas.\n ¿Qué mes soy?Pista: 9 letras.", action: "Guardar recuerdo", tree: true },
+      riddle: "Última pista antes de Nochebuena: mañana el regalo más grande te está esperando y deberas saber como decifrarlo, estoy seguro que lo haras super rapido. Acertijo: Soy el último de los doce, pero el primero en el que se encienden las luces, huele a buñuelos y empiezan las novenas.\n ¿Qué soy?Pista: soy un mes.",
+      answer: ["Diciembre", "diciembre", "DICIEMBRE"],
+      body: "Quiero decirte que he disfrutado hacerte cada uno de estos dia y esta pagina en general, te amo te amo mucho, ya mañana es el dia de navidad y ojala la pasemos muy bien y tambien te haya gustado hacer todo esto conmigo mua.", action: "Guardar recuerdo", tree: true },
     { day: 24, kind: "final", title: "Regalo especial de Nochebuena", image: IMG_FINAL, imageAlt: "Cinnamoroll navideño sobre una nube con estrellas doradas y regalo",
       body: "Ha llegado el momento: aquí está la gran sorpresa final de este calendario. ¡Feliz Navidad!", coupon: "NOCHEBUENA-24", action: "Copiar código"}
   ];
 
-  /* Respuestas de los acertijos.
-     Se guardan solas al día siguiente de cada acertijo: la del día 2
-     aparece el 3, la del día 4 el 5, etc. La última es la del acertijo
-     del día 23 y aparece el 24, para completar el mensaje en Nochebuena. */
+  /*Respuestas de los acertijos.*/
   var RIDDLE_ANSWERS = [
     { day: 2, letter: "T", word: "Tiempo" },
     { day: 4, letter: "E", word: "Estrella" },
@@ -227,11 +229,8 @@
     rosa: "#b74a70",
     morado: "#6b4a9e",
     naranja: "#c4651f",
-    menta: "#2f7d63",
     gris: "#5b625d",
-    vino: "#7a2233",
     cafe: "#7a5535",
-    "café": "#7a5535"
   };
 
   var KIND_META = {
