@@ -1,17 +1,10 @@
-/* ==========================================================
-   Adviento Bento — lógica
-   Cada día se desbloquea a las 00:00 (hora local) de su fecha.
-   ========================================================== */
 (function () {
   "use strict";
-
   /* ---------- Configuración ---------- */
-
-  var YEAR = 2026;        // año del calendario
-  var MONTH = 11;         // 11 = diciembre (los meses de JS empiezan en 0)
+  var YEAR = 2026;        
+  var MONTH = 11;         
   var TOTAL_DAYS = 24;
 
-  // Para probar sin esperar: abre index.html?fecha=2026-12-07
   function getNow() {
     var param = new URLSearchParams(window.location.search).get("fecha");
     if (param) {
@@ -196,17 +189,19 @@
     { day: 20, kind: "reto", wide: true, title: "Tarjeta hecha a mano",
       riddle: "Cada 7 de diciembre me encienden, lloro lágrimas de cera y alumbro deseos. Cuanto más trabajo, menos soy'.\n¿Qué soy? Pista: 4 letras.",
       answer: ["Vela", "vela", "VELA"],
-      body: "Analiza cada cosa y ve si . ", action: "Marcar como completado" },
+      body: "Analiza cada cosa y ponte en el rol de un detective, ve hallando la contraseña y no solo eso, sino tambien en donde se podra poner dicha contraseña. ", action: "Marcar como completado" },
     { day: 21, kind: "nota", title: "La noche más larga",
       body: "<b><rojo>Hoy es el solsticio<b></rojo>: la noche más larga del año. Asi como aquella noche en la cual viniste a mi casa por primera vez con ojos de amor, para mi fue la noche mas larga de mi vida, una noche infinita que ojala durara para siempre, para ver tus hermosos ojos mirandome a mi y solo a mi.", action: "Guardar recuerdo" },
     { day: 22, kind: "cupon", title: "Paseo de luces",
-      body: "Vale por un paseo nocturno para ver las luces del barrio, con chocolate para llevar.", coupon: "LUCES-22DIC" },
+      body: "Vale por un paseo en un picnigth.", coupon: "LUCES-22DIC" },
     { day: 23, kind: "carta", wide: true, title: "Víspera de Navidad",
       riddle: "Última pista antes de Nochebuena: mañana el regalo más grande te está esperando y deberas saber como decifrarlo, estoy seguro que lo haras super rapido. Acertijo: Soy el último de los doce, pero el primero en el que se encienden las luces, huele a buñuelos y empiezan las novenas.\n ¿Qué soy?Pista: soy un mes.",
       answer: ["Diciembre", "diciembre", "DICIEMBRE"],
       body: "Quiero decirte que he disfrutado hacerte cada uno de estos dia y esta pagina en general, te amo te amo mucho, ya mañana es el dia de navidad y ojala la pasemos muy bien y tambien te haya gustado hacer todo esto conmigo mua.", action: "Guardar recuerdo", tree: true },
     { day: 24, kind: "final", title: "Regalo especial de Nochebuena", image: IMG_FINAL, imageAlt: "Cinnamoroll navideño sobre una nube con estrellas doradas y regalo",
-      body: "Ha llegado el momento: aquí está la gran sorpresa final de este calendario. ¡Feliz Navidad!", coupon: "NOCHEBUENA-24", action: "Copiar código"}
+      riddle: "Aqui va la contraseña que aprendiste y descubriste durante todo este trayecto en el calendario\nPista: 8 letras.",
+      answer: ["TEAMOMVD", "teamomvd", "Teamomvd", "TeAmOmvD", "TeAmOmvd", "TEAMOMvD", "TEAMOMVd", "TEAMOMVD"],
+      body: "Bueno, haz llegado al final pero aun queda algo que puedes hacer para obtener mas pistas de lo que recebiras, siempre viste a un cinna siempre que hacias algo pero nunca te pusiste a pensar que pasaba si lo tocabas, pues por ahi va el punto final", action: "Abrir regalo"}
   ];
 
   /*Respuestas de los acertijos.*/
@@ -248,7 +243,6 @@
   var MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 
   /* ---------- Referencias al DOM ---------- */
-
   var $ = function (id) { return document.getElementById(id); };
   var grid = $("grid");
   var progressLabel = $("progress-label");
@@ -337,6 +331,27 @@
   var lightboxCounter = $("lightbox-counter");
   var lightboxPrev = $("lightbox-prev");
   var lightboxNext = $("lightbox-next");
+  var xmasModal = $("xmas-modal");
+  var xmasStars = $("xmas-stars");
+  var xmasSnow = $("xmas-snow");
+  var xmasFireworksCanvas = $("xmas-fireworks");
+  var xmasGiftPanel = $("xmas-gift-panel");
+  var xmasGiftContent = xmasModal
+    ? xmasModal.querySelector(".xmas__content")
+    : null;
+  var xmasGiftClose = $("xmas-gift-close");
+  var xmasGiftPrev = $("xmas-gift-prev");
+  var xmasGiftNext = $("xmas-gift-next");
+  var xmasGiftEyebrow = $("xmas-gift-eyebrow");
+  var xmasGiftIcon = $("xmas-gift-icon");
+  var xmasGiftTitle = $("xmas-gift-title");
+  var xmasGiftText = $("xmas-gift-text");
+  var xmasGiftClue = $("xmas-gift-clue");
+  var xmasGiftClueText = $("xmas-gift-clue-text");
+  var xmasGiftCount = $("xmas-gift-count");
+  var xmasGiftButtons = Array.prototype.slice.call(
+    document.querySelectorAll("#xmas-modal .xmas-gift")
+  );
   var motionToggle = $("motion-toggle");
 
   var currentFilter = "all";
@@ -358,19 +373,25 @@
   var lightboxTouchY = null;
   var sparklesControl = null;
   var snowControl = null;
+  var fireworksControl = null;
   var game = null;
   var gameCtx = null;
   var gameBirdImage = null;
 
-  /* ---------- Animaciones encendidas/apagadas ----------
-     Por defecto están encendidas aunque Windows tenga los efectos de
-     animación desactivados. El botón del encabezado guarda la elección. */
+  /* ---------- Animaciones encendidas/apagadas ----------*/
   var MOTION_KEY = "adviento-animaciones";
   var motionEnabled = readMotionPreference();
 
   function readMotionPreference() {
     try {
-      return window.localStorage.getItem(MOTION_KEY) !== "off";
+      var stored = window.localStorage.getItem(MOTION_KEY);
+      if (stored === "on") return true;
+      if (stored === "off") return false;
+    } catch (e) {
+      // Sin almacenamiento disponible: se usa la preferencia del sistema.
+    }
+    try {
+      return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     } catch (e) {
       return true;
     }
@@ -379,9 +400,7 @@
   function saveMotionPreference() {
     try {
       window.localStorage.setItem(MOTION_KEY, motionEnabled ? "on" : "off");
-    } catch (e) {
-      // Sin almacenamiento disponible: la elección dura solo esta visita.
-    }
+    } catch (e) {}
   }
 
   function animationsOff() {
@@ -411,6 +430,7 @@
       applyMotionPreference();
       if (sparklesControl) sparklesControl.setEnabled(motionEnabled);
       if (snowControl) snowControl.setEnabled(motionEnabled);
+      if (fireworksControl) fireworksControl.setEnabled(motionEnabled);
       if (!motionEnabled) {
         resetFilterTransition();
         stopLockedShakes();
@@ -424,11 +444,9 @@
   applyMotionPreference();
 
   /* ---------- Lógica de fechas ---------- */
-
   function unlockDate(n) {
     return new Date(YEAR, MONTH, n, 0, 0, 0, 0);
   }
-
   function pad(n) { return (n < 10 ? "0" : "") + n; }
 
   // "locked" | "today" | "open"
@@ -455,31 +473,13 @@
   }
 
   /* ---------- Render ---------- */
-
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
 
-  /* ---------- Formato del texto del body ----------
-     `formatBody` convierte las etiquetas permitidas en HTML seguro.
-     Primero escapa TODO el texto y después reactiva solo estas etiquetas,
-     así que cualquier otro HTML se muestra como texto normal.
-
-     Cada línea se procesa por separado: si una etiqueta queda abierta,
-     se cierra automáticamente al terminar su línea (así el formato nunca
-     se desborda al párrafo siguiente). También se toleran estos errores:
-       - Repetir una apertura: <b>texto<b>  ->  negrita y cierre
-       - Cerrar mal el anidado: <b><i>texto</b>  ->  cierra ambas
-       - Un cierre suelto: </b>  ->  se ignora
-
-     Ejemplos para editar el body:
-       "Hoy toca <b>galletas</b>."
-       "Te quiero <grande>muchísimo</grande>."
-       "<rojo>Importante:</rojo> no olvides el abrigo."
-       "<grande><b><oro>S</oro></b></grande>orpresa"
-  ------------------------------------------------------ */
+  /* ---------- Formato del texto del body ---------------------------------------------------------------- */
   var RICH_TAGS = {
     b: "strong",
     strong: "strong",
@@ -532,8 +532,6 @@
       return isSpanTarget(target) ? '<span class="' + target + '">' : "<" + target + ">";
     }
 
-    // <color:#ff8800> se convierte en un span con estilo en línea. El valor
-    // se valida como hexadecimal antes de llegar aquí, así que es seguro.
     function openingMarkup(target) {
       if (target.indexOf("color:") === 0) {
         return '<span style="color:' + target.slice(6) + '">';
@@ -541,8 +539,6 @@
       return outputFor(target, false);
     }
 
-    // Cierra todas las etiquetas abiertas desde `index` hacia arriba.
-    // Se usa al cerrar una etiqueta exterior o al terminar la línea.
     function closeFrom(index) {
       var out = "";
       for (var i = openTags.length - 1; i >= index; i--) {
@@ -583,8 +579,6 @@
 
         if (!target) return match;
 
-        // "<b>texto<b>" es el error más habitual al escribir a mano:
-        // la segunda apertura se interpreta como cierre.
         var existing = openTags.lastIndexOf(target);
         if (existing !== -1) return closeFrom(existing);
 
@@ -593,7 +587,6 @@
       }
     );
 
-    // Al final de la línea no dejamos ninguna etiqueta abierta.
     if (openTags.length) html += closeFrom(0);
     return html;
   }
@@ -650,10 +643,7 @@
     }
   }
 
-  /* ---------- Acertijos ----------
-     Un día con `riddle` mantiene su body oculto hasta que se escribe una
-     de las respuestas de `answer`. No se distinguen mayúsculas, tildes,
-     signos ni artículos como "una" o "la". */
+  /* ---------- Acertijos ----------*/
   function normalizeAnswer(value) {
     return String(value == null ? "" : value)
       .toLowerCase()
@@ -702,10 +692,7 @@
     showCinna();
   }
 
-  /* ---------- Acróstico ----------
-     Con `acrostic: true` en un día, la primera letra de cada verso de la
-     primera estrofa (hasta la primera línea en blanco) se muestra más
-     grande, en negrita y en color. El resto de líneas queda como cierre. */
+  /* ---------- Acróstico ---------- */
   function renderAcrostic(text) {
     var lines = String(text == null ? "" : text).split("\n");
     var firstStanza = true;
@@ -748,8 +735,6 @@
     return '<span class="material-symbols-outlined ' + (extra || "") + '" aria-hidden="true">' + name + "</span>";
   }
 
-  // Si una foto remota deja de estar disponible, la tarjeta no se queda
-  // con el icono de imagen rota: muestra el icono de recuerdo.
   function attachCardMediaFallback(btn) {
     var media = btn.querySelector("img.card__media");
     if (!media) return;
@@ -766,14 +751,10 @@
     if (media.complete && media.naturalWidth === 0) replaceWithIcon();
   }
 
-  /* ---------- Picos de hielo ----------
-     Las tarjetas bloqueadas cuelgan carámbanos del borde superior.
-     Cuantos más días falten para abrirlas, más picos y más largos;
-     cuando la fecha se acerca, la escarcha se reduce. */
+  /* ---------- Picos de hielo ----------*/
   function iceSpikesMarkup(day, daysLeft) {
     if (daysLeft <= 0) return "";
 
-    // Escala absoluta: 22 días de espera = máximo de hielo; 1 día = mínimo.
     var closeness = Math.min(1, daysLeft / 22);
     var count = Math.max(2, Math.round(2 + closeness * 9));
     var tallest = 7 + closeness * 10;
@@ -781,7 +762,6 @@
 
     for (var i = 0; i < count; i++) {
       var spread = (i + 0.5) / count;
-      // Desorden estable (sin Math.random) para que no parezca una rejilla.
       var wobble = (((day * 37 + i * 61) % 13) - 6) / 100;
       var left = Math.min(97, Math.max(3, Math.round((spread + wobble) * 100)));
       var width = 5 + ((day * 7 + i * 5) % 5);
@@ -792,7 +772,6 @@
     return html + "</span>";
   }
 
-  // Todas las tarjetas del mismo día comparten estructura y tamaño sin importar su estado.
   function buildCard(item, status, now) {
     var meta = KIND_META[item.kind];
     var locked = status === "locked";
@@ -919,11 +898,7 @@
     setupCardReveals();
   }
 
-  /* ---------- Entrada de las tarjetas ----------
-     Las tarjetas aparecen con un pequeño retardo en cascada cuando entran
-     en pantalla. Solo se anima `opacity` y `transform` (barato en móvil)
-     y, al terminar, la tarjeta recupera su estado normal para que el
-     hover siga funcionando. */
+  /* ---------- Entrada de las tarjetas ----------*/
   var cardObserver = null;
 
   function setupCardReveals() {
@@ -955,8 +930,6 @@
         card.style.setProperty("--reveal-delay", delay + "ms");
         card.classList.add("is-revealed", "is-revealing");
 
-        // Al terminar quitamos la animación para no bloquear el hover,
-        // el "shake" de las tarjetas bloqueadas ni futuras transiciones.
         var onEnd = function (e) {
           if (e.animationName !== "card-in") return;
           card.classList.remove("is-revealing");
@@ -1014,13 +987,7 @@
     }
   }
 
-  /* ---------- Atajo al día de hoy ----------
-     La tarjeta de estado que dice qué día es hoy lleva a la caja que toca.
-     Si un filtro la tiene oculta, se vuelve a "Todos" antes de bajar. */
-
-  // Desplazamiento suave propio: `scrollIntoView({ behavior: "smooth" })`
-  // se convierte en un salto seco cuando el sistema tiene reducido el
-  // movimiento, así que animamos la posición a mano.
+  /* ---------- Atajo al día de hoy ----------*/
   function smoothScrollToY(targetY, duration, done) {
     var startY = window.pageYOffset || window.scrollY || 0;
     var distance = targetY - startY;
@@ -1045,7 +1012,6 @@
       window.removeEventListener("keydown", cancel);
     }
 
-    // Si la persona intenta moverse mientras baja, recupera el control.
     window.addEventListener("wheel", cancel, { passive: true });
     window.addEventListener("touchstart", cancel, { passive: true });
     window.addEventListener("keydown", cancel);
@@ -1055,7 +1021,7 @@
       if (startTime === null) startTime = timestamp;
 
       var progress = Math.min((timestamp - startTime) / duration, 1);
-      // easeInOutCubic: arranca y frena suave, sin tirones.
+
       var eased = progress < 0.5
         ? 4 * progress * progress * progress
         : 1 - Math.pow(-2 * progress + 2, 3) / 2;
@@ -1100,8 +1066,7 @@
 
     smoothScrollToY(targetY, 760, function () {
       spotlightCard(card);
-      // Enfocamos al final: si un navegador antiguo ignora `preventScroll`,
-      // la caja ya está centrada y el foco no provoca otro salto.
+
       try {
         card.focus({ preventScroll: true });
       } catch (e) {
@@ -1111,7 +1076,6 @@
   }
 
   function handleStatusCardActivate(event) {
-    // El regalo tiene su propio easter egg (tres toques): no lo movemos.
     if (event && event.target && event.target.closest && event.target.closest("#status-gift")) return;
     goToTodayCard();
   }
@@ -1125,10 +1089,7 @@
     });
   }
 
-  /* ---------- Respuestas de los acertijos ----------
-     Una respuesta se desbloquea al día siguiente del acertijo. La lista
-     se calcula con la fecha actual, así que se añade sola y permanece
-     guardada para los días posteriores. */
+  /* ---------- Respuestas de los acertijos ----------*/
 
   function answerRevealDay(item) {
     return item.revealDay || item.day + 1;
@@ -1193,7 +1154,6 @@
       return;
     }
 
-    // Si se sale del orden, se apagan todas y se vuelve a empezar.
     resetAnswerSequence();
     button.classList.remove("is-wrong");
     void button.offsetWidth;
@@ -1257,11 +1217,7 @@
     });
   }
 
-  /* ---------- Filtros ----------
-     Al cambiar de filtro las tarjetas no deben saltar: las que se quedan
-     se deslizan hasta su nueva posición (FLIP), las que desaparecen se
-     desvanecen en su sitio y el alto de la cuadrícula se anima para que
-     el pie no dé un salto. Las bloqueadas que entran se descongelan. */
+  /* ---------- Filtros ---------- */
 
   var FILTER_EASE = "cubic-bezier(0.2, 0.7, 0.2, 1)";
   var filterAnimations = [];
@@ -1368,8 +1324,6 @@
 
     var newHeight = grid.getBoundingClientRect().height;
     grid.style.height = oldHeight + "px";
-    // Keep card decorations (especially the floating "Hoy" badge and gold
-    // halo) outside the grid's edge visible while its height animates.
     grid.style.overflow = "visible";
     grid.getBoundingClientRect();
 
@@ -1377,8 +1331,6 @@
     cards.forEach(function (card) {
       if (card.classList.contains("is-hidden")) return;
 
-      // Un filtro es una acción del usuario: si alguna tarjeta aún no se
-      // había revelado por scroll, se muestra ya para que no quede en blanco.
       if (!card.classList.contains("is-revealed")) {
         card.classList.add("is-revealed");
         if (cardObserver) cardObserver.unobserve(card);
@@ -1404,8 +1356,6 @@
           filterAnimations.push(move);
         }
 
-        // Al elegir "Por abrir" también se escarchan las bloqueadas que ya
-        // estaban visibles, no solo las que aparecen con el filtro.
         if (currentFilter === "locked" && card.getAttribute("data-status") === "locked") {
           var existingDelay = Math.min(entering, 6) * 45;
           entering++;
@@ -1464,10 +1414,7 @@
     });
   });
 
-  /* ---------- Temblor aleatorio de las bloqueadas ----------
-     Cada 5-10 segundos tiemblan entre 1 y 3 tarjetas bloqueadas
-     elegidas al azar. Solo se activa si hay más de 10 bloqueadas
-     visibles; con pocas, el efecto desaparece. */
+  /* ---------- Temblor aleatorio de las bloqueadas ----------*/
   var lockedShakeTimer = null;
   var lockedShakeBursts = [];
 
@@ -1544,10 +1491,7 @@
     toastTimer = setTimeout(function () { toast.hidden = true; }, 2800);
   }
 
-  /* ---------- Secuencias de toques ----------
-     Un mismo ayudante para celular y PC: usa `click`, que se dispara
-     igual con ratón, con el dedo y con el teclado. El contador se
-     reinicia solo si pasa demasiado tiempo sin tocar el elemento. */
+  /* ---------- Secuencias de toques ----------*/
   function bindTapSequence(target, needed, timeout, onTap, onComplete) {
     var count = 0;
     var timer = null;
@@ -2065,13 +2009,6 @@
   var CINNA_DURATION = 2800; // una vuelta completa del GIF
   var CINNA_LEAVE = 240;     // fundido de salida
   var cinnaTimer = null;
-  var cinnaPreload = null;
-
-  function preloadCinna() {
-    if (cinnaPreload) return;
-    cinnaPreload = new Image();
-    cinnaPreload.src = CINNA_SRC;
-  }
 
   // Los <dialog> abiertos viven en la capa superior: si hay uno delante,
   // Cinna se inserta dentro para que no quede tapada por el fondo oscuro.
@@ -2091,31 +2028,826 @@
   function showCinna() {
     clearCinna();
 
+    // Es un <button> para que responda igual a clic, toque y teclado.
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "cinna";
+    button.setAttribute("aria-label", "Abrir felicitación navideña");
+    button.setAttribute("aria-haspopup", "dialog");
+    button.setAttribute("aria-controls", "xmas-modal");
+
     var img = document.createElement("img");
-    img.className = "cinna";
+    img.className = "cinna__img";
     img.src = CINNA_SRC;
     img.alt = "";
     img.decoding = "async";
     img.draggable = false;
     img.setAttribute("aria-hidden", "true");
 
+    button.appendChild(img);
+
+    button.addEventListener("click", function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      openXmas();
+    });
+
     // Crear una imagen nueva cada vez hace que el GIF empiece siempre
-    // desde el primer fotograma (el archivo ya está en la caché).
-    cinnaHost().appendChild(img);
+    // desde el primer fotograma (el navegador lo cachea tras la primera vez).
+    cinnaHost().appendChild(button);
 
     cinnaTimer = setTimeout(function () {
-      img.classList.add("is-leaving");
+      button.classList.add("is-leaving");
       cinnaTimer = setTimeout(function () {
-        if (img.parentNode) img.parentNode.removeChild(img);
+        if (button.parentNode) button.parentNode.removeChild(button);
       }, CINNA_LEAVE);
     }, CINNA_DURATION);
   }
 
-  // Se precarga en segundo plano para que la primera aparición sea rápida.
-  if ("requestIdleCallback" in window) {
-    window.requestIdleCallback(preloadCinna, { timeout: 2500 });
-  } else {
-    setTimeout(preloadCinna, 1200);
+  /* ---------- Felicitación de Navidad ----------*/
+  var xmasSeeded = false;
+  var XMAS_GIFTS = [
+    {
+      icon: "🎁",
+      title: "Para empezar la noche",
+      text: "El primer regalo que recebiras en navidad lo puedes encontrar en esta escena entonces adivina que sera.",
+      clue: "Es algo muy lindo y verde."
+    },
+    {
+      icon: "🧸",
+      title: "Segundo",
+      text: "la cantidad de las cosas que recibirar supera la cantidad de extremidas que tienes.",
+      clue: "extremidades largas y complejas."
+    },
+    {
+      icon: "💌",
+      title: "Una carta sin sobre",
+      text: "Es hora de jugar.",
+      clue: "no necesitas nada mas para adivinar."
+    },
+    {
+      icon: "⭐",
+      title: "Pide un deseo",
+      text: "El deseo sera que te amare para toda la vida.",
+      clue: "algo que siempre te lo recordara."
+    },
+    {
+      icon: "🎶",
+      title: "Division",
+      text: "",
+      clue: "Tendre que dividir la cantidad de regalos que recibiras."
+    },
+    {
+      icon: "💗",
+      title: "Una promesa",
+      text: "Dinero.",
+      clue: "Es para que guardes tu dinero."
+    },
+    {
+      icon: "🎄",
+      title: "El regalo de verdad",
+      text: "No está dentro de ninguna caja: es seguir aquí contigo, con todo lo que nos queda por vivir. Feliz Navidad, bebé.",
+      clue: ""
+    }
+  ];
+
+  var xmasGiftIndex = 0;
+  var xmasGiftReturnFocus = null;
+
+  // Escena reducida para celulares y pantallas táctiles pequeñas.
+  function isMobileScene() {
+    if (window.matchMedia) {
+      return window.matchMedia(
+        "(max-width: 767px), (max-height: 500px), (hover: none) and (pointer: coarse)"
+      ).matches;
+    }
+    return window.innerWidth < 768;
+  }
+
+  function xmasRandom(min, max) {
+    return min + Math.random() * (max - min);
+  }
+
+  // Estrellas y copos se crean una sola vez, la primera vez que se abre.
+  function seedXmasScene() {
+    if (xmasSeeded) return;
+    xmasSeeded = true;
+
+    var compactScene = isMobileScene();
+
+    if (xmasStars) {
+      var starFrag = document.createDocumentFragment();
+      var starCount = compactScene ? 36 : 108;
+      var sparkChance = compactScene ? 0.1 : 0.16;
+      for (var i = 0; i < starCount; i++) {
+        var star = document.createElement("span");
+        var isSpark = Math.random() < sparkChance;
+        star.className = "xmas__star" + (isSpark ? " xmas__star--spark" : "");
+        star.style.left = xmasRandom(0, 100).toFixed(2) + "%";
+        star.style.top = xmasRandom(0, 66).toFixed(2) + "%";
+        star.style.setProperty(
+          "--star-size",
+          (isSpark ? xmasRandom(5, 9) : xmasRandom(1, 2.8)).toFixed(1) + "px"
+        );
+        star.style.setProperty("--star-opacity", xmasRandom(0.35, 0.95).toFixed(2));
+        star.style.setProperty("--star-duration", xmasRandom(2.6, 6.2).toFixed(2) + "s");
+        star.style.setProperty("--star-delay", (-xmasRandom(0, 6)).toFixed(2) + "s");
+        starFrag.appendChild(star);
+      }
+      xmasStars.appendChild(starFrag);
+    }
+
+    if (xmasSnow) {
+      var flakeFrag = document.createDocumentFragment();
+      var flakeCount = compactScene ? 16 : 40;
+      for (var j = 0; j < flakeCount; j++) {
+        var flake = document.createElement("span");
+        flake.className = "xmas__flake";
+        flake.style.setProperty("--flake-x", xmasRandom(0, 100).toFixed(2) + "%");
+        flake.style.setProperty("--flake-size", xmasRandom(2.4, 6).toFixed(1) + "px");
+        flake.style.setProperty("--flake-duration", xmasRandom(9, 19).toFixed(1) + "s");
+        flake.style.setProperty("--flake-delay", (-xmasRandom(0, 19)).toFixed(1) + "s");
+        flake.style.setProperty("--flake-drift", xmasRandom(-60, 70).toFixed(0) + "px");
+        flake.style.setProperty("--flake-opacity", xmasRandom(0.4, 0.9).toFixed(2));
+        flakeFrag.appendChild(flake);
+      }
+      xmasSnow.appendChild(flakeFrag);
+    }
+  }
+
+  function updateXmasGift(index, animate) {
+    if (!xmasGiftPanel || !XMAS_GIFTS.length) return;
+    var total = XMAS_GIFTS.length;
+    xmasGiftIndex = ((index % total) + total) % total;
+    var gift = XMAS_GIFTS[xmasGiftIndex];
+
+    if (xmasGiftEyebrow) {
+      xmasGiftEyebrow.textContent = "Regalo " + (xmasGiftIndex + 1) + " de " + total;
+    }
+    if (xmasGiftCount) {
+      xmasGiftCount.textContent = (xmasGiftIndex + 1) + " / " + total;
+    }
+    if (xmasGiftIcon) xmasGiftIcon.textContent = gift.icon || "🎁";
+    if (xmasGiftTitle) xmasGiftTitle.textContent = gift.title || "Una sorpresa para ti";
+    if (xmasGiftText) xmasGiftText.textContent = gift.text || "";
+
+    if (xmasGiftClue) {
+      xmasGiftClue.hidden = !gift.clue;
+      if (xmasGiftClueText) xmasGiftClueText.textContent = gift.clue || "";
+    }
+
+    for (var i = 0; i < xmasGiftButtons.length; i++) {
+      var isCurrent = i === xmasGiftIndex;
+      xmasGiftButtons[i].classList.toggle("is-open", isCurrent);
+      xmasGiftButtons[i].setAttribute("aria-expanded", isCurrent ? "true" : "false");
+    }
+
+    var card = xmasGiftPanel.querySelector(".xmas-gift-panel__card");
+    if (card) {
+      card.classList.remove("is-switching");
+      if (animate) {
+        void card.offsetWidth;
+        card.classList.add("is-switching");
+      }
+    }
+  }
+
+  function openXmasGift(index) {
+    if (!xmasGiftPanel) return;
+    xmasGiftReturnFocus = document.activeElement;
+    if (xmasGiftPanel.hidden) {
+      xmasGiftPanel.hidden = false;
+      if (xmasGiftContent) xmasGiftContent.inert = true;
+      if (xmasModal) xmasModal.classList.add("xmas-panel-open");
+      if (fireworksControl) fireworksControl.setPaused(true);
+    }
+    updateXmasGift(index, false);
+    if (xmasGiftClose) xmasGiftClose.focus({ preventScroll: true });
+  }
+
+  function closeXmasGift(restoreFocus) {
+    if (!xmasGiftPanel || xmasGiftPanel.hidden) return;
+    xmasGiftPanel.hidden = true;
+    if (xmasGiftContent) xmasGiftContent.inert = false;
+    if (xmasModal) xmasModal.classList.remove("xmas-panel-open");
+    if (fireworksControl) fireworksControl.setPaused(false);
+
+    for (var i = 0; i < xmasGiftButtons.length; i++) {
+      xmasGiftButtons[i].classList.remove("is-open");
+      xmasGiftButtons[i].setAttribute("aria-expanded", "false");
+    }
+
+    var target = xmasGiftReturnFocus;
+    xmasGiftReturnFocus = null;
+    if (
+      restoreFocus !== false &&
+      target &&
+      target.isConnected &&
+      typeof target.focus === "function"
+    ) {
+      target.focus({ preventScroll: true });
+    }
+  }
+
+  function createXmasFireworks(canvas) {
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+
+    var PALETTE = [
+      [255, 216, 122], // dorado
+      [255, 128, 146], // rojo
+      [255, 166, 205], // rosa
+      [134, 238, 207], // menta
+      [140, 196, 255], // azul hielo
+      [255, 246, 224], // crema
+      [204, 162, 255]  // lavanda
+    ];
+
+    var sprites = PALETTE.map(function (rgb) {
+      var sprite = document.createElement("canvas");
+      sprite.width = sprite.height = 64;
+      var sctx = sprite.getContext("2d");
+      var grad = sctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grad.addColorStop(0, "rgba(255,255,255,0.98)");
+      grad.addColorStop(0.16, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ",0.95)");
+      grad.addColorStop(0.42, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ",0.38)");
+      grad.addColorStop(1, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ",0)");
+      sctx.fillStyle = grad;
+      sctx.fillRect(0, 0, 64, 64);
+      return sprite;
+    });
+
+    var width = 0;
+    var height = 0;
+    var dpr = 1;
+    var active = false;
+    var enabled = motionEnabled;
+    var paused = false;
+    var rafId = null;
+    var lastTime = 0;
+    var elapsed = 0;
+    var nextLaunchAt = 0;
+    var rockets = [];
+    var sparks = [];
+    var flashes = [];
+    var pendingBursts = [];
+    var resizeTimer = null;
+
+    function rgba(rgb, alpha) {
+      return "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + "," + alpha.toFixed(3) + ")";
+    }
+
+    function isSmall() {
+      return isMobileScene() || width < 700 || height < 620;
+    }
+
+    function resize() {
+      width = Math.max(1, canvas.clientWidth || window.innerWidth);
+      height = Math.max(1, canvas.clientHeight || window.innerHeight);
+      dpr = Math.min(window.devicePixelRatio || 1, isMobileScene() ? 1.25 : 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function clearCanvas() {
+      ctx.clearRect(0, 0, width, height);
+    }
+
+    function pickBurstType() {
+      var r = Math.random();
+      if (r < 0.36) return "peony";
+      if (r < 0.56) return "chrysanthemum";
+      if (r < 0.74) return "ring";
+      if (r < 0.9) return "willow";
+      return "duo";
+    }
+
+    function burstAt(x, y, colorIndex, forcedType) {
+      var small = isSmall();
+      var compact = isMobileScene();
+      var budget = (compact ? 160 : small ? 280 : 520) - sparks.length;
+      if (budget < 14) return;
+
+      var type = forcedType || pickBurstType();
+      var scale = Math.min(width, height);
+      var count, radius, drag, gravity, lifeMin, lifeMax, secondColor;
+      var primary = colorIndex;
+
+      if (type === "ring") {
+        count = small ? 30 : 44;
+        radius = scale * xmasRandom(0.15, 0.19);
+        drag = 2.45;
+        gravity = scale * 0.07;
+        lifeMin = 1.05;
+        lifeMax = 1.5;
+      } else if (type === "willow") {
+        primary = 0;
+        count = small ? 34 : 50;
+        radius = scale * xmasRandom(0.17, 0.21);
+        drag = 1.8;
+        gravity = scale * 0.17;
+        lifeMin = 1.45;
+        lifeMax = 2.15;
+      } else if (type === "chrysanthemum") {
+        count = small ? 38 : 56;
+        radius = scale * xmasRandom(0.18, 0.235);
+        drag = 2.1;
+        gravity = scale * 0.085;
+        lifeMin = 1.25;
+        lifeMax = 1.85;
+      } else if (type === "duo") {
+        count = small ? 36 : 52;
+        radius = scale * xmasRandom(0.17, 0.22);
+        drag = 2.25;
+        gravity = scale * 0.075;
+        lifeMin = 1.1;
+        lifeMax = 1.7;
+        secondColor = (primary + 2 + Math.floor(Math.random() * 4)) % PALETTE.length;
+      } else {
+        count = small ? 32 : 46;
+        radius = scale * xmasRandom(0.17, 0.23);
+        drag = 2.35;
+        gravity = scale * 0.072;
+        lifeMin = 1.05;
+        lifeMax = 1.65;
+      }
+
+      if (compact) count = Math.max(12, Math.round(count * 0.65));
+      count = Math.min(count, budget);
+      var baseSpeed = radius * drag;
+
+      flashes.push({
+        x: x,
+        y: y,
+        colorIndex: primary,
+        life: 0.28,
+        maxLife: 0.28,
+        size: radius * 2.1
+      });
+
+      for (var i = 0; i < count; i++) {
+        var angle = (i / count) * Math.PI * 2 + xmasRandom(-0.08, 0.08);
+        var speedFactor;
+        if (type === "ring") {
+          speedFactor = xmasRandom(0.94, 1.03);
+        } else {
+          speedFactor = xmasRandom(0.74, 1.04);
+          if (Math.random() < 0.2) speedFactor *= xmasRandom(0.42, 0.72);
+        }
+
+        var color = primary;
+        if (type === "duo" && i % 2 === 0) {
+          color = secondColor;
+          speedFactor *= 0.68;
+        }
+
+        var speed = baseSpeed * speedFactor;
+        var life = xmasRandom(lifeMin, lifeMax) * (type === "ring" ? 1 : 0.86 + speedFactor * 0.16);
+        sparks.push({
+          x: x,
+          y: y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: life,
+          maxLife: life,
+          size: small ? xmasRandom(1.1, 2.2) : xmasRandom(1.2, 2.5),
+          colorIndex: color,
+          alpha: xmasRandom(0.72, 1),
+          drag: drag,
+          gravity: gravity,
+          twinklePhase: xmasRandom(0, Math.PI * 2),
+          twinkleSpeed: xmasRandom(6, 16),
+          flicker: type === "willow" ? true : Math.random() < 0.25
+        });
+      }
+    }
+
+    function launchRocket() {
+      var startX = xmasRandom(width * 0.14, width * 0.86);
+      var targetX = Math.max(
+        width * 0.08,
+        Math.min(width * 0.92, startX + xmasRandom(-width * 0.08, width * 0.08))
+      );
+      var targetY = xmasRandom(height * 0.13, height * 0.42);
+      var startY = height + 12;
+      var flight = xmasRandom(0.78, 1.18);
+      var colorIndex = Math.floor(Math.random() * PALETTE.length);
+      if (Math.random() < 0.2) colorIndex = 0;
+
+      rockets.push({
+        x: startX,
+        y: startY,
+        vx: (targetX - startX) / flight,
+        vy: (targetY - startY) / flight,
+        targetY: targetY,
+        flight: flight,
+        age: 0,
+        colorIndex: colorIndex
+      });
+    }
+
+    function drawRocket(rocket) {
+      var rgb = PALETTE[rocket.colorIndex];
+      var tailX = rocket.x - rocket.vx * 0.08;
+      var tailY = rocket.y - rocket.vy * 0.08;
+      var grad = ctx.createLinearGradient(tailX, tailY, rocket.x, rocket.y);
+      grad.addColorStop(0, rgba(rgb, 0));
+      grad.addColorStop(1, rgba(rgb, 0.9));
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(tailX, tailY);
+      ctx.lineTo(rocket.x, rocket.y);
+      ctx.stroke();
+      ctx.globalAlpha = 0.95;
+      ctx.drawImage(sprites[rocket.colorIndex], rocket.x - 10, rocket.y - 10, 20, 20);
+      ctx.globalAlpha = 1;
+    }
+
+    function step(dt) {
+      elapsed += dt;
+
+      if (elapsed >= nextLaunchAt) {
+        var compact = isMobileScene();
+        var small = isSmall();
+        launchRocket();
+        if (!compact && Math.random() < (small ? 0.08 : 0.24)) launchRocket();
+        nextLaunchAt = elapsed + (compact
+          ? xmasRandom(1.05, 1.75)
+          : xmasRandom(small ? 0.8 : 0.52, small ? 1.5 : 1.1));
+      }
+
+      for (var p = pendingBursts.length - 1; p >= 0; p--) {
+        if (elapsed >= pendingBursts[p].at) {
+          var pending = pendingBursts[p];
+          pendingBursts.splice(p, 1);
+          burstAt(pending.x, pending.y, pending.colorIndex, pending.type);
+        }
+      }
+
+      for (var f = flashes.length - 1; f >= 0; f--) {
+        flashes[f].life -= dt;
+        if (flashes[f].life <= 0) flashes.splice(f, 1);
+      }
+
+      for (var r = rockets.length - 1; r >= 0; r--) {
+        var rocket = rockets[r];
+        rocket.age += dt;
+        rocket.x += rocket.vx * dt;
+        rocket.y += rocket.vy * dt;
+
+        if (rocket.age >= rocket.flight || rocket.y <= rocket.targetY) {
+          rockets.splice(r, 1);
+          var burstX = rocket.x;
+          var burstY = rocket.y;
+          burstAt(burstX, burstY, rocket.colorIndex);
+
+          if (!isSmall() && Math.random() < 0.32) {
+            pendingBursts.push({
+              at: elapsed + xmasRandom(0.16, 0.34),
+              x: burstX + xmasRandom(-10, 10),
+              y: burstY + xmasRandom(-10, 10),
+              colorIndex: (rocket.colorIndex + 2 + Math.floor(Math.random() * 4)) % PALETTE.length,
+              type: Math.random() < 0.5 ? "ring" : "chrysanthemum"
+            });
+          }
+        }
+      }
+
+      for (var s = sparks.length - 1; s >= 0; s--) {
+        var spark = sparks[s];
+        spark.life -= dt;
+        if (spark.life <= 0) {
+          sparks.splice(s, 1);
+          continue;
+        }
+        var damping = Math.exp(-spark.drag * dt);
+        spark.vx *= damping;
+        spark.vy = spark.vy * damping + spark.gravity * dt;
+        spark.x += spark.vx * dt;
+        spark.y += spark.vy * dt;
+      }
+    }
+
+    function render() {
+      clearCanvas();
+      ctx.globalCompositeOperation = "lighter";
+      ctx.lineCap = "round";
+
+      for (var f = 0; f < flashes.length; f++) {
+        var flash = flashes[f];
+        var flashT = flash.life / flash.maxLife;
+        var flashSize = flash.size * (1.25 - flashT * 0.35);
+        ctx.globalAlpha = flashT * 0.85;
+        ctx.drawImage(
+          sprites[flash.colorIndex],
+          flash.x - flashSize / 2,
+          flash.y - flashSize / 2,
+          flashSize,
+          flashSize
+        );
+      }
+
+      for (var r = 0; r < rockets.length; r++) {
+        drawRocket(rockets[r]);
+      }
+
+      for (var s = 0; s < sparks.length; s++) {
+        var spark = sparks[s];
+        var t = spark.life / spark.maxLife;
+        var fade = t > 0.5 ? 1 : t / 0.5;
+        var tw = Math.sin(spark.twinklePhase + elapsed * spark.twinkleSpeed);
+        var shimmer = spark.flicker ? 0.58 + 0.42 * tw : 0.84 + 0.16 * tw;
+        var alpha = spark.alpha * fade * shimmer;
+        if (alpha <= 0.015) continue;
+
+        var rgb = PALETTE[spark.colorIndex];
+        ctx.strokeStyle = rgba(rgb, alpha * 0.55);
+        ctx.lineWidth = spark.size * 0.95;
+        ctx.beginPath();
+        ctx.moveTo(spark.x - spark.vx * 0.048, spark.y - spark.vy * 0.048);
+        ctx.lineTo(spark.x, spark.y);
+        ctx.stroke();
+
+        var glowSize = spark.size * (spark.flicker ? 12 : 10) * (spark.flicker ? 0.85 + 0.15 * tw : 1);
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(
+          sprites[spark.colorIndex],
+          spark.x - glowSize / 2,
+          spark.y - glowSize / 2,
+          glowSize,
+          glowSize
+        );
+      }
+
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = "source-over";
+    }
+
+    function frame(now) {
+      if (!active || !enabled || paused) {
+        rafId = null;
+        return;
+      }
+      rafId = requestAnimationFrame(frame);
+      if (!width || !height) resize();
+      var dt = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 0.016;
+      lastTime = now;
+      step(dt);
+      render();
+    }
+
+    function stopLoop() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    function startLoop() {
+      stopLoop();
+      clearCanvas();
+      rockets.length = 0;
+      sparks.length = 0;
+      flashes.length = 0;
+      pendingBursts.length = 0;
+      elapsed = 0;
+      lastTime = 0;
+      launchRocket();
+      launchRocket();
+      nextLaunchAt = xmasRandom(0.55, 0.9);
+      rafId = requestAnimationFrame(frame);
+    }
+
+    function seededRandom(seed) {
+      var value = seed >>> 0;
+      return function () {
+        value = (value * 1664525 + 1013904223) >>> 0;
+        return value / 4294967296;
+      };
+    }
+
+    // Con las animaciones apagadas se dibuja una composición fija de fuegos
+    // artificiales: la escena sigue teniendo magia sin gastar batería.
+    function drawStaticBurst(cx, cy, radius, colorIndex, count, seed) {
+      var rnd = seededRandom(seed);
+      var rgb = PALETTE[colorIndex];
+      var glowSize = radius * 1.1;
+      ctx.globalAlpha = 0.42;
+      ctx.drawImage(sprites[colorIndex], cx - glowSize / 2, cy - glowSize / 2, glowSize, glowSize);
+
+      for (var i = 0; i < count; i++) {
+        var angle = (i / count) * Math.PI * 2 + rnd() * 0.32;
+        var speedFactor = 0.66 + rnd() * 0.4;
+        if (rnd() < 0.2) speedFactor *= 0.6;
+        var dist = radius * speedFactor;
+        var drop = radius * 0.08 * speedFactor * speedFactor;
+        var x = cx + Math.cos(angle) * dist;
+        var y = cy + Math.sin(angle) * dist + drop;
+        var innerDist = dist * (0.6 + rnd() * 0.16);
+        var innerX = cx + Math.cos(angle) * innerDist;
+        var innerY = cy + Math.sin(angle) * innerDist + drop * 0.45;
+        var alpha = 0.45 + rnd() * 0.5;
+
+        ctx.strokeStyle = rgba(rgb, alpha * 0.5);
+        ctx.lineWidth = 1.1 + rnd() * 1.1;
+        ctx.beginPath();
+        ctx.moveTo(innerX, innerY);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+
+        var dot = 5 + rnd() * 7;
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(sprites[colorIndex], x - dot / 2, y - dot / 2, dot, dot);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function drawStatic() {
+      resize();
+      clearCanvas();
+      var scale = Math.min(width, height);
+      var small = isSmall();
+      var k = small ? 0.72 : 1;
+      var leftX = small ? 0.12 : 0.15;
+      var rightX = small ? 0.88 : 0.85;
+      ctx.globalCompositeOperation = "lighter";
+      ctx.lineCap = "round";
+      drawStaticBurst(width * leftX, height * 0.28, scale * 0.12 * k, 0, small ? 28 : 40, 11);
+      drawStaticBurst(width * rightX, height * 0.23, scale * 0.105 * k, 2, small ? 24 : 34, 29);
+      drawStaticBurst(width * 0.77, height * 0.42, scale * 0.07 * k, 3, small ? 18 : 24, 47);
+      drawStaticBurst(width * 0.24, height * 0.45, scale * 0.065 * k, 4, small ? 16 : 22, 71);
+      drawStaticBurst(width * 0.91, height * 0.46, scale * 0.055 * k, 0, 16, 101);
+      ctx.globalCompositeOperation = "source-over";
+    }
+
+    function setActive(on) {
+      active = !!on;
+      stopLoop();
+      if (!active) {
+        rockets.length = 0;
+        sparks.length = 0;
+        flashes.length = 0;
+        pendingBursts.length = 0;
+        return;
+      }
+      resize();
+      clearCanvas();
+      if (!enabled) drawStatic();
+      else if (!paused && !document.hidden) startLoop();
+    }
+
+    function setEnabled(on) {
+      enabled = !!on;
+      if (!active) return;
+      stopLoop();
+      if (!enabled) {
+        drawStatic();
+        return;
+      }
+      if (paused || document.hidden) return;
+      resize();
+      startLoop();
+    }
+
+    // Se congela el último fotograma mientras el panel de un regalo está
+    // abierto y se reanuda al cerrarlo, sin reiniciar los fuegos.
+    function setPaused(on) {
+      paused = !!on;
+      if (!active) return;
+      if (paused) {
+        stopLoop();
+        return;
+      }
+      if (!enabled) return;
+      resize();
+      if (!document.hidden && rafId === null) {
+        lastTime = 0;
+        rafId = requestAnimationFrame(frame);
+      }
+    }
+
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        if (!active) return;
+        resize();
+        if (!enabled) drawStatic();
+        else if (!paused) clearCanvas();
+      }, 160);
+    }, { passive: true });
+
+    document.addEventListener("visibilitychange", function () {
+      if (!active || !enabled) return;
+      if (document.hidden) {
+        stopLoop();
+      } else if (!paused && rafId === null) {
+        lastTime = 0;
+        rafId = requestAnimationFrame(frame);
+      }
+    });
+
+    return { setActive: setActive, setEnabled: setEnabled, setPaused: setPaused };
+  }
+
+  function openXmas() {
+    if (!xmasModal || xmasModal.open) return;
+    clearCinna();
+    seedXmasScene();
+    if (xmasGiftPanel && !xmasGiftPanel.hidden) closeXmasGift(false);
+    if (xmasGiftContent) xmasGiftContent.inert = false;
+    document.documentElement.classList.add("xmas-open");
+    if (sparklesControl) sparklesControl.setPaused(true);
+    if (snowControl) snowControl.setPaused(true);
+    xmasModal.showModal();
+    if (fireworksControl) fireworksControl.setActive(true);
+  }
+
+  function closeXmas() {
+    if (xmasModal && xmasModal.open) xmasModal.close();
+  }
+
+  if (xmasModal) {
+    if (xmasFireworksCanvas) {
+      fireworksControl = createXmasFireworks(xmasFireworksCanvas);
+    }
+    var xmasClose = $("xmas-close");
+    var xmasCloseBottom = $("xmas-close-bottom");
+    if (xmasClose) xmasClose.addEventListener("click", closeXmas);
+    if (xmasCloseBottom) xmasCloseBottom.addEventListener("click", closeXmas);
+
+    if (xmasGiftPanel) {
+      if (xmasGiftClose) {
+        xmasGiftClose.addEventListener("click", function () { closeXmasGift(); });
+      }
+      var giftBackdrop = xmasGiftPanel.querySelector("[data-gift-close]");
+      if (giftBackdrop) {
+        giftBackdrop.addEventListener("click", function () { closeXmasGift(); });
+      }
+      if (xmasGiftPrev) {
+        xmasGiftPrev.addEventListener("click", function () {
+          updateXmasGift(xmasGiftIndex - 1, true);
+        });
+      }
+      if (xmasGiftNext) {
+        xmasGiftNext.addEventListener("click", function () {
+          updateXmasGift(xmasGiftIndex + 1, true);
+        });
+      }
+
+      xmasGiftPanel.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          updateXmasGift(xmasGiftIndex - 1, true);
+          return;
+        }
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          updateXmasGift(xmasGiftIndex + 1, true);
+          return;
+        }
+        if (e.key !== "Tab") return;
+
+        var focusables = xmasGiftPanel.querySelectorAll("button:not([disabled])");
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      });
+
+      for (var giftButtonIndex = 0; giftButtonIndex < xmasGiftButtons.length; giftButtonIndex++) {
+        (function (index) {
+          var giftButton = xmasGiftButtons[index];
+          var giftData = XMAS_GIFTS[index];
+          if (giftData) {
+            giftButton.setAttribute(
+              "aria-label",
+              "Abrir regalo " + (index + 1) + ": " + (giftData.title || "sorpresa")
+            );
+          }
+          giftButton.addEventListener("click", function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+            openXmasGift(index);
+          });
+        })(giftButtonIndex);
+      }
+    }
+
+    xmasModal.addEventListener("close", function () {
+      document.documentElement.classList.remove("xmas-open");
+      if (fireworksControl) fireworksControl.setActive(false);
+      if (xmasGiftPanel && !xmasGiftPanel.hidden) closeXmasGift(false);
+      if (sparklesControl) sparklesControl.setPaused(false);
+      if (snowControl) snowControl.setPaused(false);
+    });
   }
 
   /* Cinco clics seguidos sobre una zona vacía (solo con ratón) */
@@ -2290,10 +3022,23 @@
     }
   });
 
-  // Escape cierra solo el visor (Chrome cerraría también la ventana del día
-  // si hay dos <dialog> modales abiertos a la vez).
+  // Escape cierra solo la capa superior (Chrome cerraría también la ventana
+  // del día si hay dos <dialog> modales abiertos a la vez).
   window.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && lightbox.open) {
+    if (e.key !== "Escape") return;
+    if (xmasGiftPanel && !xmasGiftPanel.hidden) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      closeXmasGift();
+      return;
+    }
+    if (xmasModal.open) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      xmasModal.close();
+      return;
+    }
+    if (lightbox.open) {
       e.preventDefault();
       e.stopImmediatePropagation();
       lightbox.close();
@@ -2380,6 +3125,7 @@
     var rafId = null;
     var lastDraw = 0;
     var resizeTimer = null;
+    var suspended = false;
 
     var sprite = document.createElement("canvas");
     sprite.width = sprite.height = 32;
@@ -2449,7 +3195,7 @@
     }
 
     function play() {
-      if (rafId === null && !document.hidden) {
+      if (rafId === null && !document.hidden && !suspended) {
         lastDraw = 0;
         rafId = requestAnimationFrame(frame);
       }
@@ -2473,7 +3219,13 @@
       }
     }
 
-    sparklesControl = { setEnabled: setEnabled };
+    function setPaused(on) {
+      suspended = !!on;
+      if (suspended) pause();
+      else if (motionEnabled) play();
+    }
+
+    sparklesControl = { setEnabled: setEnabled, setPaused: setPaused };
     setEnabled(motionEnabled);
 
     window.addEventListener("resize", function () {
@@ -2512,6 +3264,7 @@
     var timerId = null;
     var resizeTimer = null;
     var running = false;
+    var suspended = false;
     var enabled = true;
     var startedAt = 0;
     var duration = 0;
@@ -2666,14 +3419,14 @@
       ctx.clearRect(0, 0, width, height);
       canvas.hidden = true;
 
-      if (scheduleNext !== false && enabled && !document.hidden) {
+      if (scheduleNext !== false && enabled && !suspended && !document.hidden) {
         scheduleBurst(rand(18000, 30000));
       }
     }
 
     function startBurst() {
       timerId = null;
-      if (!enabled || document.hidden || running) return;
+      if (!enabled || suspended || document.hidden || running) return;
 
       resize();
       fillFlakes();
@@ -2686,7 +3439,7 @@
     }
 
     function scheduleBurst(delay) {
-      if (!enabled || document.hidden) return;
+      if (!enabled || suspended || document.hidden) return;
       if (timerId !== null) clearTimeout(timerId);
       timerId = setTimeout(startBurst, delay);
     }
@@ -2700,6 +3453,15 @@
       }
     }
 
+    function setPaused(on) {
+      suspended = !!on;
+      if (suspended) {
+        stopBurst(false);
+      } else if (enabled) {
+        scheduleBurst(1200);
+      }
+    }
+
     window.addEventListener("resize", function () {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(resize, 180);
@@ -2708,13 +3470,13 @@
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) {
         stopBurst(false);
-      } else if (enabled) {
+      } else if (enabled && !suspended) {
         scheduleBurst(1800);
       }
     });
 
     resize();
-    snowControl = { setEnabled: setEnabled };
+    snowControl = { setEnabled: setEnabled, setPaused: setPaused };
     setEnabled(motionEnabled);
     return snowControl;
   }
@@ -3431,8 +4193,7 @@
     gameBirdImage.onload = function () {
       if (game && game.status !== "playing") drawGame();
     };
-    gameBirdImage.src = GAME_AVATAR;
-    if (gameAvatar) gameAvatar.src = GAME_AVATAR;
+    // La imagen se pide al abrir el día 12 (showGame), no al cargar la página.
 
     // El juego va después de la carta, no entre el acertijo y el texto.
     if (modalBody && modalBody.parentNode === modalGame.parentNode) {
@@ -4133,7 +4894,6 @@
 
     modalPuzzle.hidden = false;
 
-    // Al cerrar y volver a abrir el día se conserva la partida en curso.
     var samePuzzle = puzzle.item === item &&
       puzzle.image &&
       puzzle.pieces > 0 &&
@@ -4165,8 +4925,6 @@
   function initPuzzle() {
     if (!modalPuzzle || !puzzleBoard) return;
 
-    // El rompecabezas va primero para que el tablero y la bandeja queden a la
-    // vista; la carta del día queda debajo, accesible al desplazarse.
     if (modalBody && modalBody.parentNode === modalPuzzle.parentNode) {
       modalBody.parentNode.insertBefore(modalPuzzle, modalBody);
     }
@@ -4198,7 +4956,6 @@
         beginPuzzleDrag(event, piece);
       });
 
-      // Teclado y lectores de pantalla: un click sin puntero elige la pieza.
       puzzleTrayEl.addEventListener("click", function (event) {
         if (event.detail !== 0) return;
         var piece = event.target.closest ? event.target.closest(".puzzle__piece") : null;
@@ -4231,7 +4988,6 @@
     document.addEventListener("pointerup", endPuzzleDrag);
     document.addEventListener("pointercancel", cancelPuzzleDrag);
 
-    // Lectura del estado para poder comprobar el rompecabezas desde la consola.
     window.AdvientoPuzzle = {
       state: function () {
         return {
@@ -4273,10 +5029,13 @@
   }, { passive: true });
 
   /* ---------- Arranque ---------- */
-
-  // También puedes probar el formato desde la consola del navegador:
-  //   Adviento.formatBody("<b>Hola</b> <grande>mundo</grande>")
-  window.Adviento = { formatBody: formatBody, renderAcrostic: renderAcrostic, showCinna: showCinna };
+  window.Adviento = {
+    formatBody: formatBody,
+    renderAcrostic: renderAcrostic,
+    showCinna: showCinna,
+    openXmas: openXmas,
+    openGift: openXmasGift
+  };
 
   initHappyBird();
   initPuzzle();
@@ -4286,8 +5045,6 @@
   updateTopbar();
   scheduleLockedShake();
 
-  // Se refresca cada minuto para que los días y las respuestas se abran
-  // solos al cambiar la fecha.
   var lastDate = getNow().toDateString();
   setInterval(function () {
     var nowStr = getNow().toDateString();

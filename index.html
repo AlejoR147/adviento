@@ -3,7 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Adviento Bento — 24 días de diciembre</title>
+    <title>Adviento Bento - 24 días de diciembre</title>
+    <meta
+      name="description"
+      content="Calendario de Adviento personal con 24 días de recuerdos, cupones, acertijos y sorpresas navideñas."
+    />
+    <meta name="theme-color" content="#f9faf6" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Adviento Bento" />
+    <meta property="og:title" content="Adviento Bento - 24 días de diciembre" />
+    <meta
+      property="og:description"
+      content="Calendario de Adviento personal con 24 días de recuerdos, cupones, acertijos y sorpresas navideñas."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Adviento Bento - 24 días de diciembre" />
+    <meta
+      name="twitter:description"
+      content="Calendario de Adviento personal con 24 días de recuerdos, cupones, acertijos y sorpresas navideñas."
+    />
 
     <link
       rel="icon"
@@ -16,8 +35,9 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lato:wght@400;700&family=Spline+Sans+Mono:wght@600&display=swap"
       rel="stylesheet"
     />
+    <!-- Si se usa un icono nuevo, añadirlo a icon_names en orden alfabético. -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;icon_names=arrow_back,arrow_forward,auto_awesome,celebration,close,confirmation_number,drag_indicator,emoji_events,extension,favorite,featured_seasonal_and_gifts,hourglass_top,key,lock,mail,open_in_new,park,photo_camera,redeem,schedule,sports_esports,swipe,touch_app,unfold_more,zoom_in&amp;display=block"
       rel="stylesheet"
     />
 
@@ -727,6 +747,595 @@
         </button>
 
         <p id="lightbox-counter" class="lightbox__counter mono" hidden></p>
+      </div>
+    </dialog>
+
+    <dialog
+      id="xmas-modal"
+      class="xmas"
+      aria-labelledby="xmas-title"
+      aria-describedby="xmas-subtitle"
+    >
+      <div class="xmas__scene">
+        <div class="xmas__sky" aria-hidden="true">
+          <div id="xmas-stars" class="xmas__stars"></div>
+          <div class="xmas__moon"></div>
+        </div>
+
+        <canvas
+          id="xmas-fireworks"
+          class="xmas__fireworks"
+          aria-hidden="true"
+        ></canvas>
+
+        <div class="xmas__hills" aria-hidden="true">
+          <svg
+            viewBox="0 0 1440 320"
+            preserveAspectRatio="none"
+            focusable="false"
+          >
+            <defs>
+              <linearGradient id="xmasHillBack" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1a3559" />
+                <stop offset="100%" stop-color="#0b203b" />
+              </linearGradient>
+              <linearGradient id="xmasHillMid" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#315a82" />
+                <stop offset="100%" stop-color="#142f51" />
+              </linearGradient>
+              <linearGradient id="xmasSnowGround" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#d7eaf8" stop-opacity=".92" />
+                <stop offset="48%" stop-color="#9cc2df" stop-opacity=".88" />
+                <stop offset="100%" stop-color="#3e6a97" stop-opacity=".95" />
+              </linearGradient>
+            </defs>
+
+            <path
+              d="M0 196 C150 132 286 158 430 176 C580 194 668 118 812 136 C968 156 1074 92 1228 128 C1328 152 1398 152 1440 168 L1440 320 L0 320 Z"
+              fill="url(#xmasHillBack)"
+            />
+            <path
+              d="M0 228 C178 186 328 220 486 206 C664 190 764 158 920 198 C1082 238 1212 178 1440 218 L1440 320 L0 320 Z"
+              fill="url(#xmasHillMid)"
+            />
+            <g fill="#0a213b" opacity=".82">
+              <path d="M62 268 L96 174 L130 268 Z" />
+              <path d="M96 272 L136 144 L176 272 Z" />
+              <path d="M18 278 L48 204 L78 278 Z" />
+              <path d="M1280 272 L1312 180 L1344 272 Z" />
+              <path d="M1322 276 L1362 150 L1402 276 Z" />
+              <path d="M1392 282 L1418 212 L1440 264 L1440 282 Z" />
+            </g>
+            <path
+              d="M0 278 C224 246 404 286 624 268 C842 250 1004 286 1202 264 C1324 252 1400 260 1440 270 L1440 320 L0 320 Z"
+              fill="url(#xmasSnowGround)"
+            />
+            <path
+              d="M0 278 C224 246 404 286 624 268 C842 250 1004 286 1202 264 C1324 252 1400 260 1440 270"
+              fill="none"
+              stroke="#ffffff"
+              stroke-opacity=".42"
+              stroke-width="3"
+            />
+          </svg>
+        </div>
+
+        <div id="xmas-snow" class="xmas__snow" aria-hidden="true"></div>
+        <div class="xmas__vignette" aria-hidden="true"></div>
+
+        <button
+          id="xmas-close"
+          class="xmas__close"
+          type="button"
+          aria-label="Cerrar felicitación navideña"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+
+        <div class="xmas__content">
+          <header class="xmas__heading">
+            <p class="xmas__eyebrow">
+              <span aria-hidden="true">✦</span>
+              Con todo mi amor
+              <span aria-hidden="true">✦</span>
+            </p>
+            <h2 id="xmas-title" class="xmas__title">
+              ¡Feliz Navidad,
+              <span class="xmas__title-accent">bebé</span>!
+            </h2>
+            <p id="xmas-subtitle" class="xmas__subtitle">
+              Que esta noche brille para nosotros dos.
+            </p>
+            <p class="xmas__gift-hint">
+              Abre los regalos
+              <span aria-hidden="true">✦</span>
+            </p>
+          </header>
+
+          <div class="xmas__stage">
+            <div class="xmas__tree-stage">
+              <svg
+                class="xmas__tree"
+                viewBox="0 0 420 540"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <defs>
+                  <radialGradient id="xmasTreeAura" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#ffd98a" stop-opacity=".28" />
+                    <stop offset="52%" stop-color="#6ad3a4" stop-opacity=".11" />
+                    <stop offset="100%" stop-color="#6ad3a4" stop-opacity="0" />
+                  </radialGradient>
+                  <radialGradient id="xmasStarHalo" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fff8d9" stop-opacity=".95" />
+                    <stop offset="32%" stop-color="#ffd56f" stop-opacity=".55" />
+                    <stop offset="100%" stop-color="#ffcf5c" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="xmasStarFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#fffbe8" />
+                    <stop offset="46%" stop-color="#ffe27f" />
+                    <stop offset="100%" stop-color="#f2a827" />
+                  </linearGradient>
+                  <linearGradient id="xmasTrunk" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#3a2315" />
+                    <stop offset="48%" stop-color="#7c5131" />
+                    <stop offset="100%" stop-color="#382013" />
+                  </linearGradient>
+                  <linearGradient id="xmasPine5" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#0d4c35" />
+                    <stop offset="48%" stop-color="#0a3a29" />
+                    <stop offset="100%" stop-color="#06261b" />
+                  </linearGradient>
+                  <linearGradient id="xmasPine4" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#11583d" />
+                    <stop offset="48%" stop-color="#0d4631" />
+                    <stop offset="100%" stop-color="#083021" />
+                  </linearGradient>
+                  <linearGradient id="xmasPine3" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#15654a" />
+                    <stop offset="46%" stop-color="#105139" />
+                    <stop offset="100%" stop-color="#0a3927" />
+                  </linearGradient>
+                  <linearGradient id="xmasPine2" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#197456" />
+                    <stop offset="46%" stop-color="#125d42" />
+                    <stop offset="100%" stop-color="#0c422d" />
+                  </linearGradient>
+                  <linearGradient id="xmasPine1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#1d8463" />
+                    <stop offset="46%" stop-color="#166b4d" />
+                    <stop offset="100%" stop-color="#0f4e36" />
+                  </linearGradient>
+                  <radialGradient id="xmasOrnRed" cx="34%" cy="28%" r="80%">
+                    <stop offset="0%" stop-color="#ffd1c9" />
+                    <stop offset="24%" stop-color="#ff8c85" />
+                    <stop offset="58%" stop-color="#e04854" />
+                    <stop offset="100%" stop-color="#8f1a2d" />
+                  </radialGradient>
+                  <radialGradient id="xmasOrnGold" cx="34%" cy="28%" r="80%">
+                    <stop offset="0%" stop-color="#fffbe2" />
+                    <stop offset="26%" stop-color="#ffe180" />
+                    <stop offset="60%" stop-color="#efb23e" />
+                    <stop offset="100%" stop-color="#a8671b" />
+                  </radialGradient>
+                  <radialGradient id="xmasOrnRose" cx="34%" cy="28%" r="80%">
+                    <stop offset="0%" stop-color="#fff0f6" />
+                    <stop offset="24%" stop-color="#ffb4d1" />
+                    <stop offset="60%" stop-color="#ea7aa8" />
+                    <stop offset="100%" stop-color="#a53d70" />
+                  </radialGradient>
+                  <radialGradient id="xmasOrnCream" cx="34%" cy="28%" r="80%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="28%" stop-color="#fff0cf" />
+                    <stop offset="64%" stop-color="#dfc08d" />
+                    <stop offset="100%" stop-color="#9e7a48" />
+                  </radialGradient>
+                  <radialGradient id="xmasOrnMint" cx="34%" cy="28%" r="80%">
+                    <stop offset="0%" stop-color="#effff9" />
+                    <stop offset="26%" stop-color="#a5f2da" />
+                    <stop offset="62%" stop-color="#5fcbab" />
+                    <stop offset="100%" stop-color="#217867" />
+                  </radialGradient>
+                  <radialGradient id="xmasOrnBlue" cx="34%" cy="28%" r="80%">
+                    <stop offset="0%" stop-color="#f0f9ff" />
+                    <stop offset="26%" stop-color="#b3dcff" />
+                    <stop offset="62%" stop-color="#6cabea" />
+                    <stop offset="100%" stop-color="#2a5f9e" />
+                  </radialGradient>
+                </defs>
+
+                <ellipse
+                  class="xmas-tree__aura"
+                  cx="210"
+                  cy="292"
+                  rx="210"
+                  ry="264"
+                  fill="url(#xmasTreeAura)"
+                />
+                <ellipse cx="210" cy="526" rx="180" ry="19" fill="#020b15" opacity=".42" />
+                <path
+                  d="M192 494 H228 V528 Q228 538 217 538 H203 Q192 538 192 528 Z"
+                  fill="url(#xmasTrunk)"
+                />
+                <path
+                  d="M203 508 Q210 513 217 509 M204 524 Q210 528 216 524"
+                  fill="none"
+                  stroke="#a8754a"
+                  stroke-opacity=".48"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+
+                <path
+                  d="M210 362 C233.5 397.5 308 459.7 406 488 Q409 507 386 504 Q355 522 308 514 Q262.9 526 210 519 Q157.1 526 112 514 Q65 522 34 504 Q11 507 14 488 C112 459.7 186.5 397.5 210 362 Z"
+                  fill="url(#xmasPine5)"
+                  stroke="#7fd2ad"
+                  stroke-opacity=".16"
+                  stroke-width="1.4"
+                />
+                <path
+                  d="M210 288 C230.2 326.9 294 394.9 378 428 Q381 447 358 444 Q334.3 462 294 454 Q255.4 466 210 459 Q164.6 466 126 454 Q85.7 462 62 444 Q39 447 42 428 C126 394.9 189.8 326.9 210 288 Z"
+                  fill="url(#xmasPine4)"
+                  stroke="#8bdcb8"
+                  stroke-opacity=".16"
+                  stroke-width="1.4"
+                />
+                <path
+                  d="M210 214 C226.8 255.3 280 327.5 350 364 Q353 383 330 380 Q313.6 398 280 390 Q247.8 402 210 395 Q172.2 402 140 390 Q106.4 398 90 380 Q67 383 70 364 C140 327.5 193.2 255.3 210 214 Z"
+                  fill="url(#xmasPine3)"
+                  stroke="#97e5c2"
+                  stroke-opacity=".17"
+                  stroke-width="1.4"
+                />
+                <path
+                  d="M210 140 C223.4 183.7 266 260.1 322 300 Q325 319 302 316 Q292.9 334 266 326 Q240.2 338 210 331 Q179.8 338 154 326 Q127.1 334 118 316 Q95 319 98 300 C154 260.1 196.6 183.7 210 140 Z"
+                  fill="url(#xmasPine2)"
+                  stroke="#a3ebcb"
+                  stroke-opacity=".18"
+                  stroke-width="1.4"
+                />
+                <path
+                  d="M210 72 C219.8 115.2 251 190.8 292 230 Q295 249 272 246 Q270.7 264 251 256 Q232.1 268 210 261 Q187.9 268 169 256 Q149.3 264 148 246 Q125 249 128 230 C169 190.8 200.2 115.2 210 72 Z"
+                  fill="url(#xmasPine1)"
+                  stroke="#b1f2d3"
+                  stroke-opacity=".2"
+                  stroke-width="1.4"
+                />
+
+                <g fill="none" stroke-linecap="round">
+                  <path d="M210 76 C199 116 171 184 134 226" stroke="#c1f2dc" stroke-opacity=".2" stroke-width="2.2" />
+                  <path d="M210 144 C197 185 158 254 104 296" stroke="#c1f2dc" stroke-opacity=".17" stroke-width="2.2" />
+                  <path d="M210 218 C194 256 145 322 78 360" stroke="#c1f2dc" stroke-opacity=".15" stroke-width="2.2" />
+                  <path d="M210 292 C191 328 131 390 50 424" stroke="#c1f2dc" stroke-opacity=".13" stroke-width="2.2" />
+                  <path d="M210 366 C188 398 118 458 24 486" stroke="#c1f2dc" stroke-opacity=".11" stroke-width="2.2" />
+                  <g stroke="#042116" stroke-opacity=".28" stroke-width="2.4">
+                    <path d="M210 112 Q191 145 172 168" />
+                    <path d="M210 112 Q229 145 248 168" />
+                    <path d="M210 178 Q178 211 150 226" />
+                    <path d="M210 178 Q242 211 270 226" />
+                    <path d="M210 246 Q171 281 139 299" />
+                    <path d="M210 246 Q249 281 281 299" />
+                    <path d="M210 320 Q164 357 127 377" />
+                    <path d="M210 320 Q256 357 293 377" />
+                    <path d="M210 392 Q158 430 117 447" />
+                    <path d="M210 392 Q262 430 303 447" />
+                    <path d="M210 460 Q152 489 111 503" />
+                    <path d="M210 460 Q268 489 309 503" />
+                  </g>
+                </g>
+
+                <g>
+                  <g class="xmas-ornament" style="--orn-delay: 0.2s" transform="translate(210 128)">
+                    <line x1="0" y1="-18.5" x2="0" y2="-10.5" stroke="#f3cf7d" stroke-opacity=".55" stroke-width="1.2" />
+                    <rect x="-3.2" y="-12.1" width="6.4" height="5" rx="1.5" fill="#f4cc76" />
+                    <circle r="8.5" fill="url(#xmasOrnRose)" />
+                    <ellipse cx="-2.8" cy="-3.2" rx="2.3" ry="1.4" fill="#fff" opacity=".5" transform="rotate(-28 -2.8 -3.2)" />
+                  </g>
+                  <g class="xmas-ornament" style="--orn-delay: 1.1s" transform="translate(176 160)">
+                    <line x1="0" y1="-20.5" x2="0" y2="-12.5" stroke="#f3cf7d" stroke-opacity=".55" stroke-width="1.2" />
+                    <rect x="-3.4" y="-14.1" width="6.8" height="5.2" rx="1.6" fill="#f4cc76" />
+                    <circle r="10.5" fill="url(#xmasOrnRed)" />
+                    <ellipse cx="-3.5" cy="-3.8" rx="2.8" ry="1.7" fill="#fff" opacity=".5" transform="rotate(-28 -3.5 -3.8)" />
+                  </g>
+                  <g class="xmas-ornament" style="--orn-delay: 2.3s" transform="translate(244 168)">
+                    <line x1="0" y1="-19.5" x2="0" y2="-11.5" stroke="#f3cf7d" stroke-opacity=".55" stroke-width="1.2" />
+                    <rect x="-3.2" y="-13.1" width="6.4" height="5" rx="1.5" fill="#f4cc76" />
+                    <circle r="9.5" fill="url(#xmasOrnGold)" />
+                    <ellipse cx="-3.1" cy="-3.4" rx="2.5" ry="1.5" fill="#fff" opacity=".55" transform="rotate(-28 -3.1 -3.4)" />
+                  </g>
+                  <g class="xmas-ornament" style="--orn-delay: 0.7s" transform="translate(156 190)">
+                    <line x1="0" y1="-19.5" x2="0" y2="-11.5" stroke="#f3cf7d" stroke-opacity=".55" stroke-width="1.2" />
+                    <rect x="-3.2" y="-13.1" width="6.4" height="5" rx="1.5" fill="#f4cc76" />
+                    <circle r="9.5" fill="url(#xmasOrnCream)" />
+                    <ellipse cx="-3.1" cy="-3.4" rx="2.5" ry="1.5" fill="#fff" opacity=".7" transform="rotate(-28 -3.1 -3.4)" />
+                  </g>
+                  <g class="xmas-ornament" style="--orn-delay: 1.8s" transform="translate(264 196)">
+                    <line x1="0" y1="-19.5" x2="0" y2="-11.5" stroke="#f3cf7d" stroke-opacity=".55" stroke-width="1.2" />
+                    <rect x="-3.2" y="-13.1" width="6.4" height="5" rx="1.5" fill="#f4cc76" />
+                    <circle r="9.5" fill="url(#xmasOrnRed)" />
+                    <ellipse cx="-3.1" cy="-3.4" rx="2.5" ry="1.5" fill="#fff" opacity=".5" transform="rotate(-28 -3.1 -3.4)" />
+                  </g>
+                  <g class="xmas-ornament" style="--orn-delay: 3s" transform="translate(184 238)">
+                    <line x1="0" y1="-18.5" x2="0" y2="-10.5" stroke="#f3cf7d" stroke-opacity=".55" stroke-width="1.2" />
+                    <rect x="-3.2" y="-12.1" width="6.4" height="5" rx="1.5" fill="#f4cc76" />
+                    <circle r="8.5" fill="url(#xmasOrnGold)" />
+                    <ellipse cx="-2.8" cy="-3.2" rx="2.3" ry="1.4" fill="#fff" opacity=".55" transform="rotate(-28 -2.8 -3.2)" />
+                  </g>
+                  <g class="xmas-ornament" style="--orn-delay: 2s" transform="translate(238 240)">
+                    <line x1="0" y1="-18.5" x2="0" y2="-10.5" stroke="#f3cf7d" stroke-opacity=".55" stroke-width="1.2" />
+                    <rect x="-3.2" y="-12.1" width="6.4" height="5" rx="1.5" fill="#f4cc76" />
+                    <circle r="8.5" fill="url(#xmasOrnMint)" />
+                    <ellipse cx="-2.8" cy="-3.2" rx="2.3" ry="1.4" fill="#fff" opacity=".6" transform="rotate(-28 -2.8 -3.2)" />
+                  </g>
+
+                  <g class="xmas-ornament" style="--orn-delay: 0.4s" transform="translate(134 284)">
+                    <line x1="0" y1="-20" x2="0" y2="-12" stroke="#f3cf7d" stroke-opacity=".55" stroke-width="1.2" />
+                    <rect x="-3.3" y="-13.6" width="6.6" height="5.2" rx="1.6" fill="#f4cc76" />
+                    <circle r="10" fill="url(#xmasOrnRed)" />
+                    <ellipse cx="-3.3" cy="-3.6" rx="2.7" ry="1.6" fill="#fff" opacity=".5" transform="rotate(-28 -3.3 -3.6)" />
+                  </g>
+                  <g class="xmas-ornament" style="--orn-delay: 1.5s" transform="translate(180 270)">
+                    <line x1="0" y1="-19" x2="0" y2="-11" stroke="#f3cf7d" stroke-opacity=".55" stroke-width="1.2" />
+                    <rect x="-3.1" y="-12.6" width="6.2" height="5" rx="1.5" fill="#f4cc76" />
+                    <circle r="9" fill="url(#xmasOrnCream)" />
+                    <ellipse cx="-2.9" cy="-3.3" rx="2.4" ry="1.5" fill="#fff" opacity=".7" transform="rotate(-28 -2.9 -3.3)" />
+                  </g>
+                  <g class="xmas-ornament" style="--orn-delay: 2.7s" transform="translate(240 272)">
+                    <line x1="0" y1="-19.5" x2="0" y2="-11.5" stroke="#f3cf7d" stroke-opacity=".55" stroke-width="1.2" />
+                    <rect x="-3.2" y="-13.1" width="6.4" height="5" rx="1.5" fill="#f4cc76" />
+                    <circle r="9.5" fill="url(#xmasOrnGold)" />
+                    <ellipse cx="-3.1" cy="-3.4" rx="2.5" ry="1.5" fill="#fff" opacity=".55" transform="rotate(-28 -3.1 -3.4)" />
+                  </g>
+                  <g class="xmas-ornament" style="--orn-delay: 0.9s" transform="translate(286 286)">
+                    <line x1="0" y1="-20" x2="0" y2="-12" stroke="#f3cf7d" stroke-opacity=".55" stroke-width="1.2" />
+                    <rect x="-3.3" y="-13.6" width="6.6" height="5.2" rx="1.6" fill="#f4cc76" />
+                    <circle r="10" fill="url(#xmasOrnRose)" />
+                    <ellipse cx="-3.3" cy="-3.6" rx="2.7" ry="1.6" fill="#fff" opacity=".55" transform="rotate(-28 -3.3 -3.6)" />
+                  </g>
+
+                  <g class="xmas-ornament" style="--orn-delay: 2.2s" transform="translate(112 346)">
+                    <line x1="0" y1="-20.5" x2="0" y2="-12.5" stroke="#f3cf7d" stroke-opacity=".55" stroke-width="1.2" />
+                    <rect x="-3.4" y="-14.1" width="6.8" height="5.2" rx="1.6" fill="#f4cc76" />
+                    <circle r="10.5" fill="url(#xmasOrnRose)" />
+                    <ellipse cx="-3.5" cy="-3.8" rx="2.8" ry="1.7" fill="#fff" opacity=".55" transform="rotate(-28 -3.5 -3.8)" />
+                  </g>
+                  <g class="xmas-ornament" style="--orn-delay: 0.6s" transform="translate(158 340)">
+                    <line x1="0" y1="-19" x2="0" y2="-11" stroke="#f3cf7d" stroke-opacity=".55" stroke-width="1.2" />
+                    <rect x="-3.1" y="-12.6" width="6.2" height="5" rx="1.5" fill="#f4cc76" />
+                    <circle r="9" fill="url(#xmasOrnRed)" />
+                    <ellipse cx="-2.9" cy="-3.3" rx="2.4" ry="1.5" fill="#fff" opacity=".5" transform="rotate(-28 -2.9 -3.3)" />
+                  </g>
+                  <g class="xmas-ornament" style="--orn-delay: 3.2s" transform="translate(210 346)">
+                    <line x1="0" y1="-19.5" x2="0" y2="-11.5" stroke="#f3cf7d" stroke-opacity=".55" stroke-width="1.2" />
+                    <rect x="-3.2" y="-13.1" width="6.4" height="5" rx="1.5" fill="#f4cc76" />
+                    <circle r="9.5" fill="url(#xmasOrnBlue)" />
+                    <ellipse cx="-3.1" cy="-3.4" rx="2.5" ry="1.5" fill="#fff" opacity=".65" transform="rotate(-28 -3.1 -3.4)" />
+                  </g>
+                  <g class="xmas-ornament" style="--orn-delay: 1.3s" transform="translate(262 340)">
+                    <line x1="0" y1="-19.5" x2="0" y2="-11.5" stroke="#f3cf7d" stroke-opacity=".55" stroke-width="1.2" />
+                    <rect x="-3.2" y="-13.1" width="6.4" height="5" rx="1.5" fill="#f4cc76" />
+                    <circle r="9.5" fill="url(#xmasOrnGold)" />
+                    <ellipse cx="-3.1" cy="-3.4" rx="2.5" ry="1.5" fill="#fff" opacity=".55" transform="rotate(-28 -3.1 -3.4)" />
+                  </g>
+                  <g class="xmas-ornament" style="--orn-delay: 2.5s" transform="translate(308 346)">
+                    <line x1="0" y1="-20" x2="0" y2="-12" stroke="#f3cf7d" stroke-opacity=".55" stroke-width="1.2" />
+                    <rect x="-3.3" y="-13.6" width="6.6" height="5.2" rx="1.6" fill="#f4cc76" />
+                    <circle r="10" fill="url(#xmasOrnRed)" />
+                    <ellipse cx="-3.3" cy="-3.6" rx="2.7" ry="1.6" fill="#fff" opacity=".5" transform="rotate(-28 -3.3 -3.6)" />
+                  </g>
+
+                  <g class="xmas-ornament" style="--orn-delay: 0.8s" transform="translate(84 420)">
+                    <line x1="0" y1="-21" x2="0" y2="-13" stroke="#f3cf7d" stroke-opacity=".55" stroke-width="1.2" />
+                    <rect x="-3.5" y="-14.6" width="7" height="5.4" rx="1.7" fill="#f4cc76" />
+                    <circle r="11" fill="url(#xmasOrnGold)" />
+                    <ellipse cx="-3.7" cy="-4" rx="2.9" ry="1.8" fill="#fff" opacity=".55" transform="rotate(-28 -3.7 -4)" />
+                  </g>
+                  <g class="xmas-ornament" style="--orn-delay: 1.9s" transform="translate(132 418)">
+                    <line x1="0" y1="-20" x2="0" y2="-12" stroke="#f3cf7d" stroke-opacity=".55" stroke-width="1.2" />
+                    <rect x="-3.3" y="-13.6" width="6.6" height="5.2" rx="1.6" fill="#f4cc76" />
+                    <circle r="10" fill="url(#xmasOrnRed)" />
+                    <ellipse cx="-3.3" cy="-3.6" rx="2.7" ry="1.6" fill="#fff" opacity=".5" transform="rotate(-28 -3.3 -3.6)" />
+                  </g>
+                  <g class="xmas-ornament" style="--orn-delay: 3.1s" transform="translate(186 412)">
+                    <line x1="0" y1="-20.5" x2="0" y2="-12.5" stroke="#f3cf7d" stroke-opacity=".55" stroke-width="1.2" />
+                    <rect x="-3.4" y="-14.1" width="6.8" height="5.2" rx="1.6" fill="#f4cc76" />
+                    <circle r="10.5" fill="url(#xmasOrnRose)" />
+                    <ellipse cx="-3.5" cy="-3.8" rx="2.8" ry="1.7" fill="#fff" opacity=".55" transform="rotate(-28 -3.5 -3.8)" />
+                  </g>
+                  <g class="xmas-ornament" style="--orn-delay: 0.3s" transform="translate(238 416)">
+                    <line x1="0" y1="-20" x2="0" y2="-12" stroke="#f3cf7d" stroke-opacity=".55" stroke-width="1.2" />
+                    <rect x="-3.3" y="-13.6" width="6.6" height="5.2" rx="1.6" fill="#f4cc76" />
+                    <circle r="10" fill="url(#xmasOrnCream)" />
+                    <ellipse cx="-3.3" cy="-3.6" rx="2.7" ry="1.6" fill="#fff" opacity=".7" transform="rotate(-28 -3.3 -3.6)" />
+                  </g>
+                  <g class="xmas-ornament" style="--orn-delay: 2.6s" transform="translate(292 410)">
+                    <line x1="0" y1="-20.5" x2="0" y2="-12.5" stroke="#f3cf7d" stroke-opacity=".55" stroke-width="1.2" />
+                    <rect x="-3.4" y="-14.1" width="6.8" height="5.2" rx="1.6" fill="#f4cc76" />
+                    <circle r="10.5" fill="url(#xmasOrnMint)" />
+                    <ellipse cx="-3.5" cy="-3.8" rx="2.8" ry="1.7" fill="#fff" opacity=".65" transform="rotate(-28 -3.5 -3.8)" />
+                  </g>
+                  <g class="xmas-ornament" style="--orn-delay: 1.2s" transform="translate(342 422)">
+                    <line x1="0" y1="-21" x2="0" y2="-13" stroke="#f3cf7d" stroke-opacity=".55" stroke-width="1.2" />
+                    <rect x="-3.5" y="-14.6" width="7" height="5.4" rx="1.7" fill="#f4cc76" />
+                    <circle r="11" fill="url(#xmasOrnRed)" />
+                    <ellipse cx="-3.7" cy="-4" rx="2.9" ry="1.8" fill="#fff" opacity=".5" transform="rotate(-28 -3.7 -4)" />
+                  </g>
+                  <g class="xmas-ornament" style="--orn-delay: 2.9s" transform="translate(78 468)">
+                    <line x1="0" y1="-19.5" x2="0" y2="-11.5" stroke="#f3cf7d" stroke-opacity=".55" stroke-width="1.2" />
+                    <rect x="-3.2" y="-13.1" width="6.4" height="5" rx="1.5" fill="#f4cc76" />
+                    <circle r="9.5" fill="url(#xmasOrnGold)" />
+                    <ellipse cx="-3.1" cy="-3.4" rx="2.5" ry="1.5" fill="#fff" opacity=".55" transform="rotate(-28 -3.1 -3.4)" />
+                  </g>
+                  <g class="xmas-ornament" style="--orn-delay: 1.6s" transform="translate(342 468)">
+                    <line x1="0" y1="-19.5" x2="0" y2="-11.5" stroke="#f3cf7d" stroke-opacity=".55" stroke-width="1.2" />
+                    <rect x="-3.2" y="-13.1" width="6.4" height="5" rx="1.5" fill="#f4cc76" />
+                    <circle r="9.5" fill="url(#xmasOrnRose)" />
+                    <ellipse cx="-3.1" cy="-3.4" rx="2.5" ry="1.5" fill="#fff" opacity=".55" transform="rotate(-28 -3.1 -3.4)" />
+                  </g>
+                </g>
+
+                <g class="xmas-garlands">
+                  <g fill="none" stroke="#f4cf7d" stroke-opacity=".72" stroke-width="1.7" stroke-linecap="round">
+                    <path d="M152 208 Q181 222 210 214 Q239 222 268 208" />
+                    <path d="M146 298 Q178 314 210 304 Q242 314 274 298" />
+                    <path d="M108 368 Q160 384 210 372 Q260 384 312 368" />
+                    <path d="M82 438 Q124 455 166 442 Q210 455 254 442 Q296 455 338 438" />
+                  </g>
+
+                  <g class="xmas-bulb xmas-bulb--gold" style="--bulb-delay: 0s" transform="translate(156 211)"><circle class="xmas-bulb__halo" r="7" /><circle r="2.7" /></g>
+                  <g class="xmas-bulb xmas-bulb--red" style="--bulb-delay: 0.5s" transform="translate(181 216)"><circle class="xmas-bulb__halo" r="7" /><circle r="2.6" /></g>
+                  <g class="xmas-bulb xmas-bulb--rose" style="--bulb-delay: 1s" transform="translate(210 215)"><circle class="xmas-bulb__halo" r="7" /><circle r="2.7" /></g>
+                  <g class="xmas-bulb xmas-bulb--mint" style="--bulb-delay: 1.5s" transform="translate(239 216)"><circle class="xmas-bulb__halo" r="7" /><circle r="2.6" /></g>
+                  <g class="xmas-bulb xmas-bulb--cream" style="--bulb-delay: 2s" transform="translate(264 211)"><circle class="xmas-bulb__halo" r="7" /><circle r="2.7" /></g>
+
+                  <g class="xmas-bulb xmas-bulb--red" style="--bulb-delay: 0.3s" transform="translate(150 300)"><circle class="xmas-bulb__halo" r="7" /><circle r="2.7" /></g>
+                  <g class="xmas-bulb xmas-bulb--gold" style="--bulb-delay: 0.8s" transform="translate(178 305)"><circle class="xmas-bulb__halo" r="7" /><circle r="2.6" /></g>
+                  <g class="xmas-bulb xmas-bulb--cream" style="--bulb-delay: 1.3s" transform="translate(210 306)"><circle class="xmas-bulb__halo" r="7" /><circle r="2.7" /></g>
+                  <g class="xmas-bulb xmas-bulb--rose" style="--bulb-delay: 1.8s" transform="translate(242 305)"><circle class="xmas-bulb__halo" r="7" /><circle r="2.6" /></g>
+                  <g class="xmas-bulb xmas-bulb--gold" style="--bulb-delay: 2.3s" transform="translate(270 300)"><circle class="xmas-bulb__halo" r="7" /><circle r="2.7" /></g>
+
+                  <g class="xmas-bulb xmas-bulb--gold" style="--bulb-delay: 0.6s" transform="translate(112 371)"><circle class="xmas-bulb__halo" r="7" /><circle r="2.7" /></g>
+                  <g class="xmas-bulb xmas-bulb--mint" style="--bulb-delay: 1.1s" transform="translate(160 378)"><circle class="xmas-bulb__halo" r="7" /><circle r="2.6" /></g>
+                  <g class="xmas-bulb xmas-bulb--red" style="--bulb-delay: 1.6s" transform="translate(210 374)"><circle class="xmas-bulb__halo" r="7" /><circle r="2.7" /></g>
+                  <g class="xmas-bulb xmas-bulb--rose" style="--bulb-delay: 2.1s" transform="translate(260 378)"><circle class="xmas-bulb__halo" r="7" /><circle r="2.6" /></g>
+                  <g class="xmas-bulb xmas-bulb--cream" style="--bulb-delay: 2.6s" transform="translate(308 371)"><circle class="xmas-bulb__halo" r="7" /><circle r="2.7" /></g>
+
+                  <g class="xmas-bulb xmas-bulb--gold" style="--bulb-delay: 0.2s" transform="translate(86 441)"><circle class="xmas-bulb__halo" r="7" /><circle r="2.7" /></g>
+                  <g class="xmas-bulb xmas-bulb--red" style="--bulb-delay: 0.7s" transform="translate(124 448)"><circle class="xmas-bulb__halo" r="7" /><circle r="2.6" /></g>
+                  <g class="xmas-bulb xmas-bulb--rose" style="--bulb-delay: 1.2s" transform="translate(166 444)"><circle class="xmas-bulb__halo" r="7" /><circle r="2.7" /></g>
+                  <g class="xmas-bulb xmas-bulb--gold" style="--bulb-delay: 1.7s" transform="translate(210 450)"><circle class="xmas-bulb__halo" r="7" /><circle r="2.8" /></g>
+                  <g class="xmas-bulb xmas-bulb--mint" style="--bulb-delay: 2.2s" transform="translate(254 444)"><circle class="xmas-bulb__halo" r="7" /><circle r="2.7" /></g>
+                  <g class="xmas-bulb xmas-bulb--cream" style="--bulb-delay: 2.7s" transform="translate(296 448)"><circle class="xmas-bulb__halo" r="7" /><circle r="2.6" /></g>
+                  <g class="xmas-bulb xmas-bulb--red" style="--bulb-delay: 3.2s" transform="translate(334 441)"><circle class="xmas-bulb__halo" r="7" /><circle r="2.7" /></g>
+                </g>
+
+                <g class="xmas-star-wrap">
+                  <circle class="xmas-star-halo" cx="210" cy="42" r="68" fill="url(#xmasStarHalo)" />
+                  <circle class="xmas-star-halo xmas-star-halo--inner" cx="210" cy="42" r="32" fill="url(#xmasStarHalo)" />
+                  <g class="xmas-star-rays" fill="none" stroke="#ffe6a6" stroke-width="2.2" stroke-linecap="round" opacity=".8">
+                    <path d="M210 2 V12" />
+                    <path d="M210 74 V82" />
+                    <path d="M170 42 H180" />
+                    <path d="M240 42 H250" />
+                    <path d="M183 15 L189 22" />
+                    <path d="M237 15 L231 22" />
+                    <path d="M183 69 L189 62" />
+                    <path d="M237 69 L231 62" />
+                  </g>
+                  <path
+                    class="xmas-star-outer"
+                    d="M210 9 L218.5 30.3 L241.4 31.8 L223.8 46.5 L229.4 68.7 L210 56.5 L190.6 68.7 L196.2 46.5 L178.6 31.8 L201.5 30.3 Z"
+                    fill="url(#xmasStarFill)"
+                    stroke="#fff5cf"
+                    stroke-width="1.3"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M210 24 L213.2 38.4 L227.6 42 L213.2 45.6 L210 60 L206.8 45.6 L192.4 42 L206.8 38.4 Z"
+                    fill="#fffbe9"
+                    opacity=".86"
+                  />
+                  <g fill="#ffebb8">
+                    <circle class="xmas-star-dust" cx="252" cy="18" r="1.9" />
+                    <circle class="xmas-star-dust" cx="170" cy="24" r="1.5" />
+                    <circle class="xmas-star-dust" cx="264" cy="66" r="1.4" />
+                    <circle class="xmas-star-dust" cx="158" cy="64" r="1.7" />
+                  </g>
+                </g>
+              </svg>
+
+              <div class="xmas__gifts" role="group" aria-label="Regalos con sorpresas">
+                <button type="button" class="xmas-gift xmas-gift--green" data-gift="0" aria-label="Abrir regalo 1" aria-haspopup="dialog" aria-controls="xmas-gift-panel" aria-expanded="false">
+                  <span class="xmas-gift__lid" aria-hidden="true"></span>
+                  <span class="xmas-gift__ribbon" aria-hidden="true"></span>
+                  <span class="xmas-gift__bow" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="xmas-gift xmas-gift--cream" data-gift="1" aria-label="Abrir regalo 2" aria-haspopup="dialog" aria-controls="xmas-gift-panel" aria-expanded="false">
+                  <span class="xmas-gift__lid" aria-hidden="true"></span>
+                  <span class="xmas-gift__ribbon" aria-hidden="true"></span>
+                  <span class="xmas-gift__bow" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="xmas-gift xmas-gift--red" data-gift="2" aria-label="Abrir regalo 3" aria-haspopup="dialog" aria-controls="xmas-gift-panel" aria-expanded="false">
+                  <span class="xmas-gift__lid" aria-hidden="true"></span>
+                  <span class="xmas-gift__ribbon" aria-hidden="true"></span>
+                  <span class="xmas-gift__bow" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="xmas-gift xmas-gift--blue" data-gift="3" aria-label="Abrir regalo 4" aria-haspopup="dialog" aria-controls="xmas-gift-panel" aria-expanded="false">
+                  <span class="xmas-gift__lid" aria-hidden="true"></span>
+                  <span class="xmas-gift__ribbon" aria-hidden="true"></span>
+                  <span class="xmas-gift__bow" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="xmas-gift xmas-gift--gold" data-gift="4" aria-label="Abrir regalo 5" aria-haspopup="dialog" aria-controls="xmas-gift-panel" aria-expanded="false">
+                  <span class="xmas-gift__lid" aria-hidden="true"></span>
+                  <span class="xmas-gift__ribbon" aria-hidden="true"></span>
+                  <span class="xmas-gift__bow" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="xmas-gift xmas-gift--pink" data-gift="5" aria-label="Abrir regalo 6" aria-haspopup="dialog" aria-controls="xmas-gift-panel" aria-expanded="false">
+                  <span class="xmas-gift__lid" aria-hidden="true"></span>
+                  <span class="xmas-gift__ribbon" aria-hidden="true"></span>
+                  <span class="xmas-gift__bow" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="xmas-gift xmas-gift--berry" data-gift="6" aria-label="Abrir regalo 7" aria-haspopup="dialog" aria-controls="xmas-gift-panel" aria-expanded="false">
+                  <span class="xmas-gift__lid" aria-hidden="true"></span>
+                  <span class="xmas-gift__ribbon" aria-hidden="true"></span>
+                  <span class="xmas-gift__bow" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <footer class="xmas__footer">
+            <p class="xmas__note">
+              Hecho con muchísimo amor para ti
+              <span class="xmas__heart" aria-hidden="true">♥</span>
+            </p>
+            <button id="xmas-close-bottom" class="xmas__back" type="button">
+              Volver a nuestros recuerdos
+            </button>
+          </footer>
+        </div>
+
+        <div id="xmas-gift-panel" class="xmas-gift-panel" hidden>
+          <div class="xmas-gift-panel__backdrop" data-gift-close aria-hidden="true"></div>
+          <div
+            class="xmas-gift-panel__card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="xmas-gift-title"
+            aria-describedby="xmas-gift-text"
+          >
+            <button
+              id="xmas-gift-close"
+              class="xmas-gift-panel__close"
+              type="button"
+              aria-label="Cerrar regalo"
+            >
+              <span class="material-symbols-outlined" aria-hidden="true">close</span>
+            </button>
+
+            <p id="xmas-gift-eyebrow" class="xmas-gift-panel__eyebrow">Regalo 1 de 7</p>
+            <div id="xmas-gift-icon" class="xmas-gift-panel__icon" aria-hidden="true">🎁</div>
+            <h3 id="xmas-gift-title" class="xmas-gift-panel__title" aria-live="polite">Una sorpresa para ti</h3>
+            <p id="xmas-gift-text" class="xmas-gift-panel__text"></p>
+
+            <p id="xmas-gift-clue" class="xmas-gift-panel__clue">
+              <span class="xmas-gift-panel__clue-label">Pista</span>
+              <span id="xmas-gift-clue-text"></span>
+            </p>
+
+            <div class="xmas-gift-panel__nav">
+              <button id="xmas-gift-prev" class="xmas-gift-panel__step" type="button" aria-label="Regalo anterior">
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+                <span>Anterior</span>
+              </button>
+              <span id="xmas-gift-count" class="xmas-gift-panel__count">1 / 7</span>
+              <button id="xmas-gift-next" class="xmas-gift-panel__step" type="button" aria-label="Siguiente regalo">
+                <span>Otro regalo</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </dialog>
 
