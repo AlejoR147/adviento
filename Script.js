@@ -189,7 +189,7 @@
     { day: 20, kind: "reto", wide: true, title: "Tarjeta hecha a mano",
       riddle: "Cada 7 de diciembre me encienden, lloro lágrimas de cera y alumbro deseos. Cuanto más trabajo, menos soy'.\n¿Qué soy? Pista: 4 letras.",
       answer: ["Vela", "vela", "VELA"],
-      body: "Analiza cada cosa y ponte en el rol de un detective, ve hallando la contraseña y no solo eso, sino tambien en donde se podra poner dicha contraseña. ", action: "Marcar como completado" },
+      body: "Analiza cada cosa y ponte en el rol de un detective, ve hallando la contraseña y no solo eso, sino tambien en donde se podra poner dicha contraseña.\n\nAdemas quiero decirte que las palabras no son suficientes para expresar lo mucho que siento por, todas estas palabras se me quedarian cortas y ni la pagina lograria abrir, entonces lo resumo en una sola frase y es que por mas tropiezos, caidas o problemas, eres la persona con la que quiero seguir adelanta, paso a paso pero agarrado de tu mano. ", action: "Marcar como completado" },
     { day: 21, kind: "nota", title: "La noche más larga",
       body: "<b><rojo>Hoy es el solsticio<b></rojo>: la noche más larga del año. Asi como aquella noche en la cual viniste a mi casa por primera vez con ojos de amor, para mi fue la noche mas larga de mi vida, una noche infinita que ojala durara para siempre, para ver tus hermosos ojos mirandome a mi y solo a mi.", action: "Guardar recuerdo" },
     { day: 22, kind: "cupon", title: "Paseo de luces",
